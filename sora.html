@@ -68,6 +68,8 @@ h2{font-size:18px;font-weight:900;margin:18px 0 8px}
 .meta{display:inline-block;margin-left:8px;font-size:12px;color:var(--sub)}
 .tip1{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(255,216,77,.12);border:1px dashed var(--gold);font-size:14.5px}
 .tip1 b{color:var(--gold)}
+.exbar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:10px 0 0;padding:8px 12px;border-radius:12px;background:var(--card2);font-size:13.5px}.exbar .ex{white-space:nowrap}.exbar summary{list-style:none}.exbar summary::-webkit-details-marker{display:none}.exbar details{margin-left:auto;font-size:12px;color:var(--sub)}.exbar summary{cursor:pointer}.exbar input{font:inherit;font-size:16px;margin-top:6px;padding:4px;border-radius:8px;border:1px solid var(--line);background:var(--deep);color:var(--ink)}.exbar details button{margin:6px 0 0 6px;font:inherit;font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.spk{display:inline-block;margin:8px 0 0;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
 .lisbar{display:flex;gap:8px;margin:6px 0}.lisbar .btn{margin:0;flex:1;padding:10px}
 .osent{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:18px;line-height:2.4;margin:10px 0}
 .oslot{min-width:64px;min-height:38px;padding:4px 8px;border-radius:8px;border:1.5px dashed rgba(255,255,255,.45);background:transparent;color:var(--ink,#fff);font:inherit;font-size:16px;vertical-align:middle;cursor:pointer}
@@ -1586,8 +1588,8 @@ window.__dbg={ITEMS,makeQ};
 /* ===== 記録（この端末だけに保存） ===== */
 const KEY='ginga-mission-v1',DAY=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
 const IV=[0,1,2,4,7,14];
-/* 今日のミッション：漢字30問＋英語50問 */
-const GK=30,GE=50,GOAL=GK+GE;
+/* 今日のミッション：漢字30問＋英語30問 */
+const GK=30,GE=30,GOAL=GK+GE;
 /* 試験日（英検は1/23土。漢検はおうちの人が設定） */
 const EIKEN_DATE='2027-01-23';
 let S={items:{},days:{},stars:0,kset:[1,2,3,4],eset:['n','v','a','o','p'],uoff:[]};
@@ -1613,10 +1615,9 @@ const planet=(i,on)=>`<svg viewBox="0 0 40 40" class="${on?'on':''}"><circle cx=
 const tkDate=d=>{const x=new Date(d*864e5);return (x.getUTCMonth()+1)+'/'+x.getUTCDate()};
 const dnum=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?Math.floor(Date.UTC(+m[1],+m[2]-1,+m[3])/864e5):null};
 const md=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);const w='日月火水木金土'[new Date(+m[1],+m[2]-1,+m[3]).getDay()];return (+m[2])+'/'+(+m[3])+'（'+w+'）'};
-function examRow(name,date,col){const n=dnum(date);if(n===null)return `<div class="row"><span><b>${name}</b><br><span class="note" style="margin:0">試験日 確認中</span></span><span class="w" style="color:var(--sub)">―</span></div>`;
-  const left=n-DAY();return `<div class="row"><span><b>${name}</b><br><span class="note" style="margin:0">${md(date)}</span></span><span class="w" style="color:${col};font-size:20px">${left>0?'あと '+left+' 日':left===0?'今日が本番！':'おつかれさま'}</span></div>`}
-function examCard(){return `<div class="card" style="margin-top:12px"><b>テストまで</b><div class="list">${examRow('英検4級',EIKEN_DATE,'#b197fc')}${examRow('漢検4級',S.kdate||'','#ff6b6b')}</div>
-  <details style="margin-top:6px"><summary style="font-size:13px;color:var(--sub)">漢検の試験日を入れる（おうちの人）</summary><input type="date" id="kdate" value="${esc(S.kdate||'')}" style="font:inherit;font-size:16px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:var(--ink)"><button class="btn sub" id="kdsave" style="margin-top:6px">保存</button></details></div>`}
+function examRow(name,date,col){const n=dnum(date);if(n===null)return `<span class="ex"><b>${name}</b> 日程確認中</span>`;
+  const left=n-DAY();return `<span class="ex"><b>${name}</b> ${md(date).replace(/（(.)）/,'($1)')} <b style="color:${col}">${left>0?'あと'+left+'日':left===0?'今日！':'終了'}</b></span>`}
+function examCard(){return `<div class="exbar">${examRow('英検',EIKEN_DATE,'#b197fc')}${examRow('漢検',S.kdate||'','#ff6b6b')}<details><summary aria-label="漢検の試験日を入れる">✎</summary><input type="date" id="kdate" value="${esc(S.kdate||'')}" aria-label="漢検の試験日"><button id="kdsave">漢検の日を保存</button></details></div>`}
 function rewardCard(){const r=RW(),n=r.stamps.length,open=r.tickets.filter(x=>!x.used);
   return `<div class="card reward"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b style="font-size:17px">ごほうびまで あと${r.need-n}日</b><span class="note" style="margin:0">${n}/${r.need}</span></div>
   <div class="planets">${Array.from({length:r.need},(_,i)=>planet(i,i<n)).join('')}</div>
@@ -1641,7 +1642,7 @@ function buildSet(kind){
   if(['yomi','kaki','word','idiom','tword','cloze','order'].includes(kind))return order(pool.filter(x=>x.cat===kind)).slice(0,20);
   /* まちがえた問題を先に（漢字3・英語2まで）→あとはふだんの順 */
   const wk=weakSort(ITEMS.filter(x=>isWeak(x.id)&&inScope(x))),isK=x=>!isEng(x.cat);
-  const kj=uniq(wk.filter(isK).slice(0,8).concat(order(pool.filter(isK)))),en=uniq(wk.filter(x=>isEng(x.cat)).slice(0,12).concat(order(pool.filter(x=>isEng(x.cat)))));
+  const kj=uniq(wk.filter(isK).slice(0,8).concat(order(pool.filter(isK)))),en=uniq(wk.filter(x=>isEng(x.cat)).slice(0,8).concat(order(pool.filter(x=>isEng(x.cat)))));
   const seen=new Set(),k=[];for(const x of kj){const key=x.id.slice(1);if(seen.has(key))continue;seen.add(key);k.push(x);if(k.length>=GK)break}
   const E=en.slice(0,GE),out=[];let a=0,b=0;while(a<k.length||b<E.length){if(b>=E.length||(a<k.length&&a*E.length<=b*k.length))out.push(k[a++]);else out.push(E[b++])}return out;
 }
@@ -1661,7 +1662,7 @@ function home(){
   const kN=ITEMS.filter(x=>x.cat==='kaki').length,eN=ITEMS.filter(x=>x.cat==='word').length,pN=ITEMS.filter(x=>x.cat==='idiom').length;
   app.innerHTML=`<div class="hero">${SKY}<div class="in"><h1>銀河ミッション</h1><span class="pill">★ <b>${S.stars}</b></span><span class="pill">連続 <b>${streak()}</b> 日</span></div>${ORB}</div>
   <div class="card mission"><svg viewBox="0 0 92 92" width="92" height="92"><circle cx="46" cy="46" r="38" stroke="#1f2860" stroke-width="10" fill="none"/><circle cx="46" cy="46" r="38" stroke="url(#rg)" stroke-width="10" fill="none" stroke-linecap="round" stroke-opacity="${frac?1:0}" stroke-dasharray="${C*frac} ${C}" transform="rotate(-90 46 46)"/><defs><linearGradient id="rg"><stop offset="0" stop-color="#4de3ff"/><stop offset="1" stop-color="#ff5ce1"/></linearGradient></defs><text x="46" y="52" text-anchor="middle" font-size="19" font-weight="900" fill="#eef2ff">${Math.min(today.n,GOAL)}/${GOAL}</text></svg>
-   <div><strong>${today.done?'今日の惑星が光った！':today.n>=GOAL?'あとは まちがい直し！':'今日のミッション'}</strong><p><span style="color:#ff6b6b;font-weight:900">漢字</span>${GK}問＋<span style="color:#b197fc;font-weight:900">英語</span>${GE}問（約40分）</p></div></div>
+   <div><strong>${today.done?'今日の惑星が光った！':today.n>=GOAL?'あとは まちがい直し！':'今日のミッション'}</strong><p><span style="color:#ff6b6b;font-weight:900">漢字</span>${GK}問＋<span style="color:#b197fc;font-weight:900">英語</span>${GE}問（約30分）</p></div></div>
   <button class="btn go" data-go="mission">${today.n>=GOAL?'もう1セットやる':'ミッション発進'}</button>
   ${today.pend&&today.pend.length&&!today.done?`<button class="btn sub" data-redo="1">まちがい直し（${today.pend.length}問）で惑星を光らせる</button>`:''}
   ${examCard()}
@@ -1761,7 +1762,16 @@ function guide(){
   document.getElementById('back').onclick=home;document.getElementById('back2').onclick=home;window.scrollTo(0,0);
 }
 function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
-function say(t){try{stopSay();const txt=t.replace(/<br>/g,'\n').replace(/^Q\..*$/m,'').replace(/^(A|B):\s*/gm,'').replace(/Question:/,'Question.');const u=new SpeechSynthesisUtterance(txt);u.lang='en-US';u.rate=.85;const v=speechSynthesis.getVoices().find(x=>/^en(-|_)US/.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+/* 英語の読み上げ（端末の音声合成を使う・無料）。iPhoneはマナーモード中だと鳴らないことがある */
+let VOICE=null;function pickVoice(){try{const vs=speechSynthesis.getVoices()||[];VOICE=vs.find(x=>/^en[-_]US/i.test(x.lang)&&/samantha|aaron|nicky|google/i.test(x.name))||vs.find(x=>/^en[-_]US/i.test(x.lang))||vs.find(x=>/^en/i.test(x.lang))||null}catch(e){}}
+try{pickVoice();speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}
+function sayHelp(){const fb=app.querySelector('.card');if(!fb||app.querySelector('#sayhelp'))return;const p=document.createElement('div');p.id='sayhelp';p.className='tip1';p.innerHTML='<b>音が出ないときは</b> ①iPhoneの左側の消音スイッチ（マナーモード）をオフにする ②音量ボタンで音量を上げる ③それでも出ないときは、設定→アクセシビリティ→読み上げコンテンツ→声→英語 で声をダウンロードする';fb.appendChild(p)}
+function say(t){if(!('speechSynthesis' in window)){sayHelp();return}
+  const txt=t.replace(/<br>/g,'\n').replace(/^Q\..*$/m,'').replace(/^(A|B):\s*/gm,'').replace(/Question:/,'Question.').replace(/[~〜…]|\.\.\./g,' ').replace(/[（(][^)）]*[ぁ-んァ-ヶ一-龥][^)）]*[)）]/g,' ');let started=false;
+  const go=()=>{try{const u=new SpeechSynthesisUtterance(txt);u.lang='en-US';u.rate=.85;u.volume=1;if(!VOICE)pickVoice();if(VOICE)u.voice=VOICE;u.onstart=()=>{started=true};u.onerror=()=>sayHelp();speechSynthesis.speak(u);try{speechSynthesis.resume()}catch(e){}}catch(e){sayHelp()}};
+  try{if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(go,150)}else go()}catch(e){sayHelp()}
+  setTimeout(()=>{if(!started)sayHelp()},3000)}
+const enText=it=>it.cat==='order'?(it.pre+' '+it.w.join(' ')+' '+it.suf).replace(/ ([?.!,])/g,'$1').trim():it.cat==='cloze'?(it.s.includes('(   )')?it.s.replace('(   )',it.a):it.s):it.w;
 function showOrder(cur,q,n){
   const it=cur.it,pick=[];
   const draw=()=>{
@@ -1782,9 +1792,10 @@ function showOrder(cur,q,n){
     document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'ng'} pop"><b>${ok?'せいかい！ ★+1':'おしい！'}</b>
       <div style="font-family:Helvetica Neue,Arial,sans-serif;margin-top:4px">${esc(it.pre)} ${it.w.map((w,k)=>k===1||k===3?`<b><u>${esc(w)}</u></b>`:esc(w)).join(' ')}${/^[?.!,]/.test(it.suf)?'':' '}${esc(it.suf)}</div>
       <div>英検の答え方：2番目 ${num(it.w[1])}・4番目 ${num(it.w[3])}</div><div>${esc(it.ja)}</div>
-      <div class="tip1"><b>ワンポイント</b> ${esc(it.tip)}</div></div><button class="btn" id="nx">つぎへ</button>`;
+      <div class="tip1"><b>ワンポイント</b> ${esc(it.tip)}</div><button class="spk spkfb">🔊 英語を聞く</button></div><button class="btn" id="nx">つぎへ</button>`;
+    app.querySelector('.spkfb').onclick=()=>say(enText(it));
     record(it.id,ok);if(ok)Q.ok++;else Q.miss.push(cur);
-    document.getElementById('nx').onclick=()=>{Q.i++;if(Q.i<Q.list.length)show();else result()};
+    document.getElementById('nx').onclick=()=>{stopSay();Q.i++;if(Q.i<Q.list.length)show();else result()};
   };
   draw();window.scrollTo(0,0);
 }
@@ -1796,18 +1807,20 @@ function show(){
   const cur=Q.list[Q.i],q=cur.q,n=Q.list.length;
   if(q.type==='order')return showOrder(cur,q,n);
   app.innerHTML=`<div class="qtop"><button class="x" id="quit">やめる</button><div class="bar"><i style="width:${Q.i/n*100}%"></i></div><span class="pill">${Q.i+1}/${n}</span></div>
-  <div class="card ${SUBJ(cur.it.cat)}"><span class="tag">${q.tag}</span>${meta(cur.it)}${q.lis?`<div class="lisbar"><button class="btn sub" id="say">🔊 英語を聞く</button><button class="btn sub" id="see">英文を見る</button></div>`:''}<p class="prompt${q.en?' en':''}${q.enS?' ens':''}"${q.lis?' hidden':''}>${q.prompt}</p><p class="ask">${q.ask}</p>
+  <div class="card ${SUBJ(cur.it.cat)}"><span class="tag">${q.tag}</span>${meta(cur.it)}${q.lis?`<div class="lisbar"><button class="btn sub" id="say">🔊 英語を聞く</button><button class="btn sub" id="see">英文を見る</button></div>`:''}<p class="prompt${q.en?' en':''}${q.enS?' ens':''}"${q.lis?' hidden':''}>${q.prompt}</p>${q.en&&!q.lis?'<button class="spk" id="say1">🔊 発音を聞く</button>':''}<p class="ask">${q.ask}</p>
   <div class="choices">${q.options.map((o,j)=>`<button class="ch${q.big?' big':''}${q.optEn?' en':''}" data-j="${j}">${esc(o)}</button>`).join('')}</div><div id="fb"></div></div>`;
   window.scrollTo(0,0);
   document.getElementById('quit').onclick=()=>{Q=null;stopSay();home()};
+  const s1=document.getElementById('say1');if(s1)s1.onclick=()=>say(cur.it.w);
   if(q.lis){document.getElementById('say').onclick=()=>say(cur.it.s);document.getElementById('see').onclick=e=>{app.querySelector('.prompt').hidden=false;e.target.remove()};if(!('speechSynthesis' in window)){document.getElementById('say').remove();app.querySelector('.prompt').hidden=false}}
   app.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{
     if(app.querySelector('.ch.ok'))return;const pick=q.options[+b.dataset.j],ok=pick===q.answer;
     app.querySelectorAll('.ch').forEach(x=>{if(q.options[+x.dataset.j]===q.answer)x.classList.add('ok')});if(!ok)b.classList.add('ng');
     const it=cur.it;if(q.lis)app.querySelector('.prompt').hidden=false;const extra=it.cat==='kk'?`<div class="tip1"><b>解説</b> ${esc(it.exp)}</div>`:it.cat==='cloze'?`${it.s.includes('(   )')?`<div style="font-family:Helvetica Neue,Arial,sans-serif">${esc(it.s).replace(/&lt;br&gt;/g,' ').replace('(   )','<b>'+esc(it.a)+'</b>')}</div>`:''}<div>${esc(it.ja)}</div><div class="tip1"><b>ワンポイント</b> ${esc(it.tip)}</div>`:it.cat==='tword'?`<div>${esc(it.w)}＝${esc(it.m)}</div><div class="tip1"><b>ワンポイント</b> ${esc(UTIP[it.u])}</div>`:(it.cat==='word'||it.cat==='idiom')?`<div>${esc(it.w)}＝${esc(it.m)}</div><div class="tip1"><b>ワンポイント</b> ${it.cat==='word'?POS[it.p]+'。英語→日本語・日本語→英語の両方で言えるようにしよう':'熟語はかたまりで覚えよう。例文の中で使えると本番に強い'}</div>`:`<div>${esc(it.a)}（${esc(it.read||k2h(it.s.match(/［(.+?)］/)[1])+((it.a.match(/[ぁ-ん]+$/)||[''])[0]))}）</div>`+kanjiTip(it);
-    document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'ng'} pop"><b>${ok?'せいかい！ ★+1':'おしい！'}</b>${ok?'':`<div>答え：<b>${esc(q.answer)}</b></div>`}${extra}</div><button class="btn" id="nx">つぎへ</button>`;
+    document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'ng'} pop"><b>${ok?'せいかい！ ★+1':'おしい！'}</b>${ok?'':`<div>答え：<b>${esc(q.answer)}</b></div>`}${extra}${isEng(it.cat)?'<button class="spk spkfb">🔊 英語を聞く</button>':''}</div><button class="btn" id="nx">つぎへ</button>`;
+    const sf=app.querySelector('.spkfb');if(sf)sf.onclick=()=>say(enText(it));
     record(it.id,ok);if(ok)Q.ok++;else Q.miss.push(cur);
-    document.getElementById('nx').onclick=()=>{Q.i++;if(Q.i<Q.list.length)show();else result()};
+    document.getElementById('nx').onclick=()=>{stopSay();Q.i++;if(Q.i<Q.list.length)show();else result()};
   });
 }
 function result(){
@@ -1831,7 +1844,7 @@ function result(){
 if(/[?&]test/.test(location.search))window.__T={ITEMS,makeQ};
 checkDone();home();
 /* 自動更新：新しい版が公開されていたら読み込み直す（記録は消えない） */
-const BUILD='2026-12-13-g10';
+const BUILD='2026-12-13-g11';
 async function checkUpdate(){try{const t=await (await fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD&&!Q)location.replace(location.pathname+'?v='+Date.now())}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 }
