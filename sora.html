@@ -65,6 +65,7 @@ h2{font-size:18px;font-weight:900;margin:18px 0 8px}
 .prompt u{text-decoration:none;color:var(--gold);font-weight:900;border-bottom:3px solid var(--gold)}
 .prompt.ens{font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;font-size:20px;font-weight:400;line-height:1.75}
 .prompt.ens u{border-bottom:none;color:var(--gold);font-weight:700}
+.meta{display:inline-block;margin-left:8px;font-size:12px;color:var(--sub)}
 .tip1{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(255,216,77,.12);border:1px dashed var(--gold);font-size:14.5px}
 .tip1 b{color:var(--gold)}
 .lisbar{display:flex;gap:8px;margin:6px 0}.lisbar .btn{margin:0;flex:1;padding:10px}
@@ -1313,6 +1314,208 @@ const ORDRAW=`6|私は毎朝7時に起きます。|I|get/up/at/seven/every|morni
 99|このジャケットを試着してもいいですか。|May|I/try/this/jacket/on|?|May I try this on?＝試着していいですか。買い物の定番。
 2|私たちは昼食を食べる時間がありませんでした。|We|didn't/have/time/for/lunch|.|have time for ～＝～の時間がある。否定は didn't ＋ have。
 4|姉は3日前に京都から戻ってきました。|My sister|came/back/from/Kyoto/three|days ago.|come back＝戻ってくる。～ ago は過去なので came。`;
+const KKRAW=`kb001|bushu|1|［握］の部首は？|扌（てへん）|尸（しかばね）/土（つち）/至（いたる）|「手」が変形した扌。手を使う動作の漢字（握・抜・扱）に多い。
+kb002|bushu|1|［抜］の部首は？|扌（てへん）|又（また）/丿（の）/犬（いぬ）|手で「ぬく」動作なので扌。右側は部首ではない。
+kb003|bushu|1|［腕］の部首は？|月（にくづき）|夕（ゆうべ）/宀（うかんむり）/卩（ふしづくり）|体の部分を表す漢字の月は「にくづき」（肉が変形）。腕・脚・脂など。
+kb004|bushu|1|［脚］の部首は？|月（にくづき）|土（つち）/厶（む）/卩（ふしづくり）|体の部分「あし」なので にくづき。
+kb005|bushu|2|［脂］の部首は？|月（にくづき）|匕（ひ）/日（ひ）/旨（むね）|あぶら＝体（肉）に関係するので にくづき。
+kb006|bushu|1|［震］の部首は？|雨（あめかんむり）|辰（しんのたつ）/厂（がんだれ）/衣（ころも）|天気や空の現象（雷・震・露）は あめかんむり。
+kb007|bushu|1|［露］の部首は？|雨（あめかんむり）|足（あしへん）/各（かく）/口（くち）|つゆ＝空から生じる水なので あめかんむり。
+kb008|bushu|2|［載］の部首は？|車（くるま）|戈（ほこづくり）/土（つち）/十（じゅう）|車に物を「のせる」意味から 車。戈ではない点に注意。
+kb009|bushu|2|［輝］の部首は？|車（くるま）|光（ひかり）/冖（わかんむり）/小（しょう）|「光」がついているが部首は 車。まちがえやすい頻出問題。
+kb010|bushu|2|［敏］の部首は？|攵（のぶん・ぼくづくり）|毎（まい）/母（はは）/人（ひと）|右側の攵（のぶん）が部首。攻・敗・救も同じ。
+kb011|bushu|2|［繁］の部首は？|糸（いと）|攵（のぶん）/毎（まい）/小（しょう）|下にある 糸（いと）が部首。上の「敏」の形にまどわされない。
+kb012|bushu|1|［緯］の部首は？|糸（いとへん）|韋（なめしがわ）/口（くち）/舛（まいあし）|糸偏。経緯の「緯」は横糸のこと。
+kb013|bushu|1|［噴］の部首は？|口（くちへん）|貝（かい）/十（じゅう）/艹（くさかんむり）|口から勢いよく出る → くちへん。
+kb014|bushu|1|［叫］の部首は？|口（くちへん）|丨（ぼう）/乙（おつ）/丩（きゅう）|声に関係するので くちへん。
+kb015|bushu|2|［獣］の部首は？|犬（いぬ）|口（くち）/田（た）/一（いち）|右側の「犬」が部首。けものへん（犭）ではない。
+kb016|bushu|1|［狩］の部首は？|犭（けものへん）|宀（うかんむり）/寸（すん）/守（まもる）|犬が変形した犭。動物に関係する漢字に多い。
+kb017|bushu|2|［彩］の部首は？|彡（さんづくり）|采（のごめ）/木（き）/爪（つめ）|彡は「もよう・かざり」。彩・影・形に使う。
+kb018|bushu|2|［影］の部首は？|彡（さんづくり）|日（ひ）/京（きょう）/亠（なべぶた）|光と形を表す 彡（さんづくり）が部首。
+kb019|bushu|1|［遅］の部首は？|辶（しんにょう）|尸（しかばね）/羊（ひつじ）/土（つち）|道や移動に関係する漢字（遅・避・迫）は しんにょう。
+kb020|bushu|1|［避］の部首は？|辶（しんにょう）|辛（からい）/尸（しかばね）/口（くち）|よける＝道を変えて動く → しんにょう。
+kb021|bushu|2|［陣］の部首は？|阝（こざとへん）|車（くるま）/十（じゅう）/日（ひ）|左側の阝は「こざとへん」、右側の阝は「おおざと」。
+kb022|bushu|2|［殿］の部首は？|殳（るまた・ほこづくり）|尸（しかばね）/共（きょう）/几（つくえ）|右側の 殳（るまた）が部首。
+kb023|bushu|3|［殖］の部首は？|歹（がつへん・かばねへん）|直（ちょく）/十（じゅう）/目（め）|左の 歹（がつへん）が部首。「直」ではない。
+kb024|bushu|2|［秀］の部首は？|禾（のぎ）|乃（の）/木（き）/丿（の）|上の 禾（のぎ）が部首。稲の穂を表す。
+kb025|bushu|2|［畳］の部首は？|田（た）|冖（わかんむり）/一（いち）/且（かつ）|上の 田（た）が部首。
+kb026|bushu|1|［傾］の部首は？|亻（にんべん）|頁（おおがい）/匕（ひ）/目（め）|人が体をかたむける → にんべん。
+kb027|bushu|3|［腐］の部首は？|肉（にく）|广（まだれ）/寸（すん）/亻（にんべん）|下の 肉（にく）が部首。まだれではない頻出問題。
+kb028|bushu|2|［鼓］の部首は？|鼓（つづみ）|士（さむらい）/支（しにょう）/豆（まめ）|漢字そのものが部首になる例（鼓・鬼・舟・甘）。
+kb029|bushu|2|［越］の部首は？|走（そうにょう）|戈（ほこづくり）/土（つち）/人（ひと）|走るように「こえる」→ そうにょう。趣も同じ。
+kb030|bushu|1|［距］の部首は？|足（あしへん）|巨（きょ）/口（くち）/止（とめる）|足で歩く・はなれる意味 → あしへん。跡・踏も同じ。
+kb031|bushu|1|［寝］の部首は？|宀（うかんむり）|爿（しょうへん）/又（また）/冖（わかんむり）|家の中でねる → うかんむり。
+kb032|bushu|2|［御］の部首は？|彳（ぎょうにんべん）|卩（ふしづくり）/止（とめる）/亻（にんべん）|左の 彳（ぎょうにんべん）が部首。にんべんと区別。
+kb033|bushu|1|［慎］の部首は？|忄（りっしんべん）|目（め）/十（じゅう）/八（はち）|心が変形した忄。気持ちに関係する漢字。
+kb034|bushu|2|［恐］の部首は？|心（こころ）|工（たくみ）/凡（ぼん）/丶（てん）|下の 心（こころ）が部首。
+kb035|bushu|1|［疲］の部首は？|疒（やまいだれ）|皮（けがわ）/广（まだれ）/又（また）|病気や体調に関係 → やまいだれ。まだれと区別。
+kb036|bushu|1|［煙］の部首は？|火（ひへん）|西（にし）/土（つち）/覀（にし）|火から出るけむり → ひへん。
+kb037|bushu|2|［項］の部首は？|頁（おおがい）|工（たくみ）/目（め）/八（はち）|右側の 頁（おおがい）。頭・顔に関係。
+kb038|bushu|2|［頼］の部首は？|頁（おおがい）|束（たば）/木（き）/口（くち）|右側の 頁（おおがい）が部首。
+kb039|bushu|3|［舟］の部首は？|舟（ふね）|丿（の）/丶（てん）/一（いち）|漢字そのものが部首。船・航も舟（ふねへん）。
+kb040|bushu|3|［甘］の部首は？|甘（あまい）|一（いち）/廿（にじゅう）/口（くち）|漢字そのものが部首になる例。
+kk001|kosei|2|［増加］の熟語の組み立ては？|ア 同じような意味を重ねた|イ 反対の意味を重ねた/ウ 上が下を修飾している/エ 下が上の目的語・補語/オ 上が下の意味を打ち消す|「増す」も「加える」も、ふえる意味。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk002|kosei|2|［選択］の熟語の組み立ては？|ア 同じような意味を重ねた|イ 反対の意味を重ねた/ウ 上が下を修飾している/エ 下が上の目的語・補語/オ 上が下の意味を打ち消す|「選ぶ」も「択ぶ」も、えらぶ意味。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk003|kosei|2|［豊富］の熟語の組み立ては？|ア 同じような意味を重ねた|イ 反対の意味を重ねた/ウ 上が下を修飾している/エ 下が上の目的語・補語/オ 上が下の意味を打ち消す|「豊か」も「富む」も、たくさんある意味。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk004|kosei|2|［恐怖］の熟語の組み立ては？|ア 同じような意味を重ねた|イ 反対の意味を重ねた/ウ 上が下を修飾している/エ 下が上の目的語・補語/オ 上が下の意味を打ち消す|「恐れる」も「怖い」も、こわがる意味。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk005|kosei|2|［継続］の熟語の組み立ては？|ア 同じような意味を重ねた|イ 反対の意味を重ねた/ウ 上が下を修飾している/エ 下が上の目的語・補語/オ 上が下の意味を打ち消す|「継ぐ」も「続く」も、つづける意味。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk006|kosei|2|［援助］の熟語の組み立ては？|ア 同じような意味を重ねた|イ 反対の意味を重ねた/ウ 上が下を修飾している/エ 下が上の目的語・補語/オ 上が下の意味を打ち消す|「援ける」も「助ける」も、たすける意味。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk007|kosei|3|［抵抗］の熟語の組み立ては？|ア 同じような意味を重ねた|イ 反対の意味を重ねた/ウ 上が下を修飾している/エ 下が上の目的語・補語/オ 上が下の意味を打ち消す|「抵（あた）る」も「抗う」も、さからう意味。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk008|kosei|2|［攻守］の熟語の組み立ては？|イ 反対の意味を重ねた|ア 同じような意味を重ねた/ウ 上が下を修飾している/エ 下が上の目的語・補語/オ 上が下の意味を打ち消す|「攻める」⇔「守る」の反対の意味。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk009|kosei|2|［濃淡］の熟語の組み立ては？|イ 反対の意味を重ねた|ア 同じような意味を重ねた/ウ 上が下を修飾している/エ 下が上の目的語・補語/オ 上が下の意味を打ち消す|「濃い」⇔「淡い」の反対の意味。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk010|kosei|2|［送迎］の熟語の組み立ては？|イ 反対の意味を重ねた|ア 同じような意味を重ねた/ウ 上が下を修飾している/エ 下が上の目的語・補語/オ 上が下の意味を打ち消す|「送る」⇔「迎える」の反対の意味。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk011|kosei|2|［遅速］の熟語の組み立ては？|イ 反対の意味を重ねた|ア 同じような意味を重ねた/ウ 上が下を修飾している/エ 下が上の目的語・補語/オ 上が下の意味を打ち消す|「遅い」⇔「速い」の反対の意味。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk012|kosei|3|［屈伸］の熟語の組み立ては？|イ 反対の意味を重ねた|ア 同じような意味を重ねた/ウ 上が下を修飾している/エ 下が上の目的語・補語/オ 上が下の意味を打ち消す|「屈む（かがむ）」⇔「伸びる」の反対の意味。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk013|kosei|2|［寒暖］の熟語の組み立ては？|イ 反対の意味を重ねた|ア 同じような意味を重ねた/ウ 上が下を修飾している/エ 下が上の目的語・補語/オ 上が下の意味を打ち消す|「寒い」⇔「暖かい」の反対の意味。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk014|kosei|3|［贈答］の熟語の組み立ては？|イ 反対の意味を重ねた|ア 同じような意味を重ねた/ウ 上が下を修飾している/エ 下が上の目的語・補語/オ 上が下の意味を打ち消す|「贈る」⇔「答える（お返し）」の対になる意味。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk015|kosei|2|［濃霧］の熟語の組み立ては？|ウ 上が下を修飾している|ア 同じような意味を重ねた/イ 反対の意味を重ねた/エ 下が上の目的語・補語/オ 上が下の意味を打ち消す|「濃い→霧」と、上が下を説明している。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk016|kosei|2|［激流］の熟語の組み立ては？|ウ 上が下を修飾している|ア 同じような意味を重ねた/イ 反対の意味を重ねた/エ 下が上の目的語・補語/オ 上が下の意味を打ち消す|「激しい→流れ」と、上が下を説明している。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk017|kosei|3|［微笑］の熟語の組み立ては？|ウ 上が下を修飾している|ア 同じような意味を重ねた/イ 反対の意味を重ねた/エ 下が上の目的語・補語/オ 上が下の意味を打ち消す|「微か（かすか）に→笑う」と、上が下を説明している。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk018|kosei|3|［晩秋］の熟語の組み立ては？|ウ 上が下を修飾している|ア 同じような意味を重ねた/イ 反対の意味を重ねた/エ 下が上の目的語・補語/オ 上が下の意味を打ち消す|「晩い（おそい）→秋」＝秋の終わり。上が下を修飾。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk019|kosei|2|［猛獣］の熟語の組み立ては？|ウ 上が下を修飾している|ア 同じような意味を重ねた/イ 反対の意味を重ねた/エ 下が上の目的語・補語/オ 上が下の意味を打ち消す|「猛々しい→獣」と、上が下を説明している。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk020|kosei|2|［鋭角］の熟語の組み立ては？|ウ 上が下を修飾している|ア 同じような意味を重ねた/イ 反対の意味を重ねた/エ 下が上の目的語・補語/オ 上が下の意味を打ち消す|「鋭い→角」と、上が下を説明している。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk021|kosei|2|［珍品］の熟語の組み立ては？|ウ 上が下を修飾している|ア 同じような意味を重ねた/イ 反対の意味を重ねた/エ 下が上の目的語・補語/オ 上が下の意味を打ち消す|「珍しい→品」と、上が下を説明している。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk022|kosei|2|［握手］の熟語の組み立ては？|エ 下が上の目的語・補語|ア 同じような意味を重ねた/イ 反対の意味を重ねた/ウ 上が下を修飾している/オ 上が下の意味を打ち消す|「手を→握る」。下が上の目的語。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk023|kosei|2|［避難］の熟語の組み立ては？|エ 下が上の目的語・補語|ア 同じような意味を重ねた/イ 反対の意味を重ねた/ウ 上が下を修飾している/オ 上が下の意味を打ち消す|「難を→避ける」。下が上の目的語。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk024|kosei|2|［帰郷］の熟語の組み立ては？|エ 下が上の目的語・補語|ア 同じような意味を重ねた/イ 反対の意味を重ねた/ウ 上が下を修飾している/オ 上が下の意味を打ち消す|「郷（ふるさと）に→帰る」。下が上の補語。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk025|kosei|2|［越境］の熟語の組み立ては？|エ 下が上の目的語・補語|ア 同じような意味を重ねた/イ 反対の意味を重ねた/ウ 上が下を修飾している/オ 上が下の意味を打ち消す|「境を→越える」。下が上の目的語。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk026|kosei|2|［脱帽］の熟語の組み立ては？|エ 下が上の目的語・補語|ア 同じような意味を重ねた/イ 反対の意味を重ねた/ウ 上が下を修飾している/オ 上が下の意味を打ち消す|「帽子を→脱ぐ」。下が上の目的語。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk027|kosei|2|［防犯］の熟語の組み立ては？|エ 下が上の目的語・補語|ア 同じような意味を重ねた/イ 反対の意味を重ねた/ウ 上が下を修飾している/オ 上が下の意味を打ち消す|「犯罪を→防ぐ」。下が上の目的語。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk028|kosei|3|［登頂］の熟語の組み立ては？|エ 下が上の目的語・補語|ア 同じような意味を重ねた/イ 反対の意味を重ねた/ウ 上が下を修飾している/オ 上が下の意味を打ち消す|「頂に→登る」。下が上の補語。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk029|kosei|1|［不振］の熟語の組み立ては？|オ 上が下の意味を打ち消す|ア 同じような意味を重ねた/イ 反対の意味を重ねた/ウ 上が下を修飾している/エ 下が上の目的語・補語|「不」が「振るう」を打ち消している。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk030|kosei|1|［未熟］の熟語の組み立ては？|オ 上が下の意味を打ち消す|ア 同じような意味を重ねた/イ 反対の意味を重ねた/ウ 上が下を修飾している/エ 下が上の目的語・補語|「未だ（まだ）熟していない」。未が打ち消し。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk031|kosei|1|［無敵］の熟語の組み立ては？|オ 上が下の意味を打ち消す|ア 同じような意味を重ねた/イ 反対の意味を重ねた/ウ 上が下を修飾している/エ 下が上の目的語・補語|「敵が無い」。無が打ち消し。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk032|kosei|1|［非常］の熟語の組み立ては？|オ 上が下の意味を打ち消す|ア 同じような意味を重ねた/イ 反対の意味を重ねた/ウ 上が下を修飾している/エ 下が上の目的語・補語|「常（ふだん）で非ず」。非が打ち消し。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk033|kosei|1|［未踏］の熟語の組み立ては？|オ 上が下の意味を打ち消す|ア 同じような意味を重ねた/イ 反対の意味を重ねた/ウ 上が下を修飾している/エ 下が上の目的語・補語|「未だ踏まれていない」。未が打ち消し。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kk034|kosei|3|［不朽］の熟語の組み立ては？|オ 上が下の意味を打ち消す|ア 同じような意味を重ねた/イ 反対の意味を重ねた/ウ 上が下を修飾している/エ 下が上の目的語・補語|「朽ちない」。不が打ち消し。　見分け方：イは反対、オは「不・未・無・非」が頭につく、エは「～を・～に」と下から読める。
+kt001|taigi|2|［加入］の対義語（反対の意味のことば）は？|脱退|真価/非凡/優勢|加入⇔脱退。漢字ごとに反対：加⇔脱、入⇔退。
+kt002|taigi|1|［拡大］の対義語（反対の意味のことば）は？|縮小|返事/減退/供給|拡大⇔縮小。拡⇔縮、大⇔小。
+kt003|taigi|2|［需要］の対義語（反対の意味のことば）は？|供給|返事/加入/廉価|需要⇔供給。求める側（需要）と出す側（供給）。
+kt004|taigi|2|［濃厚］の対義語（反対の意味のことば）は？|希薄|輸送/返事/永遠|濃厚⇔希薄。濃い⇔薄い。
+kt005|taigi|1|［攻撃］の対義語（反対の意味のことば）は？|守備|手段/廉価/平凡|攻撃⇔守備。攻める⇔守る。
+kt006|taigi|1|［損失］の対義語（反対の意味のことば）は？|利益|縮小/減退/未来|損失⇔利益。損⇔益（得）。
+kt007|taigi|1|［延長］の対義語（反対の意味のことば）は？|短縮|利益/損失/希薄|延長⇔短縮。のばす⇔ちぢめる。
+kt008|taigi|2|［起床］の対義語（反対の意味のことば）は？|就寝|拡大/返事/平凡|起床⇔就寝。起きる⇔寝る（床に就く）。
+kt009|taigi|1|［開幕］の対義語（反対の意味のことば）は？|閉幕|体験/永遠/了解|開幕⇔閉幕。開く⇔閉じる。
+kt010|taigi|2|［増進］の対義語（反対の意味のことば）は？|減退|永久/温暖/収入|増進⇔減退。増⇔減、進⇔退。
+kt011|taigi|3|［興奮］の対義語（反対の意味のことば）は？|冷静|守備/永久/価値|興奮⇔冷静。気持ちが高まる⇔落ち着く。
+kt012|taigi|1|［過去］の対義語（反対の意味のことば）は？|未来|出版/拡大/了解|過去⇔未来。過ぎた時⇔これから来る時。
+kt013|taigi|1|［原因］の対義語（反対の意味のことば）は？|結果|損失/将来/用心|原因⇔結果。もと⇔そのあとに起こること。
+kt014|taigi|1|［支出］の対義語（反対の意味のことば）は？|収入|平凡/過去/方法|支出⇔収入。出る⇔入る。
+kt015|taigi|2|［温暖］の対義語（反対の意味のことば）は？|寒冷|廉価/興奮/希薄|温暖⇔寒冷。暖かい⇔冷たい。
+kt016|taigi|2|［優勢］の対義語（反対の意味のことば）は？|劣勢|需要/未来/開幕|優勢⇔劣勢。優れる⇔劣る。
+kt017|taigi|1|［退化］の対義語（反対の意味のことば）は？|進化|収入/回答/拡大|退化⇔進化。退く⇔進む。
+kt018|taigi|3|［平凡］の対義語（反対の意味のことば）は？|非凡|濃厚/劣勢/閉幕|平凡⇔非凡。「非」で打ち消して反対の意味。
+kt019|ruigi|1|［永遠］の類義語（似た意味のことば）は？|永久|刊行/未来/過去|永遠≒永久。どちらも「いつまでも続く」。
+kt020|ruigi|2|［有名］の類義語（似た意味のことば）は？|著名|閉幕/方法/手段|有名≒著名。どちらも「名が知られている」。
+kt021|ruigi|1|［方法］の類義語（似た意味のことば）は？|手段|供給/攻撃/体験|方法≒手段。どちらも「やり方」。
+kt022|ruigi|1|［将来］の類義語（似た意味のことば）は？|未来|体験/進化/利益|将来≒未来。どちらも「これから先」。
+kt023|ruigi|1|［体験］の類義語（似た意味のことば）は？|経験|利益/優勢/増進|体験≒経験。どちらも「実際にやってみること」。
+kt024|ruigi|2|［留守］の類義語（似た意味のことば）は？|不在|需要/用心/真価|留守≒不在。どちらも「家にいない」。
+kt025|ruigi|2|［了解］の類義語（似た意味のことば）は？|承知|守備/延長/脱退|了解≒承知。どちらも「わかった・聞き入れた」。
+kt026|ruigi|2|［運送］の類義語（似た意味のことば）は？|輸送|減退/収入/守備|運送≒輸送。どちらも「物を運ぶ」。
+kt027|ruigi|3|［手柄］の類義語（似た意味のことば）は？|功績|輸送/有名/攻撃|手柄≒功績。どちらも「りっぱな働き」。
+kt028|ruigi|3|［突然］の類義語（似た意味のことば）は？|不意|加入/著名/利益|突然≒不意。どちらも「思いがけなく急に」。
+kt029|ruigi|1|［返事］の類義語（似た意味のことば）は？|回答|興奮/起床/支出|返事≒回答。どちらも「答え」。
+kt030|ruigi|3|［刊行］の類義語（似た意味のことば）は？|出版|非凡/優勢/運送|刊行≒出版。どちらも「本を出す」。
+kt031|ruigi|3|［安値］の類義語（似た意味のことば）は？|廉価|退化/収入/用心|安値≒廉価。どちらも「値段が安い」。
+kt033|ruigi|2|［用心］の類義語（似た意味のことば）は？|警戒|損失/体験/加入|用心≒警戒。どちらも「気をつける」。
+kt034|ruigi|2|［案外］の類義語（似た意味のことば）は？|意外|損失/興奮/縮小|案外≒意外。どちらも「思っていたのとちがう」。
+ko001|okuri|1|夜中に［アヤシイ］物音がした。|怪しい|怪い/怪やしい/怪しいい|［あやしい］＝怪しい。送りがなは「しい」。形が変わる（活用する）部分から送るのが基本。
+ko002|okuri|1|［メズラシイ］鳥を見つけた。|珍しい|珍い/珍らしい/珍ずらしい|［めずらしい］＝珍しい。送りがなは「しい」。形が変わる（活用する）部分から送るのが基本。
+ko003|okuri|1|［スルドイ］質問をされた。|鋭い|鋭どい/鋭るどい/鋭くい|［するどい］＝鋭い。送りがなは「い」。形が変わる（活用する）部分から送るのが基本。
+ko004|okuri|2|［オソロシイ］夢を見た。|恐ろしい|恐しい/恐そろしい/恐ろい|［おそろしい］＝恐ろしい。送りがなは「ろしい」。形が変わる（活用する）部分から送るのが基本。
+ko005|okuri|2|大きな声で人を［オドロカス］。|驚かす|驚す/驚ろかす/驚どろかす|［おどろかす］＝驚かす。送りがなは「かす」。形が変わる（活用する）部分から送るのが基本。
+ko006|okuri|1|木のかげに［カクレル］。|隠れる|隠る/隠くれる/隠れれる|［かくれる］＝隠れる。送りがなは「れる」。形が変わる（活用する）部分から送るのが基本。
+ko007|okuri|1|空に雲が［ウカブ］。|浮かぶ|浮る/浮うかぶ/浮かむ|［うかぶ］＝浮かぶ。送りがなは「かぶ」。形が変わる（活用する）部分から送るのが基本。
+ko008|okuri|1|タイヤの空気が［ヌケル］。|抜ける|抜る/抜けける/抜く|［ぬける］＝抜ける。送りがなは「ける」。形が変わる（活用する）部分から送るのが基本。
+ko009|okuri|1|しめきりが［セマル］。|迫る|迫まる/迫める/迫れる|［せまる］＝迫る。送りがなは「る」。形が変わる（活用する）部分から送るのが基本。
+ko010|okuri|1|人ごみを［サケル］。|避ける|避る/避かる/避けける|［さける］＝避ける。送りがなは「ける」。形が変わる（活用する）部分から送るのが基本。
+ko011|okuri|2|寒さで体が［フルエル］。|震える|震る/震るえる/震うる|［ふるえる］＝震える。送りがなは「える」。形が変わる（活用する）部分から送るのが基本。
+ko012|okuri|1|星が［カガヤク］。|輝く|輝やく/輝がやく/輝かく|［かがやく］＝輝く。送りがなは「く」。形が変わる（活用する）部分から送るのが基本。
+ko013|okuri|3|兄はとても［タノモシイ］。|頼もしい|頼しい/頼のもしい/頼い|［たのもしい］＝頼もしい。送りがなは「もしい」。形が変わる（活用する）部分から送るのが基本。
+ko014|okuri|2|［クワシイ］説明を聞く。|詳しい|詳い/詳わしい/詳しいい|［くわしい］＝詳しい。送りがなは「しい」。形が変わる（活用する）部分から送るのが基本。
+ko015|okuri|2|妹は母に［アマエル］。|甘える|甘る/甘まえる/甘ええる|［あまえる］＝甘える。送りがなは「える」。形が変わる（活用する）部分から送るのが基本。
+ko016|okuri|3|雨が作物を［メグム］。|恵む|恵ぐむ/恵る/恵まむ|［めぐむ］＝恵む。送りがなは「む」。形が変わる（活用する）部分から送るのが基本。
+ko017|okuri|3|自分の行動を［イマシメル］。|戒める|戒る/戒しめる/戒ましめる|［いましめる］＝戒める。送りがなは「める」。形が変わる（活用する）部分から送るのが基本。
+ko018|okuri|1|くつが泥で［ヨゴレル］。|汚れる|汚る/汚ごれる/汚がれる|［よごれる］＝汚れる。送りがなは「れる」。形が変わる（活用する）部分から送るのが基本。
+ko019|okuri|2|［ヤワラカイ］パン。|柔らかい|柔かい/柔わらかい/柔い|［やわらかい］＝柔らかい。送りがなは「らかい」。形が変わる（活用する）部分から送るのが基本。
+ko020|okuri|1|鐘の音が［ヒビク］。|響く|響びく/響る/響かく|［ひびく］＝響く。送りがなは「く」。形が変わる（活用する）部分から送るのが基本。
+ko021|okuri|2|首を［カタムケル］。|傾ける|傾る/傾むける/傾たむける|［かたむける］＝傾ける。送りがなは「ける」。形が変わる（活用する）部分から送るのが基本。
+ko022|okuri|2|時計が［クルウ］。|狂う|狂るう/狂る/狂わう|［くるう］＝狂う。送りがなは「う」。形が変わる（活用する）部分から送るのが基本。
+ko023|okuri|2|動きが［ニブイ］。|鈍い|鈍ぶい/鈍にぶい/鈍くい|［にぶい］＝鈍い。送りがなは「い」。形が変わる（活用する）部分から送るのが基本。
+ko024|okuri|2|力が少し［オトル］。|劣る|劣とる/劣れる/劣ろる|［おとる］＝劣る。送りがなは「る」。形が変わる（活用する）部分から送るのが基本。
+ko025|okuri|2|水で［ウスメル］。|薄める|薄る/薄すめる/薄くめる|［うすめる］＝薄める。送りがなは「める」。形が変わる（活用する）部分から送るのが基本。
+ko026|okuri|2|暑さに［タエル］。|耐える|耐る/耐たえる/耐ええる|［たえる］＝耐える。送りがなは「える」。形が変わる（活用する）部分から送るのが基本。
+ko027|okuri|2|全力を［ツクス］。|尽くす|尽す/尽つくす/尽る|［つくす］＝尽くす。送りがなは「くす」。形が変わる（活用する）部分から送るのが基本。
+ko028|okuri|1|家を［ハナレル］。|離れる|離る/離なれる/離はれる|［はなれる］＝離れる。送りがなは「れる」。形が変わる（活用する）部分から送るのが基本。
+ko029|okuri|1|はちが［サス］。|刺す|刺さす/刺る/刺せす|［さす］＝刺す。送りがなは「す」。形が変わる（活用する）部分から送るのが基本。
+ko030|okuri|1|手を［ニギル］。|握る|握ぎる/握にる/握れる|［にぎる］＝握る。送りがなは「る」。形が変わる（活用する）部分から送るのが基本。
+ky001|yoji|1|一［キョ］両得　カタカナを漢字にすると？|挙|拠/巨/居|一挙両得（いっきょりょうとく）＝一つのことで二つの利益を得ること。「一挙」は一つの動作。
+ky002|yoji|1|危機一［パツ］　カタカナを漢字にすると？|髪|発/鉢/初|危機一髪（ききいっぱつ）＝髪の毛一本ほどのところまで危険がせまること。「発」はまちがえやすい。
+ky003|yoji|2|起死［カイ］生　カタカナを漢字にすると？|回|会/改/快|起死回生（きしかいせい）＝だめになりかけたものを立て直すこと。
+ky004|yoji|2|縦横無［ジン］　カタカナを漢字にすると？|尽|陣/人/神|縦横無尽（じゅうおうむじん）＝思う存分に。「尽」は「つきる」。
+ky005|yoji|1|自［キュウ］自足　カタカナを漢字にすると？|給|休/求/級|自給自足（じきゅうじそく）＝必要な物を自分で作ってまかなうこと。
+ky006|yoji|2|大器［バン］成　カタカナを漢字にすると？|晩|番/万/判|大器晩成（たいきばんせい）＝大人物はおそくに大成する。「晩」はおそい。
+ky007|yoji|1|弱肉［キョウ］食　カタカナを漢字にすると？|強|共/協/鏡|弱肉強食（じゃくにくきょうしょく）＝弱い者が強い者のえじきになること。
+ky008|yoji|2|前代未［モン］　カタカナを漢字にすると？|聞|問/門/文|前代未聞（ぜんだいみもん）＝今まで聞いたこともないめずらしいこと。
+ky009|yoji|2|異口［ドウ］音　カタカナを漢字にすると？|同|道/動/堂|異口同音（いくどうおん）＝多くの人が口をそろえて同じことを言うこと。
+ky010|yoji|1|千差［バン］別　カタカナを漢字にすると？|万|番/晩/判|千差万別（せんさばんべつ）＝さまざまにちがっていること。
+ky011|yoji|2|有名無［ジツ］　カタカナを漢字にすると？|実|日/術/質|有名無実（ゆうめいむじつ）＝名前ばかりで中身がないこと。
+ky012|yoji|2|単刀［チョク］入　カタカナを漢字にすると？|直|勅/著/超|単刀直入（たんとうちょくにゅう）＝前置きなしにいきなり本題に入ること。
+ky013|yoji|2|意味深［チョウ］　カタカナを漢字にすると？|長|重/調/帳|意味深長（いみしんちょう）＝深い意味がかくされていること。
+ky014|yoji|3|絶体絶［メイ］　カタカナを漢字にすると？|命|名/明/迷|絶体絶命（ぜったいぜつめい）＝のがれられない追いつめられた状態。「絶対」と書かないことにも注意。
+ky015|yoji|2|晴耕雨［ドク］　カタカナを漢字にすると？|読|独/毒/得|晴耕雨読（せいこううどく）＝晴れの日は畑を耕し、雨の日は読書する生活。
+ky016|yoji|2|臨機応［ヘン］　カタカナを漢字にすると？|変|返/辺/片|臨機応変（りんきおうへん）＝その場に合わせてうまく対応すること。
+ky017|yoji|2|用意周［トウ］　カタカナを漢字にすると？|到|頭/答/等|用意周到（よういしゅうとう）＝準備がすみずみまで行き届いていること。
+ky018|yoji|2|首尾一［カン］　カタカナを漢字にすると？|貫|間/完/感|首尾一貫（しゅびいっかん）＝始めから終わりまで方針が変わらないこと。
+ky019|yoji|1|喜怒［アイ］楽　カタカナを漢字にすると？|哀|愛/相/合|喜怒哀楽（きどあいらく）＝喜び・怒り・悲しみ・楽しみの気持ち。
+ky020|yoji|1|日進月［ポ］　カタカナを漢字にすると？|歩|保/捕/補|日進月歩（にっしんげっぽ）＝たえまなく進歩すること。
+ky021|yoji|2|電光石［カ］　カタカナを漢字にすると？|火|化/果/過|電光石火（でんこうせっか）＝動作がとても素早いこと。
+ky022|yoji|3|針小［ボウ］大　カタカナを漢字にすると？|棒|望/防/暴|針小棒大（しんしょうぼうだい）＝小さなことを大げさに言うこと。
+ky023|yoji|1|油断大［テキ］　カタカナを漢字にすると？|敵|的/適/滴|油断大敵（ゆだんたいてき）＝油断は失敗のもと。
+ky024|yoji|1|無我［ム］中　カタカナを漢字にすると？|夢|無/務/霧|無我夢中（むがむちゅう）＝あることにすっかり心をうばわれること。
+ky025|yoji|2|一部始［ジュウ］　カタカナを漢字にすると？|終|中/重/十|一部始終（いちぶしじゅう）＝始めから終わりまで全部。
+ky026|yoji|2|天変地［イ］　カタカナを漢字にすると？|異|位/意/違|天変地異（てんぺんちい）＝自然界に起こる大きな異変。
+ky027|yoji|3|言語道［ダン］　カタカナを漢字にすると？|断|段/談/団|言語道断（ごんごどうだん）＝言葉にならないほどひどいこと。
+ky028|yoji|2|公明正［ダイ］　カタカナを漢字にすると？|大|代/台/題|公明正大（こうめいせいだい）＝心が公平で正しいこと。
+ky029|yoji|2|半信半［ギ］　カタカナを漢字にすると？|疑|議/義/儀|半信半疑（はんしんはんぎ）＝半分信じて半分疑うこと。
+ky030|yoji|2|創意工［フウ］　カタカナを漢字にすると？|夫|風/富/付|創意工夫（そういくふう）＝新しい考えやよい方法を考え出すこと。
+kd001|kun|1|とげが指に［サ］さる。|刺|指/差/挿|刺さる＝とがったものがつきささる。「指す」は方向を示す、「差す」は光や傘。
+kd002|kun|1|時計の針が三時を［サ］す。|指|刺/差/挿|指す＝方向や位置を示す。
+kd003|kun|1|暑さに［タ］える。|耐|絶/堪/建|耐える＝苦しさをがまんする。「絶える」は続いていたものが切れる。
+kd004|kun|2|連絡が［タ］える。|絶|耐/断/立|絶える＝続いていたものがとぎれる。
+kd005|kun|1|会社に［ツト］める。|勤|努/務/勉|勤める＝会社などで働く。「努める」は努力する、「務める」は役目を受け持つ。
+kd006|kun|2|議長を［ツト］める。|務|勤/努/勉|務める＝役目を受け持つ。
+kd007|kun|2|問題の解決に［ツト］める。|努|勤/務/勉|努める＝力をつくす（努力）。
+kd008|kun|1|体重を［ハカ］る。|量|計/測/図|量る＝重さや量をはかる。「測る」は長さ・深さ、「計る」は時間・数。
+kd009|kun|1|川の深さを［ハカ］る。|測|量/計/図|測る＝長さ・深さ・広さをはかる。
+kd010|kun|2|タイムを［ハカ］る。|計|測/量/図|計る＝時間や数をかぞえる。
+kd011|kun|1|税金を［オサ］める。|納|収/治/修|納める＝お金や品物を決まった所に入れる。
+kd012|kun|2|学問を［オサ］める。|修|収/納/治|修める＝学問や技を身につける。
+kd013|kun|2|国を［オサ］める。|治|収/納/修|治める＝世の中をしずめて支配する。
+kd014|kun|1|［アツ］い本を読む。|厚|暑/熱/圧|厚い＝はばが大きい。「暑い」は気温、「熱い」は物の温度。
+kd015|kun|1|鏡に顔を［ウツ］す。|映|写/移/打|映す＝鏡や画面に姿を出す。「写す」は書きうつす・撮影、「移す」は場所を変える。
+kd016|kun|1|机を窓ぎわに［ウツ］す。|移|写/映/打|移す＝場所を変える。
+kd017|kun|2|友人に入会を［スス］める。|勧|進/薦/奨|勧める＝そうするようにさそう。「進める」は前へ動かす。
+kd018|kun|1|スープが［サ］める。|冷|覚/差/去|冷める＝温度が下がる。「覚める」は目がさめる。
+kd019|kun|2|木の［カゲ］で休む。|陰|影/景/掛|陰＝日の当たらない所。「影」は光が物にさえぎられてできる形。
+kd020|kun|2|月の光で人の［カゲ］が映る。|影|陰/景/掛|影＝光でできる形・姿。
+kg001|goji|1|事故の原因を詳しく調左する。　まちがって使われている漢字はどれ？|左|原/詳/調|×左→○査（調査）。「さ」の音でまちがえやすい。
+kg002|goji|1|新しい機会を導入して作業を速くする。　まちがって使われている漢字はどれ？|会|導/作/業|×会→○械（機械）。機会（チャンス）と機械（マシン）の区別。
+kg003|goji|2|山頂から見る景色は絶系だった。　まちがって使われている漢字はどれ？|系|頂/景/絶|×系→○景（絶景）。
+kg004|goji|2|地震に備えて非常食を貯造する。　まちがって使われている漢字はどれ？|造|震/備/貯|×造→○蔵（貯蔵）。
+kg005|goji|1|選手たちは優勝を目差して練習した。　まちがって使われている漢字はどれ？|差|選/優/練|×差→○指（目指す）。
+kg006|goji|2|大雨で川の水位が上焼した。　まちがって使われている漢字はどれ？|焼|雨/川/位|×焼→○昇（上昇）。
+kg007|goji|2|会議で鋭い指適を受けた。　まちがって使われている漢字はどれ？|適|議/鋭/受|×適→○摘（指摘）。
+kg008|goji|1|古い町並みを守る運働が広がる。　まちがって使われている漢字はどれ？|働|並/守/広|×働→○動（運動）。
+kg009|goji|1|夏休みに祖父の故郷を訪門した。　まちがって使われている漢字はどれ？|門|祖/郷/訪|×門→○問（訪問）。
+kg010|goji|2|新製品の性能をきびしく険査する。　まちがって使われている漢字はどれ？|険|製/性/査|×険→○検（検査）。
+kg011|goji|2|博物館で珍しい標本を展事する。　まちがって使われている漢字はどれ？|事|博/珍/標|×事→○示（展示）。
+kg012|goji|2|彼の努力は周囲から高く表価された。　まちがって使われている漢字はどれ？|表|努/周/価|×表→○評（評価）。
+kg013|goji|2|兄は野球チームの監特をしている。　まちがって使われている漢字はどれ？|特|兄/野/監|×特→○督（監督）。形が似ている字に注意。
+kg014|goji|2|雨で試合が延記になった。　まちがって使われている漢字はどれ？|記|雨/試/延|×記→○期（延期）。
+kg015|goji|1|家族で温泉旅好に出かけた。　まちがって使われている漢字はどれ？|好|族/温/泉|×好→○行（旅行）。`;
 const UNITS={1:'01 よく出る動詞＋名詞',2:'02 have, takeの使い方',3:'03 よく出る名詞',4:'04 「時」を表す語',5:'05 人の様子を表す形容詞',6:'06 go, get, comeの熟語',7:'07 have, take, lookの熟語',8:'08 そのほかの動詞の熟語',9:'09 形容詞を使った熟語',10:'10 「時」「場所」の熟語',11:'11 過去の文（不規則動詞）',12:'12 was, wereの文',13:'13 be going to, will',14:'14 have to, must',15:'15 to＋動詞の原形・動名詞',16:'16 文と文をつなぐ語',17:'17 比べる言い方',18:'18 注意すべき比較の文',19:'19 語順に注意する文型',20:'20 There is〜・命令文',21:'21 許可・依頼の表現',22:'22 すすめる・誘う表現',23:'23 提案・感想を聞く表現',24:'24 whatの疑問文',25:'25 人や理由のたずね方',26:'26 時・場所のたずね方',27:'27 そのほかのhowの疑問文',28:'28 お知らせの読み方',29:'29 Eメールの読み方',30:'30 手紙の読み方',31:'31 説明文の読み方',32:'32 リスニング第1部',33:'33 リスニング第2部',34:'34 リスニング第3部',35:'動詞の語形変化（一覧表）',99:'もっと！重要単語・熟語'};
 const UTIP={1:'〈動詞＋名詞〉はセットで覚えよう（answer the phone など）。',2:'haveは「持っている」のほかに「食べる・飼っている・いる」、takeは「取る」のほかに「乗る・受ける・かかる」。',3:'名詞はグループ（季節・言語・果物）や、いっしょに使う語とセットで覚えよう。',4:'過去は yesterday / ～ ago / last ～、未来は next ～ / tomorrow。',5:'形容詞は be動詞のあと（He is busy.）か、名詞の前（a heavy bag）に置く。',6:'go・get・comeは後ろの語（up, on, off, home, back）で意味が変わる。go ～ingは「～しに行く」。',7:'have a ～（時・考え・風邪）、take a ～（写真・散歩・風呂）、look for/at/like は前置詞で意味が変わる。',8:'stay at/in/with、arrive at/in のように、後ろの前置詞まで1セットで覚えよう。',9:'〈be動詞＋形容詞＋前置詞〉の形が多い。good at / late for / kind to。',10:'時は in the morning・at night・for a long time、場所は in front of・next to・all over the world。',11:'yesterday・last ～・～ ago があれば過去形。否定文・疑問文は did を使い、動詞は原形。',12:'主語が I・3人称単数なら was、you・複数なら were。〈was/were＋～ing〉は「～していた」。',13:'be going to も will も、あとの動詞は原形。be は主語に合わせて am/are/is。',14:'主語が3人称単数なら has to。don\'t have to は「～する必要はない」。must のあとは原形。',15:'want・hope・decide は to ～、enjoy・finish・stop は ～ing、like・start・begin は両方OK。',16:'when（とき）・if（もし）・because（なので）・before（前に）・after（あとに）のあとは〈主語＋動詞〉。',17:'2つなら er ＋ than、3つ以上なら the ＋ est ＋ of/in。長い語は more / most。good・well → better・best。',18:'as ～ as は形を変えない。not as ～ as は「…ほど～ではない」。A or B から選ぶなら Which。',19:'give・show・tell・send は〈人＋物〉の順。become ＋名詞、look ＋形容詞。',20:'There is/are はあとの名詞の数で決める。疑問文は Is there ～?。命令文は動詞の原形（be動詞なら Be）で始める。',21:'Can I ～?（してもいい？）と Can you ～?（してくれる？）の区別が大切。May I / Could you はていねい。',22:'Would you like ～? はていねいなすすめ。受けるなら Yes, please.、断るなら No, thank you.',23:'How about ～? は提案、How was ～? は感想。How about you? には Me, too. など。',24:'〈What ＋名詞〉で「何の～」。did で聞かれたら過去形、will で聞かれたら will で答える。',25:'Who（だれ）・Whose（だれの）・Why（なぜ）。Who ＋動詞の質問には ～ did. と答える。',26:'When（いつ）・Where（どこ）・What time（何時）。答えの at ＋時刻・場所をよく見る。',27:'How many（数）・How much（値段）・How old（年齢）・How long（長さ・期間）・How often（回数）。',28:'お知らせは「何の知らせか（1行目）」「日付・時刻・場所・料金」を先に押さえる。',29:'メールは From / To / Subject で「だれが・だれに・何の用件」を確認してから本文へ。',30:'手紙は Dear ～, で始まり、日付は右上。「時」を表す語でいつの話かを整理する。',31:'説明文は 5W1H（いつ・どこ・だれ・何・なぜ・どのように）と話の順番を押さえる。質問文を先に読もう。',32:'第1部は最後の発言に注目。疑問詞や依頼・提案の表現から答えを予想する。',33:'第2部は Question の疑問詞を聞き取る。What は内容、Where は場所、When は時、Why は理由。',34:'第3部は少し長い英文。「だれが・いつ・何をする」の流れをつかみ、数・曜日・日付に注意。',35:'不規則動詞は「原形－過去形」を声に出してセットで覚える。3単現・ed・ing のつづりのルールも確認。',99:'4級によく出る語。動詞は例文ごと、名詞はグループで覚えると忘れにくい。'};
 /* 同じ音読みのグループ（書き4択のまちがい選択肢に使う） */
@@ -1330,10 +1533,17 @@ IDRAW.trim().split('\n').forEach((l,i)=>{const [w,m]=l.split('|');ITEMS.push({id
 TBRAW.trim().split('\n').forEach((l,i)=>{const [u,w,m,p]=l.split('|');ITEMS.push({id:'t'+i,cat:'tword',u:+u,w,m,p})});
 ORDRAW.trim().split('\n').forEach((l,i)=>{const [u,ja,pre,w,suf,tip]=l.split('|');ITEMS.push({id:'o'+i,cat:'order',u:+u,ja,pre,w:w.split('/'),suf,tip})});
 CLRAW.trim().split('\n').forEach((l,i)=>{const [u,s,a,w1,w2,w3,ja,tip]=l.split('|');ITEMS.push({id:'c'+i,cat:'cloze',u:+u,s,a,wr:[w1,w2,w3],ja,tip})});
+KKRAW.trim().split('\n').forEach(l=>{const [id,f,lv,s,a,wr,exp]=l.split('|');ITEMS.push({id,cat:'kk',f,lv:+lv,s,a,wr:wr.split('/'),exp})});
 const BYID=Object.fromEntries(ITEMS.map(x=>[x.id,x]));
-const CATNAME={kaki:'漢字の書き',yomi:'漢字の読み',word:'英単語',idiom:'英熟語',tword:'テキスト単語',cloze:'穴うめ',order:'並べかえ'};
+const FN={bushu:'部首',kosei:'熟語の構成',taigi:'対義語',ruigi:'類義語',okuri:'送りがな',yoji:'四字熟語',kun:'同訓異字',goji:'誤字訂正'};
+const CATNAME={kk:'漢検 分野別',kaki:'漢字の書き',yomi:'漢字の読み',word:'英単語',idiom:'英熟語',tword:'テキスト単語',cloze:'穴うめ',order:'並べかえ'};
 const ENG=['word','idiom','tword','cloze','order'];const isEng=c=>ENG.includes(c);
 const SUBJ=c=>isEng(c)?'s-eng':'s-kan';
+/* 分野タグ・難易度（1〜3） */
+const fkey=it=>it.cat==='kk'?'kk_'+it.f:it.cat==='cloze'?(it.u===35?'cl_verb':it.u>=32&&it.u<=34?'cl_lis':it.u>=28?'cl_read':/[.?!]$/.test(it.a)&&it.a.includes(' ')?'cl_conv':'cl_1'):it.cat;
+const FKN=Object.assign({yomi:'漢字の読み',kaki:'漢字の書き',word:'英単語',idiom:'英熟語',tword:'テキスト単語',order:'並べかえ（大問3）',cl_1:'語句の穴うめ（大問1）',cl_conv:'会話文（大問2）',cl_read:'長文（大問4）',cl_lis:'リスニング',cl_verb:'動詞の変化'},Object.fromEntries(Object.entries({bushu:'部首',kosei:'熟語の構成',taigi:'対義語',ruigi:'類義語',okuri:'送りがな',yoji:'四字熟語',kun:'同訓異字',goji:'誤字訂正'}).map(([k,v])=>['kk_'+k,'漢検 '+v])));
+const lvOf=it=>it.cat==='kk'?it.lv:it.cat==='yomi'||it.cat==='kaki'?(/[ぁ-ん]$/.test(it.a)?1:2):it.cat==='cloze'?(it.u>=28&&it.u<=34?3:it.u<=11||it.u===35?1:2):it.cat==='order'?2:it.cat==='tword'?(it.u===99?2:1):1;
+const meta=it=>{const l=lvOf(it);return `<span class="meta">難易度 ${'★'.repeat(l)}${'☆'.repeat(3-l)}・ID ${esc(it.id)}</span>`};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uniq=a=>[...new Set(a)];
@@ -1357,6 +1567,9 @@ function kakiWrong(it){
   return uniq(pool.concat(fill).map(c=>it.a.replace(it.k,c))).filter(x=>x!==it.a).slice(0,3);
 }
 function makeQ(it){
+  if(it.cat==='kk'){let s=it.s,ask='';const k=s.lastIndexOf('　');if((it.f==='yoji'||it.f==='goji')&&k>0){ask=s.slice(k+1);s=s.slice(0,k)}
+    if(!ask)ask={bushu:'正しい部首はどれ？',kosei:'ア〜オのどれにあたる？',taigi:'正しいものを選ぼう',ruigi:'正しいものを選ぼう',okuri:'カタカナを漢字と送りがなで書くと？',kun:'カタカナに合う漢字は？'}[it.f]||'';
+    return{type:'choice',big:it.f!=='kosei'&&it.f!=='bushu',tag:'漢検 '+FN[it.f],prompt:esc(s).replace(/［(.+?)］/g,'<u>$1</u>'),ask,answer:it.a,options:shuf([it.a,...it.wr])}}
   if(it.cat==='yomi'){const pr=esc(it.s).replace('［'+it.kata+'］'+it.tail,'<u>'+esc(it.a)+'</u>');return{type:'choice',big:true,tag:'漢字の読み',prompt:pr,ask:'黄色い漢字の読みは？',answer:it.read,options:shuf([it.read,...yomiWrong(it)])}}
   if(it.cat==='kaki'){const pr=esc(it.s).replace(/［(.+?)］/,'<u>$1</u>');return{type:'choice',big:true,tag:'漢字の書き',prompt:pr,ask:'黄色いところを漢字にすると？',answer:it.a,options:shuf([it.a,...kakiWrong(it)])}}
   if(it.cat==='order'){const nums='①②③④⑤',idx=shuf([0,1,2,3,4]);return{type:'order',tag:'英検 大問3形式 並べかえ',prompt:esc(it.ja),chips:idx.map((k,j)=>({w:it.w[k],n:nums[j]})),answer:it.w.join(' ')}}
@@ -1401,17 +1614,24 @@ function rewardCard(){const r=RW(),n=r.stamps.length,open=r.tickets.filter(x=>!x
   ${open.map(x=>`<div class="ticket"><div><b>ごほうびチケット</b><span>${esc(x.text)}</span><small>${tkDate(x.day)}にゲット・おうちの人に見せよう</small></div><button class="tkuse" data-tk="${x.id}">使った</button></div>`).join('')}
   <details style="margin-top:6px"><summary style="font-size:13px;color:var(--sub)">ごほうびの内容を変える（おうちの人）</summary><input id="rwtext" value="${esc(r.text)}" style="width:100%;font:inherit;font-size:16px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:var(--ink)"><button class="btn sub" id="rwsave" style="margin-top:6px">保存</button></details></div>`}
 /* ===== 出題 ===== */
-const inScope=it=>(it.cat==='kaki'||it.cat==='yomi')?S.kset.includes(it.set):(it.cat==='tword'||it.cat==='cloze'||it.cat==='order')?!(S.uoff||[]).includes(it.u):S.eset.includes(it.set);
+const inScope=it=>it.cat==='kk'?!(S.koff||[]).includes(it.f):(it.cat==='kaki'||it.cat==='yomi')?S.kset.includes(it.set):(it.cat==='tword'||it.cat==='cloze'||it.cat==='order')?!(S.uoff||[]).includes(it.u):S.eset.includes(it.set);
 const isWeak=id=>{const s=st(id);return s&&s.w>0&&s.b<=2};
+/* にがて順：おぼえ度が低い→まちがい回数が多い→最近まちがえた */
+const weakSort=list=>shuf(list).sort((a,b)=>{const x=st(a.id),y=st(b.id);return x.b-y.b||y.w-x.w||(y.last||0)-(x.last||0)});
+function fieldStats(){const m={};ITEMS.forEach(it=>{const s=st(it.id);if(!s)return;const k=fkey(it),o=m[k]||(m[k]={r:0,w:0,weak:0});o.r+=s.r;o.w+=s.w;if(isWeak(it.id))o.weak++});return m}
 function order(list){const t=DAY(),due=x=>{const s=st(x.id);return s&&s.due<=t};return shuf(list.filter(due)).sort((a,b)=>st(a.id).b-st(b.id).b).concat(shuf(list.filter(x=>!st(x.id))),shuf(list.filter(x=>st(x.id)&&!due(x))))}
 function buildSet(kind){
   const pool=ITEMS.filter(inScope);
   if(kind==='mock'){const cz=ITEMS.filter(x=>x.cat==='cloze'),conv=x=>/[.?!]$/.test(x.a)&&x.a.includes(' '),rd=x=>x.u>=28&&x.u<=34;
     return [...shuf(cz.filter(x=>!rd(x)&&x.u!==35&&!conv(x))).slice(0,15),...shuf(cz.filter(x=>!rd(x)&&conv(x))).slice(0,5),...shuf(ITEMS.filter(x=>x.cat==='order')).slice(0,5),...shuf(cz.filter(x=>x.u>=28&&x.u<=31)).slice(0,10)]}
-  if(kind==='weak')return shuf(ITEMS.filter(x=>isWeak(x.id))).slice(0,20);
+  if(kind==='weak')return weakSort(ITEMS.filter(x=>isWeak(x.id))).slice(0,20);
+  if(kind.startsWith('field:')){const f=kind.slice(6),L=ITEMS.filter(x=>fkey(x)===f),w=weakSort(L.filter(x=>isWeak(x.id)));return uniq(w.concat(order(L))).slice(0,20)}
+  if(kind==='kk')return order(pool.filter(x=>x.cat==='kk')).slice(0,20);
   if(kind==='eng')return order(pool.filter(x=>isEng(x.cat))).slice(0,20);
   if(['yomi','kaki','word','idiom','tword','cloze','order'].includes(kind))return order(pool.filter(x=>x.cat===kind)).slice(0,20);
-  const kj=order(pool.filter(x=>x.cat==='yomi'||x.cat==='kaki')),en=order(pool.filter(x=>isEng(x.cat)));
+  /* まちがえた問題を先に（漢字3・英語2まで）→あとはふだんの順 */
+  const wk=weakSort(ITEMS.filter(x=>isWeak(x.id)&&inScope(x))),isK=x=>!isEng(x.cat);
+  const kj=uniq(wk.filter(isK).slice(0,3).concat(order(pool.filter(isK)))),en=uniq(wk.filter(x=>isEng(x.cat)).slice(0,2).concat(order(pool.filter(x=>isEng(x.cat)))));
   const seen=new Set(),k=[];for(const x of kj){const key=x.id.slice(1);if(seen.has(key))continue;seen.add(key);k.push(x);if(k.length>=10)break}
   const out=[];for(let i=0;i<10;i++){if(k[i])out.push(k[i]);if(en[i])out.push(en[i])}return out;
 }
@@ -1441,6 +1661,7 @@ function home(){
    <button class="mode subj s-kan" data-s="漢検4級" data-go="kaki"><b>漢字の書き</b><span>4択・20問</span></button>
    <button class="mode subj s-eng" data-s="英検4級" data-go="word"><b>英単語</b><span>4択・20問</span></button>
    <button class="mode subj s-eng" data-s="英検4級" data-go="idiom"><b>英熟語</b><span>4択・20問</span></button>
+   <button class="mode subj s-kan" data-s="漢検4級" data-go="kk"><b>漢検 分野別</b><span>部首・熟語・対義語など</span></button>
    <button class="mode" data-go="weak"><b>にがて復習</b><span>まちがえた問題 ${weakN}問</span></button>
    <button class="mode subj s-eng" data-s="英検4級" data-go="eng"><b>英語ミックス</b><span>ぜんぶまぜて・20問</span></button>
    <button class="mode subj s-eng" data-s="テキスト" data-go="tword"><b>テキスト単語</b><span>単元ごと・4択</span></button>
@@ -1449,10 +1670,14 @@ function home(){
    <button class="mode subj s-eng" data-s="大問3形式" data-go="order"><b>並べかえ</b><span>タップで英文を組み立てる</span></button>
   </div>
   <button class="btn sub" id="guide" style="margin-top:12px">英検4級ガイド（出題形式・試験時間）</button>
+  <button class="btn sub" id="kguide" style="margin-top:8px">漢検4級ガイド（出題分野）</button>
+  ${weakCard()}
   <h2>出題の範囲</h2>
   <div class="card">
    <p style="margin:0 0 6px;font-weight:900">漢検4級（${kN}語）</p>
    <div class="chips s-kan">${[1,2,3,4].map(n=>`<button class="chip" data-ks="${n}" aria-pressed="${S.kset.includes(n)}">セット${n}</button>`).join('')}</div>
+   <p style="margin:12px 0 6px;font-weight:900">漢検 分野別（${ITEMS.filter(x=>x.cat==='kk').length}問）</p>
+   <div class="chips s-kan">${Object.entries(FN).map(([f,n])=>`<button class="chip" data-kf="${f}" aria-pressed="${!(S.koff||[]).includes(f)}">${n}</button>`).join('')}</div>
    <p style="margin:12px 0 6px;font-weight:900">英検4級（単語${eN}・熟語${pN}）</p>
    <div class="chips s-eng">${['n','v','a','o'].map(p=>`<button class="chip" data-es="${p}" aria-pressed="${S.eset.includes(p)}">${POS[p]}</button>`).join('')}<button class="chip" data-es="p" aria-pressed="${S.eset.includes('p')}">熟語</button></div>
    <p style="margin:12px 0 6px;font-weight:900">英検4級テキスト（単元）</p>
@@ -1463,12 +1688,31 @@ function home(){
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>start(b.dataset.go));
   app.querySelectorAll('[data-ks]').forEach(b=>b.onclick=()=>{const n=+b.dataset.ks;let a=S.kset.includes(n)?S.kset.filter(x=>x!==n):S.kset.concat(n);if(!a.length)a=[n];S.kset=a.sort();save();home()});
   app.querySelectorAll('[data-us]').forEach(b=>b.onclick=()=>{const u=+b.dataset.us,off=S.uoff||[];const on=Object.keys(UNITS).map(Number).filter(x=>!off.includes(x));if(!off.includes(u)&&on.length<=1)return;S.uoff=off.includes(u)?off.filter(x=>x!==u):off.concat(u);save();home()});
-  document.getElementById('guide').onclick=guide;
+  document.getElementById('guide').onclick=guide;document.getElementById('kguide').onclick=kguide;
+  app.querySelectorAll('[data-kf]').forEach(b=>b.onclick=()=>{const f=b.dataset.kf,off=S.koff||[];if(!off.includes(f)&&Object.keys(FN).length-off.length<=1)return;S.koff=off.includes(f)?off.filter(x=>x!==f):off.concat(f);save();home()});
   app.querySelectorAll('[data-es]').forEach(b=>b.onclick=()=>{const n=b.dataset.es;let a=S.eset.includes(n)?S.eset.filter(x=>x!==n):S.eset.concat(n);if(!a.length)a=[n];S.eset=a;save();home()});
   const rd=app.querySelector('[data-redo]');if(rd)rd.onclick=()=>{const list=((S.days[DAY()]||{}).pend||[]).map(id=>BYID[id]).filter(Boolean);if(!list.length){checkDone();home();return}Q={kind:'again',list:list.map(it=>({it,q:makeQ(it)})),i:0,ok:0,miss:[]};show()};
   app.querySelectorAll('[data-tk]').forEach(b=>b.onclick=()=>{if(!b.dataset.k){b.dataset.k=1;b.textContent='本当に使う？';return}const tk=RW().tickets.find(x=>String(x.id)===b.dataset.tk);if(tk)tk.used=true;save();home()});
   const rs=document.getElementById('rwsave');if(rs)rs.onclick=()=>{const v=document.getElementById('rwtext').value.trim();if(v){RW().text=v;save();home()}};
   window.scrollTo(0,0);
+}
+function weakCard(){const m=fieldStats(),L=Object.entries(m).filter(([k,o])=>o.r+o.w>=5).map(([k,o])=>({k,o,p:Math.round(o.r/(o.r+o.w)*100)})).sort((a,b)=>a.p-b.p||b.o.weak-a.o.weak).slice(0,3);
+  if(!L.length)return `<div class="card" style="margin-top:12px"><b>にがて分野チェック</b><p class="note" style="margin:4px 0 0">どの分野も5問以上とくと、正答率が低い分野をここに表示します。</p></div>`;
+  return `<div class="card" style="margin-top:12px"><b>にがて分野 ベスト3</b><div class="list">${L.map(x=>`<div class="row"><span>${esc(FKN[x.k]||x.k)}<br><span class="note" style="margin:0">正答率 ${x.p}%・にがて ${x.o.weak}問</span></span><button class="btn sub" style="width:auto;margin:0;padding:8px 12px" data-go="field:${x.k}">練習</button></div>`).join('')}</div></div>`}
+function kguide(){
+  const cnt=f=>ITEMS.filter(x=>x.cat==='kk'&&x.f===f).length,kN=ITEMS.filter(x=>x.cat==='kaki').length;
+  app.innerHTML=`<div class="qtop"><button class="x" id="back">← もどる</button><b>漢検4級ガイド</b><span></span></div>
+  <div class="card"><h2 style="margin-top:0">中学校在学程度・200点満点</h2><p style="margin:0">対象の漢字は <b>1339字</b>（小学校で習う漢字＋中学で習う一部）。合格のめやすは <b>200点中70％程度</b>。</p></div>
+  <h2>出題される分野とアプリの練習</h2>
+  <div class="list">
+   <div class="row"><span><b>読み</b></span><span class="w">漢字の読み ${kN}問</span></div>
+   <div class="row"><span><b>書き取り</b></span><span class="w">漢字の書き ${kN}問</span></div>
+   ${Object.entries(FN).map(([f,n])=>`<div class="row"><span><b>${n}</b></span><span class="w">漢検 分野別 ${cnt(f)}問</span></div>`).join('')}
+  </div>
+  <p class="note">公式の出題内容には、ほかに「同音異字」もふくまれます（アプリでは「漢字の書き」の選択肢で同じ音の漢字をまぜて練習）。各分野の問題数・配点は回によって変わることがあるため、公式の過去問・サンプル問題で確認してください。</p>
+  <p class="note">出典：日本漢字能力検定協会「各級の出題内容と合格基準」（2026年12月確認）。</p>
+  <button class="btn sub" id="back2">ホームへ</button>`;
+  document.getElementById('back').onclick=home;document.getElementById('back2').onclick=home;window.scrollTo(0,0);
 }
 function kanjiTip(it){const g=(GROUPS.find(x=>x.includes(it.k))||'').split('').filter(c=>c!==it.k&&KJALL.includes(c));const tail=(it.a.match(/[ぁ-ん]+$/)||[''])[0];
   const parts=[];if(tail)parts.push(`送りがなは「${esc(tail)}」`);if(g.length)parts.push(`同じ音でまちがえやすい漢字：${g.slice(0,5).map(esc).join('・')}`);
@@ -1510,7 +1754,7 @@ function showOrder(cur,q,n){
   const it=cur.it,pick=[];
   const draw=()=>{
     app.innerHTML=`<div class="qtop"><button class="x" id="quit">やめる</button><div class="bar"><i style="width:${Q.i/n*100}%"></i></div><span class="pill">${Q.i+1}/${n}</span></div>
-    <div class="card s-eng"><span class="tag">${q.tag}</span><p class="prompt">${q.prompt}</p><p class="ask">下の語句をタップして、正しい順にならべよう</p>
+    <div class="card s-eng"><span class="tag">${q.tag}</span>${meta(it)}<p class="prompt">${q.prompt}</p><p class="ask">下の語句をタップして、正しい順にならべよう</p>
     <div class="osent ens">${esc(it.pre)} ${[0,1,2,3,4].map(k=>`<button class="oslot${k===1||k===3?' key':''}${pick[k]!==undefined?' on':''}" data-k="${k}">${pick[k]!==undefined?esc(q.chips[pick[k]].w):(k===1?'2番目':k===3?'4番目':'')}</button>`).join(' ')} ${esc(it.suf)}</div>
     <div class="ochips">${q.chips.map((c,j)=>`<button class="ochip${pick.includes(j)?' used':''}" data-j="${j}"><small>${c.n}</small> ${esc(c.w)}</button>`).join('')}</div>
     <div id="fb">${pick.length===5?'<button class="btn" id="chk">こたえあわせ</button>':''}</div></div>`;
@@ -1532,7 +1776,7 @@ function showOrder(cur,q,n){
   };
   draw();window.scrollTo(0,0);
 }
-function statsCard(){const rows=[['漢字の読み','yomi'],['漢字の書き','kaki'],['英単語','word'],['英熟語','idiom'],['テキスト','tword'],['穴うめ','cloze'],['並べかえ','order']].map(([n,c])=>{const all=ITEMS.filter(x=>x.cat===c),m=all.filter(x=>{const s=st(x.id);return s&&s.b>=3}).length,p=Math.round(m/all.length*100);return `<div class="stat"><span>${n}</span><div class="bar"><i style="width:${p}%"></i></div><span>${m}/${all.length}</span></div>`}).join('');
+function statsCard(){const rows=[['漢字の読み','yomi'],['漢字の書き','kaki'],['英単語','word'],['英熟語','idiom'],['テキスト','tword'],['穴うめ','cloze'],['並べかえ','order'],...Object.entries(FN).map(([f,n])=>['漢検 '+n,'kk_'+f])].map(([n,c])=>{const all=ITEMS.filter(x=>x.cat===c||fkey(x)===c),m=all.filter(x=>{const s=st(x.id);return s&&s.b>=3}).length,p=Math.round(m/all.length*100);return `<div class="stat"><span>${n}</span><div class="bar"><i style="width:${p}%"></i></div><span>${m}/${all.length}</span></div>`}).join('');
   return `<details class="card" style="margin-top:12px"><summary>おぼえた数（3回以上正解）</summary>${rows}</details>`}
 function start(kind){const list=buildSet(kind);if(!list.length){alertMsg('問題がありません。範囲を選び直してね。');return}Q={kind,list:list.map(it=>({it,q:makeQ(it)})),i:0,ok:0,miss:[],t0:Date.now()};show()}
 function alertMsg(m){const p=document.createElement('p');p.className='fb ng';p.textContent=m;app.prepend(p);setTimeout(()=>p.remove(),2500)}
@@ -1540,7 +1784,7 @@ function show(){
   const cur=Q.list[Q.i],q=cur.q,n=Q.list.length;
   if(q.type==='order')return showOrder(cur,q,n);
   app.innerHTML=`<div class="qtop"><button class="x" id="quit">やめる</button><div class="bar"><i style="width:${Q.i/n*100}%"></i></div><span class="pill">${Q.i+1}/${n}</span></div>
-  <div class="card ${SUBJ(cur.it.cat)}"><span class="tag">${q.tag}</span>${q.lis?`<div class="lisbar"><button class="btn sub" id="say">🔊 英語を聞く</button><button class="btn sub" id="see">英文を見る</button></div>`:''}<p class="prompt${q.en?' en':''}${q.enS?' ens':''}"${q.lis?' hidden':''}>${q.prompt}</p><p class="ask">${q.ask}</p>
+  <div class="card ${SUBJ(cur.it.cat)}"><span class="tag">${q.tag}</span>${meta(cur.it)}${q.lis?`<div class="lisbar"><button class="btn sub" id="say">🔊 英語を聞く</button><button class="btn sub" id="see">英文を見る</button></div>`:''}<p class="prompt${q.en?' en':''}${q.enS?' ens':''}"${q.lis?' hidden':''}>${q.prompt}</p><p class="ask">${q.ask}</p>
   <div class="choices">${q.options.map((o,j)=>`<button class="ch${q.big?' big':''}${q.optEn?' en':''}" data-j="${j}">${esc(o)}</button>`).join('')}</div><div id="fb"></div></div>`;
   window.scrollTo(0,0);
   document.getElementById('quit').onclick=()=>{Q=null;stopSay();home()};
@@ -1548,7 +1792,7 @@ function show(){
   app.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{
     if(app.querySelector('.ch.ok'))return;const pick=q.options[+b.dataset.j],ok=pick===q.answer;
     app.querySelectorAll('.ch').forEach(x=>{if(q.options[+x.dataset.j]===q.answer)x.classList.add('ok')});if(!ok)b.classList.add('ng');
-    const it=cur.it;if(q.lis)app.querySelector('.prompt').hidden=false;const extra=it.cat==='cloze'?`${it.s.includes('(   )')?`<div style="font-family:Helvetica Neue,Arial,sans-serif">${esc(it.s).replace(/&lt;br&gt;/g,' ').replace('(   )','<b>'+esc(it.a)+'</b>')}</div>`:''}<div>${esc(it.ja)}</div><div class="tip1"><b>ワンポイント</b> ${esc(it.tip)}</div>`:it.cat==='tword'?`<div>${esc(it.w)}＝${esc(it.m)}</div><div class="tip1"><b>ワンポイント</b> ${esc(UTIP[it.u])}</div>`:(it.cat==='word'||it.cat==='idiom')?`<div>${esc(it.w)}＝${esc(it.m)}</div>`:`<div>${esc(it.a)}（${esc(it.read||k2h(it.s.match(/［(.+?)］/)[1])+((it.a.match(/[ぁ-ん]+$/)||[''])[0]))}）</div>`+kanjiTip(it);
+    const it=cur.it;if(q.lis)app.querySelector('.prompt').hidden=false;const extra=it.cat==='kk'?`<div class="tip1"><b>解説</b> ${esc(it.exp)}</div>`:it.cat==='cloze'?`${it.s.includes('(   )')?`<div style="font-family:Helvetica Neue,Arial,sans-serif">${esc(it.s).replace(/&lt;br&gt;/g,' ').replace('(   )','<b>'+esc(it.a)+'</b>')}</div>`:''}<div>${esc(it.ja)}</div><div class="tip1"><b>ワンポイント</b> ${esc(it.tip)}</div>`:it.cat==='tword'?`<div>${esc(it.w)}＝${esc(it.m)}</div><div class="tip1"><b>ワンポイント</b> ${esc(UTIP[it.u])}</div>`:(it.cat==='word'||it.cat==='idiom')?`<div>${esc(it.w)}＝${esc(it.m)}</div><div class="tip1"><b>ワンポイント</b> ${it.cat==='word'?POS[it.p]+'。英語→日本語・日本語→英語の両方で言えるようにしよう':'熟語はかたまりで覚えよう。例文の中で使えると本番に強い'}</div>`:`<div>${esc(it.a)}（${esc(it.read||k2h(it.s.match(/［(.+?)］/)[1])+((it.a.match(/[ぁ-ん]+$/)||[''])[0]))}）</div>`+kanjiTip(it);
     document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'ng'} pop"><b>${ok?'せいかい！ ★+1':'おしい！'}</b>${ok?'':`<div>答え：<b>${esc(q.answer)}</b></div>`}${extra}</div><button class="btn" id="nx">つぎへ</button>`;
     record(it.id,ok);if(ok)Q.ok++;else Q.miss.push(cur);
     document.getElementById('nx').onclick=()=>{Q.i++;if(Q.i<Q.list.length)show();else result()};
@@ -1575,7 +1819,7 @@ function result(){
 if(/[?&]test/.test(location.search))window.__T={ITEMS,makeQ};
 checkDone();home();
 /* 自動更新：新しい版が公開されていたら読み込み直す（記録は消えない） */
-const BUILD='2026-12-13-g8';
+const BUILD='2026-12-13-g9';
 async function checkUpdate(){try{const t=await (await fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD&&!Q)location.replace(location.pathname+'?v='+Date.now())}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 }
