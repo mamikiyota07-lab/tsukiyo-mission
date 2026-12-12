@@ -516,10 +516,65 @@ const RIRAW=`11|月の直径は約何km？|約3500km|約1万3000km|約140万km|�
 14|モノコードで高い音が出るのは？|弦を短く・細く・強く張る|弦を長く・太く・弱く張る|弦を長く・細く・弱く張る|弦を短く・太く・弱く張る
 14|音さを強くたたくと音はどうなる？|大きくなるが、高さは変わらない|高くなるが、大きさは変わらない|高くも大きくもなる|音色だけが変わる`;
 RIRAW.trim().split('\n').forEach((l,i)=>{const [u,q,a,...w]=l.split('|');ITEMS.push({id:'ri'+i,cat:'rika',unit:+u,q,a,w})});
-const SUBJ=c=>c==='shakai'?'s-sha':c==='rika'?'s-ri':'s-koku';
+const SNRAW=`11|五角柱の辺の数は？|15|10|7|20
+11|五角柱の頂点の数は？|10|15|7|5
+11|五角柱の面の数は？|7|5|10|15
+11|六角柱の辺の数は？|18|12|8|24
+11|八角柱の頂点の数は？|16|24|10|8
+11|七角柱の面の数は？|9|7|14|21
+11|辺の数が24の角柱は？|八角柱|十二角柱|六角柱|二十二角柱
+11|頂点の数が12の角柱は？|六角柱|十二角柱|四角柱|十角柱
+11|面の数が10の角柱は？|八角柱|十角柱|五角柱|十二角柱
+11|角柱・円柱の体積を求める式は？|底面積×高さ|底面積×2＋側面積|底面のまわりの長さ×高さ|底面積÷高さ
+11|角柱・円柱の側面積を求める式は？|底面のまわりの長さ×高さ|底面積×高さ|底面積×2|底面のまわりの長さ×2
+11|角柱・円柱の表面積を求める式は？|底面積×2＋側面積|底面積＋側面積|底面積×高さ|側面積×2
+11|底面積が75cm²、高さ8cmの五角柱の体積は？|600cm³|83cm³|300cm³|1200cm³
+11|底面が台形（上の辺4cm・下の辺6cm・高さ5cm）、柱の高さ10cmの四角柱の体積は？|250cm³|500cm³|150cm³|200cm³
+11|底面の三角形の辺が3cm・4cm・5cm、高さ6cmの三角柱の側面積は？|72cm²|60cm²|36cm²|84cm²
+11|半径2cm、高さ5cmの円柱の体積は？（円周率3.14）|62.8cm³|31.4cm³|125.6cm³|20cm³
+11|半径3cm、高さ4cmの円柱の側面積は？（円周率3.14）|75.36cm²|37.68cm²|113.04cm²|56.52cm²
+11|円柱の展開図で、側面の長方形の横の長さと同じなのは？|底面の円周|底面の直径|底面の半径|円柱の高さ
+12|みかん2こ＋りんご3こ＝330円、みかん2こ＋りんご1こ＝190円。りんご1こは？|70円|140円|60円|40円
+12|ノート1さつ＋ペン2本＝260円、ノート2さつ＋ペン3本＝430円。ペン1本は？|90円|80円|170円|60円
+12|あんパン3こ＋ジュース1本＝370円、あんパン7こ＋ジュース1本＝690円。あんパン1こは？|80円|320円|130円|90円
+12|ケーキ1こはプリン1この2倍。ケーキ1こ＋プリン3こ＝400円。プリン1こは？|80円|160円|100円|133円
+12|AはBの3倍より10円高い。A1こ＋B2こ＝260円。B1こは？|50円|160円|62円|40円
+12|あ＋い＝120円、い＋う＝150円、あ＋う＝130円。あ＋い＋うは？|200円|400円|250円|130円
+12|箱＋ボール5こ＝790g、箱＋ボール3こ＝510g。ボール1こは？|140g|280g|90g|70g
+12|ミカン4こ＋モモ6こと、ミカン5こ＋モモ4こ。モモの数をそろえるには何こにする？|12こ|24こ|10こ|6こ
+12|「Aは1こ、Bの2倍」。A3こをBにおきかえると？|B6こ|B5こ|B3こ|B2こ
+12|「AはBの3倍より10円高い」。A2こをBにおきかえると？|B6こ＋20円|B6こ＋10円|B5こ＋20円|B3こ＋20円
+12|一方の数量を消して、もう一方を求める問題を何という？|消去算|つるかめ算|和差算|植木算
+13|12分で960m歩く人の速さは？|分速80m|分速800m|分速8m|時速80m
+13|秒速5mは分速何m？|300m|50m|3000m|12m
+13|時速3kmは分速何m？|50m|180m|500m|30m
+13|時速72kmは秒速何m？|20m|1200m|72m|200m
+13|秒速5mは時速何km？|18km|300km|1.8km|180km
+13|分速250mは時速何km？|15km|0.15km|150km|4km
+13|時速90kmは分速何m？|1500m|5400m|150m|90m
+13|分速60mで16分歩くと何m進む？|960m|76m|1000m|600m
+13|時速72kmの車で45分走ると何km進む？|54km|3240km|96km|27km
+13|1200mを分速75mで歩くと何分？|16分|90分|20分|1275分
+13|24kmを時速40kmで走ると何分？|36分|60分|24分|16分
+13|秒速3mで2分30秒走ると何m？|450m|75m|90m|360m
+13|4.2kmを分速50mで歩くと？|1時間24分|84時間|1時間42分|8時間24分
+13|12分は何時間？（分数）|5分の1時間|12分の1時間|6分の1時間|2分の1時間
+13|速さを求める式は？|道のり÷時間|道のり×時間|時間÷道のり|速さ×時間
+14|4、2、5、6、4の平均は？|4.2|4|21|5
+14|合計を求める式は？|平均×個数|平均÷個数|個数÷平均|平均＋個数
+14|4教科の平均が77点。国語83点・算数72点・社会74点のとき理科は？|79点|77点|308点|75点
+14|男子3人の平均34kg、女子2人の平均32kg。5人の平均は？|33.2kg|33kg|66kg|34kg
+14|6才が3人、7才が4人、□才が3人。全員の平均7.9才。□は？|11才|8才|9才|10才
+14|1〜3回の平均82点、1〜4回の平均76点。4回目の点数は？|58点|76点|70点|64点
+14|今までの平均70点。次に100点で平均75点。次は何回目？|6回目|5回目|7回目|30回目
+14|平均の面積図で、たて・横・面積はそれぞれ何を表す？|平均・個数・合計|個数・平均・合計|合計・個数・平均|平均・合計・個数
+14|大人8人の平均30才、子ども□人の平均15才、全員の平均21才。子どもは何人？|12人|8人|15人|9人
+14|5個の平均12g、C・D・Eの平均9g、AはBより5g軽い。Bは？|19g|14g|33g|16.5g`;
+SNRAW.trim().split('\n').forEach((l,i)=>{const [u,q,a,...w]=l.split('|');ITEMS.push({id:'sn'+i,cat:'sansu',unit:+u,q,a,w})});
+const SUBJ=c=>c==='shakai'?'s-sha':c==='rika'?'s-ri':c==='sansu'?'s-san':'s-koku';
 ITEMS.forEach(x=>{if(!x.test)x.test=KOTOBA_TEST});
 const BYID=Object.fromEntries(ITEMS.map(x=>[x.id,x]));
-const CATNAME={kanji:'漢字',yomi:'漢字の読み',shakai:'社会',rika:'理科',kotowaza:'ことわざ',wago:'和語',rui:'類義語',tai:'対義語',conj:'接続語',judge:'読解・文法'};
+const CATNAME={kanji:'漢字',yomi:'漢字の読み',shakai:'社会',rika:'理科',sansu:'算数',kotowaza:'ことわざ',wago:'和語',rui:'類義語',tai:'対義語',conj:'接続語',judge:'読解・文法'};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pick=(arr,n,not)=>shuf([...new Set(arr)].filter(x=>!not.includes(x))).slice(0,n);
@@ -539,7 +594,7 @@ function yomiWrong(it){
   const out=shuf([...pri]);shuf([...rest]).forEach(x=>{if(!out.includes(x))out.push(x)});return out.slice(0,2);
 }
 function makeQ(it,mode){
-  if(it.cat==='shakai'||it.cat==='rika')return{type:'choice',tag:(it.cat==='rika'?'理科':'社会')+' 第'+it.unit+'回',prompt:esc(it.q),ask:'正しいものをえらぼう',answer:it.a,options:shuf([it.a,...it.w])};
+  if(it.cat==='shakai'||it.cat==='rika'||it.cat==='sansu')return{type:'choice',tag:CATNAME[it.cat]+' 第'+it.unit+'回',prompt:esc(it.q),ask:'正しいものをえらぼう',answer:it.a,options:shuf([it.a,...it.w])};
   if(it.cat==='yomi'){const pr=esc(it.s).replace('［'+it.kata+'］'+it.tail,'<u>'+esc(it.a)+'</u>');return{type:'choice',big:true,tag:'読み 第'+it.unit+'回',prompt:pr,ask:'黄色い漢字の読みは？',answer:it.read,options:shuf([it.read,...yomiWrong(it)])}}
   if(it.cat==='kanji'){
     if(mode==='card')return{type:'card',tag:'漢字 第'+it.unit+'回',prompt:kanjiSentence(it),answer:it.a,hint:HINT[it.k]||''};
@@ -592,7 +647,7 @@ function rewardCard(){const r=RW(),t=DAY();
    <p class="note" style="margin:4px 0 0">1日20問（どの練習でもOK）＋その日まちがえた問題を直すと、月が1つ光るよ。ぜんぶ光ったら「<b style="color:var(--gold)">${esc(r.text)}</b>」のチケット！</p>
    ${open.map(x=>`<div class="ticket"><div><b>ごほうびチケット</b><span>${esc(x.text)}</span><small>${tkDate(x.day)}にゲット・おうちの人に見せてね</small></div><button class="tkuse" data-tk="${x.id}">使った</button></div>`).join('')}</div>`}
 const tkDate=d=>{const x=new Date(d*864e5);return (x.getUTCMonth()+1)+'/'+x.getUTCDate()};
-const catOk=it=>it.cat==='yomi'||it.cat==='shakai'||it.cat==='rika'||S.cats.includes(it.cat);
+const catOk=it=>it.cat==='yomi'||it.cat==='shakai'||it.cat==='rika'||it.cat==='sansu'||S.cats.includes(it.cat);
 const curUnits=()=>{const t=TESTS.find(x=>x.id===S.test)||TESTS[0];S.unitSel=S.unitSel||{};const u=(S.unitSel[t.id]||t.units).filter(x=>t.units.includes(x));return u.length?u:t.units};
 const inScope=it=>catOk(it)&&it.test===S.test&&(!it.unit||curUnits().includes(it.unit));
 const isWeak=id=>{const s=st(id);return s&&s.w>0&&s.b<=2};
@@ -600,12 +655,12 @@ function buildSet(kind){
   const t=DAY(),pool=ITEMS.filter(inScope),past=ITEMS.filter(x=>catOk(x)&&x.test!==S.test&&isWeak(x.id));
   if(kind==='weak')return shuf(ITEMS.filter(x=>catOk(x)&&isWeak(x.id))).sort((a,b)=>(b.test===S.test)-(a.test===S.test)).slice(0,20);
   const mix=(cur,old,n)=>{const o=shuf(old).slice(0,Math.round(n*0.2)),c=cur.slice(0,n-o.length);return shuf(c.concat(o,cur.slice(n-o.length)).slice(0,n))};
-  if(kind==='shakai'||kind==='rika'){const t3=DAY(),sp=pool.filter(x=>x.cat===kind),d3=x=>{const s=st(x.id);return s&&s.due<=t3};return mix(shuf(sp.filter(d3)).concat(shuf(sp.filter(x=>!st(x.id))),shuf(sp.filter(x=>st(x.id)&&!d3(x)))),past.filter(x=>x.cat===kind),20)}
+  if(kind==='shakai'||kind==='rika'||kind==='sansu'){const t3=DAY(),sp=pool.filter(x=>x.cat===kind),d3=x=>{const s=st(x.id);return s&&s.due<=t3};return mix(shuf(sp.filter(d3)).concat(shuf(sp.filter(x=>!st(x.id))),shuf(sp.filter(x=>st(x.id)&&!d3(x)))),past.filter(x=>x.cat===kind),20)}
   if(kind==='yomi'){const t2=DAY(),yp=pool.filter(x=>x.cat==='yomi'),dd=x=>{const s=st(x.id);return s&&s.due<=t2};return mix(shuf(yp.filter(dd)).concat(shuf(yp.filter(x=>!st(x.id))),shuf(yp.filter(x=>st(x.id)&&!dd(x)))),past.filter(x=>x.cat==='yomi'),20)}
   if(kind==='card')return shuf(pool.filter(x=>x.cat==='kanji')).sort((a,b)=>(isWeak(b.id)-isWeak(a.id))).slice(0,15);
   const due=x=>{const s=st(x.id);return s&&s.due<=t};
   const order=list=>{const d=shuf(list.filter(due)).sort((a,b)=>st(a.id).b-st(b.id).b),n=shuf(list.filter(x=>!st(x.id))),rest=shuf(list.filter(x=>st(x.id)&&!due(x)));return d.concat(n,rest)};
-  const k=mix(order(pool.filter(x=>x.cat==='kanji')),past.filter(x=>x.cat==='kanji'),10),isG=x=>x.cat!=='kanji'&&x.cat!=='yomi'&&x.cat!=='shakai'&&x.cat!=='rika',gc=pool.filter(isG),g=gc.length?mix(order(gc),past.filter(isG),10):order(ITEMS.filter(x=>isG(x)&&catOk(x))).slice(0,10);
+  const k=mix(order(pool.filter(x=>x.cat==='kanji')),past.filter(x=>x.cat==='kanji'),10),isG=x=>x.cat!=='kanji'&&x.cat!=='yomi'&&x.cat!=='shakai'&&x.cat!=='rika'&&x.cat!=='sansu',gc=pool.filter(isG),g=gc.length?mix(order(gc),past.filter(isG),10):order(ITEMS.filter(x=>isG(x)&&catOk(x))).slice(0,10);
   const out=[];for(let i=0;i<10;i++){if(k[i])out.push(k[i]);if(g[i])out.push(g[i])}return out;
 }
 function streak(){let n=0,t=DAY();if(!S.days[t])t--;while(S.days[t]&&S.days[t].n>=10){n++;t--}return n}
@@ -640,6 +695,7 @@ function home(keep){const y=window.scrollY;
     <button class="mode subj s-koku" data-s="国語" data-go="yomi"><b>読みだけ特訓</b><span>漢字の読みを3択で（20問ずつ）</span></button>
     <button class="mode subj s-sha" data-s="社会" data-go="shakai"><b>社会4択</b><span>農業の産地・用語（20問ずつ）</span></button>
     <button class="mode subj s-ri" data-s="理科" data-go="rika"><b>理科4択</b><span>月・気体・燃え方・音（20問ずつ）</span></button>
+    <button class="mode subj s-san" data-s="算数" data-go="sansu"><b>算数4択</b><span>角柱・消去算・速さ・平均（20問ずつ）</span></button>
     <button class="mode" data-go="weak"><b>にがて復習</b><span>まちがえた問題 ${weakN}問</span></button>
     <button class="mode subj s-koku" data-s="国語" data-go="card"><b>書き取りカード</b><span>紙に書いてからめくる</span></button>
   </div>
@@ -650,7 +706,7 @@ function home(keep){const y=window.scrollY;
    <div class="chips">${(TESTS.find(t=>t.id===S.test)||TESTS[0]).units.map(u=>`<button class="chip" data-u="${u}" aria-pressed="${curUnits().includes(u)}">第${u}回</button>`).join('')}<button class="chip" data-u="all">ぜんぶ</button></div>
    <p class="note" style="margin:8px 0 0">えらんだ範囲から8割、前のテスト範囲の苦手から2割出ます。語句（ことわざなど）は下の「種類」でえらべます。</p></div>
   <h2>出す問題の種類</h2>
-  <div class="chips" id="cats" style="margin-top:8px">${Object.keys(CATNAME).filter(c=>c!=='yomi'&&c!=='shakai'&&c!=='rika').map(c=>`<button class="chip subj s-koku" data-c="${c}" aria-pressed="${S.cats.includes(c)}">${CATNAME[c]}</button>`).join('')}</div>
+  <div class="chips" id="cats" style="margin-top:8px">${Object.keys(CATNAME).filter(c=>c!=='yomi'&&c!=='shakai'&&c!=='rika'&&c!=='sansu').map(c=>`<button class="chip subj s-koku" data-c="${c}" aria-pressed="${S.cats.includes(c)}">${CATNAME[c]}</button>`).join('')}</div>
   <details style="margin-top:14px"><summary>おうちの人へ（記録）</summary>${parent()}</details>`;
   lockH();window.scrollTo(0,keep?y:0);
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>start(b.dataset.go));
@@ -721,7 +777,7 @@ function result(){
   const party=nt?`<div class="party pop"><svg class="full" viewBox="0 0 110 110"><circle cx="55" cy="55" r="44" fill="#fff4c2" stroke="#ffd84d" stroke-width="5"/><circle cx="40" cy="44" r="7" fill="#f1e2a0"/><circle cx="66" cy="68" r="5" fill="#f1e2a0"/><circle cx="70" cy="38" r="3.5" fill="#f1e2a0"/></svg><p style="font-size:20px;font-weight:900;margin:8px 0 2px">満月になった！</p><p style="margin:0">ごほうびチケット「<b style="color:var(--gold)">${esc(nt.text)}</b>」をゲット！<br>ホームのチケットをおうちの人に見せてね。</p></div>`:'';
   app.innerHTML=party+msg+lit+`<div class="result"><div style="display:flex;justify-content:center">${CAT(p>=70?'ok':'')}</div><p style="margin:8px 0">${p===100?'パーフェクト！月がかがやいた':p>=70?'よくがんばったね！':'まちがえた問題は明日また出るよ'}</p><div class="score">${Q.ok}<span style="font-size:24px">/${n}</span></div></div>
   ${Q.miss.length?`<h2>まちがえた問題</h2><div class="list">${Q.miss.map(m=>`<div class="row"><span>${m.it.q?esc(m.it.q):!m.it.p?m.q.prompt.replace(/<\/?u>/g,''):esc(m.it.p[0])}</span><span class="w">${esc(m.q.answer)}</span></div>`).join('')}</div>`:''}
-  ${['yomi','shakai','rika'].includes(Q.kind)?`<button class="btn subj ${SUBJ(Q.kind)}" id="more">つづけて20問</button>`:''}<button class="btn${['yomi','shakai','rika'].includes(Q.kind)?' sub':''}" id="hm">ホームへ</button>${Q.miss.length?'<button class="btn sub" id="again">まちがえた問題だけもう一度</button>':''}`;
+  ${['yomi','shakai','rika','sansu'].includes(Q.kind)?`<button class="btn subj ${SUBJ(Q.kind)}" id="more">つづけて20問</button>`:''}<button class="btn${['yomi','shakai','rika','sansu'].includes(Q.kind)?' sub':''}" id="hm">ホームへ</button>${Q.miss.length?'<button class="btn sub" id="again">まちがえた問題だけもう一度</button>':''}`;
   lockH();window.scrollTo(0,0);
   document.getElementById('hm').onclick=()=>{Q=null;home()};
   const mo=document.getElementById('more');if(mo)mo.onclick=()=>start(Q.kind);
@@ -730,7 +786,7 @@ function result(){
 checkDone();
 home();
 /* 自動更新：新しい版が公開されていたら読み込み直す（記録は消えない） */
-const BUILD='2026-12-12-r2';
+const BUILD='2026-12-13-s1';
 async function checkUpdate(){try{const t=await (await fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD&&!Q)location.replace(location.pathname+'?v='+Date.now())}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 }
