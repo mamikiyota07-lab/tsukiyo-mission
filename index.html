@@ -729,6 +729,10 @@ function result(){
 }
 checkDone();
 home();
+/* 自動更新：新しい版が公開されていたら読み込み直す（記録は消えない） */
+const BUILD='2026-12-12-r2';
+async function checkUpdate(){try{const t=await (await fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD&&!Q)location.replace(location.pathname+'?v='+Date.now())}catch(e){}}
+checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 }
 </script>
 
