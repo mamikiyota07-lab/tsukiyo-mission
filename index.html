@@ -481,6 +481,7 @@ const IV=[0,1,2,4,7,14];
 let S={items:{},days:{},stars:0,test:LATEST,seen:LATEST,cats:['kanji','kotowaza','wago','rui','tai','conj','judge']};
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
 if(S.seen!==LATEST||!TESTS.some(t=>t.id===S.test)){S.test=LATEST;S.seen=LATEST}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 ITEMS.forEach(it=>{if(it.weak&&!S.items[it.id])S.items[it.id]={b:1,due:DAY(),r:0,w:1}});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const st=id=>S.items[id];
@@ -488,13 +489,15 @@ function record(id,ok){
   const s=S.items[id]||{b:0,due:0,r:0,w:0},t=DAY();
   if(ok){s.r++;s.b=Math.min(5,s.b+1);S.stars++}else{s.w++;s.b=1}
   s.due=t+IV[s.b];s.last=t;S.items[id]=s;
-  const d=S.days[t]||{n:0,ok:0};d.n++;if(ok)d.ok++;S.days[t]=d;
-  save();
+  const d=S.days[t]||{n:0,ok:0};d.n++;if(ok)d.ok++;
+  const pd=d.pend||[];if(ok){d.pend=pd.filter(x=>x!==id)}else if(!d.done&&!pd.includes(id)){d.pend=pd.concat(id)}
+  S.days[t]=d;save();
 }
+function checkDone(){const d=S.days[DAY()];if(d&&!d.done&&d.n>=20&&!(d.pend&&d.pend.length))markDone()}
 /* ---------- ごほうび：1日20問の日をスタンプ。決めた日数たまったらチケット ---------- */
 const RW=()=>{S.reward=Object.assign({text:'すきなおやつを1つ',need:7,mode:'total',stamps:[],tickets:[]},S.reward||{});return S.reward};
 let NEWTICKET=null;
-function markDone(){const t=DAY(),d=S.days[t]||(S.days[t]={n:0,ok:0});if(d.done)return;d.done=true;d.pend=null;stampDay(t);save()}
+function markDone(){const t=DAY(),d=S.days[t]||(S.days[t]={n:0,ok:0});if(d.done)return;d.done=true;d.pend=[];stampDay(t);save()}
 function stampDay(t){const r=RW();if(r.stamps.includes(t))return;
   if(r.mode==='streak'&&r.stamps.length&&t-r.stamps[r.stamps.length-1]>1)r.stamps=[];
   r.stamps.push(t);
@@ -506,7 +509,7 @@ function rewardCard(){const r=RW(),t=DAY();
   const open=r.tickets.filter(x=>!x.used);
   return `<div class="card reward"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b style="font-size:17px">ごほうびまで あと${left}日</b><span class="note" style="margin:0">${r.mode==='streak'?'毎日つづけて':'ミッション達成した日'} ${n}/${r.need}</span></div>
    <div class="moons">${moons}</div>
-   <p class="note" style="margin:4px 0 0">ミッション20問＋まちがい直しで月が1つ光るよ。ぜんぶ光ったら「<b style="color:var(--gold)">${esc(r.text)}</b>」のチケット！</p>
+   <p class="note" style="margin:4px 0 0">1日20問（どの練習でもOK）＋その日まちがえた問題を直すと、月が1つ光るよ。ぜんぶ光ったら「<b style="color:var(--gold)">${esc(r.text)}</b>」のチケット！</p>
    ${open.map(x=>`<div class="ticket"><div><b>ごほうびチケット</b><span>${esc(x.text)}</span><small>${tkDate(x.day)}にゲット・おうちの人に見せてね</small></div><button class="tkuse" data-tk="${x.id}">使った</button></div>`).join('')}</div>`}
 const tkDate=d=>{const x=new Date(d*864e5);return (x.getUTCMonth()+1)+'/'+x.getUTCDate()};
 const catOk=it=>it.cat==='yomi'||it.cat==='shakai'||S.cats.includes(it.cat);
@@ -548,9 +551,9 @@ function home(keep){const y=window.scrollY;
   const C=2*Math.PI*40;
   app.innerHTML=`<div class="sky"><div class="top"><h1>月夜のことばミッション</h1><span class="pill">★ <b>${S.stars}</b></span></div>${scene(rw.stamps.length/rw.need)}</div>
   <div class="card mission"><svg class="ring" viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" stroke="#54448a" stroke-width="10" fill="none"/><circle cx="48" cy="48" r="40" stroke="#ffd84d" stroke-width="10" fill="none" stroke-linecap="round" stroke-opacity="${frac?1:0}" stroke-dasharray="${C*frac} ${C}" transform="rotate(-90 48 48)"/><text x="48" y="54" text-anchor="middle" font-size="20" font-weight="900" fill="#f6f2ff">${Math.min(today.n,20)}/20</text></svg>
-  <div><strong>${today.n>=20?'今日のミッション達成！':'今日のミッション'}</strong><p><span style="color:#ff6b6b;font-weight:900">国語</span>：漢字10問＋ことば10問（約10分）</p><p>連続 <b style="color:var(--gold)">${streak()}</b> 日</p></div></div>
+  <div><strong>${today.done?'今日の月が光った！':today.n>=20?'あとは まちがい直し！':'今日のミッション'}</strong><p><span style="color:#ff6b6b;font-weight:900">国語</span>：漢字10問＋ことば10問（約10分）</p><p>連続 <b style="color:var(--gold)">${streak()}</b> 日</p></div></div>
   <button class="btn subj s-koku" data-go="mission">${today.n>=20?'もう1セットやる':'ミッションをはじめる'}</button>
-  ${today.pend&&!today.done?'<button class="btn subj s-koku" data-redo="1" style="margin-top:8px">まちがい直しをして月を光らせる</button>':''}
+  ${today.pend&&today.pend.length&&!today.done?'<button class="btn subj s-koku" data-redo="1" style="margin-top:8px">まちがい直しをして月を光らせる</button>':''}
   ${rewardCard()}
   <h2>ほかの練習</h2>
   <div class="grid2">
@@ -573,7 +576,7 @@ function home(keep){const y=window.scrollY;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.test=b.dataset.t;save();home(true)});
   app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const t=TESTS.find(x=>x.id===S.test)||TESTS[0];S.unitSel=S.unitSel||{};if(b.dataset.u==='all'){S.unitSel[t.id]=t.units.slice()}else{const u=+b.dataset.u,c=curUnits();let n=c.includes(u)?c.filter(x=>x!==u):c.concat(u);if(!n.length)n=[u];S.unitSel[t.id]=n.sort((a,b)=>a-b)}save();home(true)});
   app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const c=b.dataset.c;S.cats=S.cats.includes(c)?S.cats.filter(x=>x!==c):S.cats.concat(c);if(!S.cats.length)S.cats=[c];save();home(true)});
-  const rd=app.querySelector('[data-redo]');if(rd)rd.onclick=()=>{const ids=(S.days[DAY()]||{}).pend||[];const list=ids.map(id=>BYID[id]).filter(Boolean);if(!list.length){markDone();home();return}Q={kind:'again',from:'mission',list:list.map(it=>({it,q:makeQ(it,'choice')})),i:0,ok:0,miss:[]};show()};
+  const rd=app.querySelector('[data-redo]');if(rd)rd.onclick=()=>{const ids=(S.days[DAY()]||{}).pend||[];const list=ids.map(id=>BYID[id]).filter(Boolean);if(!list.length){checkDone();home();return}Q={kind:'again',from:'redo',list:list.map(it=>({it,q:makeQ(it,'choice')})),i:0,ok:0,miss:[]};show()};
   app.querySelectorAll('[data-tk]').forEach(b=>b.onclick=()=>{if(!b.dataset.k){b.dataset.k=1;b.textContent='本当に使う？';return}const tk=RW().tickets.find(x=>String(x.id)===b.dataset.tk);if(tk){tk.used=true;tk.usedDay=DAY()}save();home(true)});
   const rt=document.getElementById('rwText'),rn=document.getElementById('rwNeed'),rm=document.getElementById('rwMode');
   if(rt)rt.onchange=()=>{RW().text=rt.value.trim()||'すきなおやつを1つ';save();home(true)};
@@ -629,10 +632,11 @@ function next(){Q.i++;if(Q.i<Q.list.length)show();else result()}
 function result(){
   const n=Q.list.length,p=Math.round(Q.ok/n*100);
   let msg='';const td=S.days[DAY()]||{};
-  if(Q.kind==='mission'&&!td.done){if(!Q.miss.length)markDone();else{td.pend=Q.miss.map(m=>m.it.id);S.days[DAY()]=td;save();msg='<div class="fb ng" style="margin-top:14px;text-align:center"><b>あと少し！</b><br>下の「まちがえた問題だけもう一度」までやると、今日の月が光るよ。</div>'}}
-  else if(Q.kind==='again'&&Q.from==='mission'&&!td.done){markDone()}
+  const wasDone=!!td.done;checkDone();const td2=S.days[DAY()]||{};
+  if(!td2.done){const left=Math.max(0,20-(td2.n||0)),pn=(td2.pend||[]).length;
+    msg='<div class="fb ng" style="margin-top:14px;text-align:center"><b>今日の月まで あと少し！</b><br>'+(left?'あと'+left+'問とく':'')+(left&&pn?'＋':'')+(pn?'まちがえた'+pn+'問を直す':'')+'と、今日の月が光るよ。</div>'}
   const nt=NEWTICKET;NEWTICKET=null;
-  const lit=(Q.kind==='mission'||Q.from==='mission')&&(S.days[DAY()]||{}).done&&!nt?'<div class="fb ok" style="margin-top:14px;text-align:center"><b>今日の月が光った！</b></div>':'';
+  const lit=!wasDone&&(S.days[DAY()]||{}).done&&!nt?'<div class="fb ok" style="margin-top:14px;text-align:center"><b>今日の月が光った！</b></div>':'';
   const party=nt?`<div class="party pop"><svg class="full" viewBox="0 0 110 110"><circle cx="55" cy="55" r="44" fill="#fff4c2" stroke="#ffd84d" stroke-width="5"/><circle cx="40" cy="44" r="7" fill="#f1e2a0"/><circle cx="66" cy="68" r="5" fill="#f1e2a0"/><circle cx="70" cy="38" r="3.5" fill="#f1e2a0"/></svg><p style="font-size:20px;font-weight:900;margin:8px 0 2px">満月になった！</p><p style="margin:0">ごほうびチケット「<b style="color:var(--gold)">${esc(nt.text)}</b>」をゲット！<br>ホームのチケットをおうちの人に見せてね。</p></div>`:'';
   app.innerHTML=party+msg+lit+`<div class="result"><div style="display:flex;justify-content:center">${CAT(p>=70?'ok':'')}</div><p style="margin:8px 0">${p===100?'パーフェクト！月がかがやいた':p>=70?'よくがんばったね！':'まちがえた問題は明日また出るよ'}</p><div class="score">${Q.ok}<span style="font-size:24px">/${n}</span></div></div>
   ${Q.miss.length?`<h2>まちがえた問題</h2><div class="list">${Q.miss.map(m=>`<div class="row"><span>${m.it.q?esc(m.it.q):!m.it.p?m.q.prompt.replace(/<\/?u>/g,''):esc(m.it.p[0])}</span><span class="w">${esc(m.q.answer)}</span></div>`).join('')}</div>`:''}
@@ -642,6 +646,7 @@ function result(){
   const mo=document.getElementById('more');if(mo)mo.onclick=()=>start(Q.kind);
   const ag=document.getElementById('again');if(ag)ag.onclick=()=>{Q={kind:'again',from:Q.kind==='mission'||Q.from==='mission'?'mission':Q.kind,list:Q.miss.map(m=>({it:m.it,q:makeQ(m.it,m.q.type==='card'?'card':'choice')})),i:0,ok:0,miss:[]};show()};
 }
+checkDone();
 home();
 }
 </script>
