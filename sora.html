@@ -63,12 +63,12 @@ h2{font-size:18px;font-weight:900;margin:18px 0 8px}
 .x{background:none;border:0;color:var(--sub);font-weight:900;font-size:15px;font-family:inherit;cursor:pointer;min-height:40px}
 .prompt{font-size:21px;font-weight:700;line-height:1.7;margin:10px 0 4px;overflow-wrap:anywhere}
 .prompt u{text-decoration:none;color:var(--gold);font-weight:900;border-bottom:3px solid var(--gold)}
-.prompt.en{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;font-size:28px;font-weight:800;letter-spacing:.01em}
+.prompt.en{font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;font-size:30px;font-weight:400;letter-spacing:.03em}
 .ask{color:var(--sub);font-size:14px;margin:0 0 10px}
 .choices{display:grid;gap:8px}
 .ch{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;text-align:left;font-weight:700;font-size:18px;line-height:1.45;font-family:inherit;cursor:pointer;min-height:54px}
 .ch.big{font-size:24px;text-align:center;font-weight:900}
-.ch.en{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;font-size:20px}
+.ch.en{font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;font-size:21px;font-weight:400;letter-spacing:.02em}
 .ch.ok{border-color:var(--ok);background:#123d36}
 .ch.ng{border-color:var(--ng);background:#4a1a33}
 .fb{margin-top:12px;border-radius:14px;padding:12px 14px;font-size:15px}
@@ -816,7 +816,7 @@ function result(){
 if(/[?&]test/.test(location.search))window.__T={ITEMS,makeQ};
 checkDone();home();
 /* 自動更新：新しい版が公開されていたら読み込み直す（記録は消えない） */
-const BUILD='2026-12-13-g3';
+const BUILD='2026-12-13-g4';
 async function checkUpdate(){try{const t=await (await fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD&&!Q)location.replace(location.pathname+'?v='+Date.now())}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 }
