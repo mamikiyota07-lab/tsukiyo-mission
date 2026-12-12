@@ -67,6 +67,13 @@ h2{font-size:18px;font-weight:900;margin:18px 0 8px}
 .prompt.ens u{border-bottom:none;color:var(--gold);font-weight:700}
 .tip1{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(255,216,77,.12);border:1px dashed var(--gold);font-size:14.5px}
 .tip1 b{color:var(--gold)}
+.lisbar{display:flex;gap:8px;margin:6px 0}.lisbar .btn{margin:0;flex:1;padding:10px}
+.osent{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:18px;line-height:2.4;margin:10px 0}
+.oslot{min-width:64px;min-height:38px;padding:4px 8px;border-radius:8px;border:1.5px dashed rgba(255,255,255,.45);background:transparent;color:var(--ink,#fff);font:inherit;font-size:16px;vertical-align:middle;cursor:pointer}
+.oslot.key{border-color:var(--gold)}.oslot:not(.on){color:var(--gold);font-size:11px}.oslot.on{border-style:solid;background:rgba(255,255,255,.08)}
+.ochips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.ochip{padding:10px 14px;border-radius:12px;border:1.5px solid rgba(120,200,255,.6);background:rgba(120,200,255,.1);color:inherit;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:17px;cursor:pointer}
+.ochip small{color:var(--gold)}.ochip.used{opacity:.25;pointer-events:none}
 .prompt.en{font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;font-size:30px;font-weight:400;letter-spacing:.03em}
 .ask{color:var(--sub);font-size:14px;margin:0 0 10px}
 .choices{display:grid;gap:8px}
@@ -992,7 +999,56 @@ const TBRAW=`1|answer the phone|電話に出る|p
 99|happiest|happy の最上級（y→i）|a
 99|most beautiful|いちばん美しい|a
 99|of all|すべて（みんな）の中で|p
-99|in my family|家族の中で|p`;
+99|in my family|家族の中で|p
+28|Date|日付、期日|n
+28|Time|時刻、時間|n
+28|Place|場所、会場|n
+28|opening hours|営業時間|p
+28|cost|値段、費用|n
+28|Don't miss ~.|～をお見逃しなく。|p
+28|from ~ to ...|～から…まで|p
+28|Open|開店時間、開始時刻|n
+28|Close|閉店時間、終了時刻|n
+28|meeting place|集合場所|p
+29|Can you come to ~?|～に来られますか。|p
+29|Please tell me about ~.|～について教えてください。|p
+29|How is your new ~?|新しい～はどうですか。|p
+29|I want to tell you about ~.|～について伝えたいことがあります。|p
+29|I'll come and see you.|あなたに会いに行きます。|p
+29|Your friend,|あなたの友達より（結び）|p
+30|Dear ~,|～様、親愛なる～（書き出し）|p
+30|Sincerely,|敬具（結び）|p
+30|a.m.|午前|o
+30|p.m.|午後|o
+30|in the afternoon|午後に|p
+30|I'm looking forward to hearing from you.|お返事を楽しみに待っています。|p
+32|I will.|そうします。|p
+32|Here you are.|はい、どうぞ。|p
+32|I'm coming.|今行きます。|p
+32|You, too.|あなたもね。|p
+32|See you.|またね。|p
+33|What are they talking about?|彼らは何について話していますか。|p
+33|What is the girl's problem?|女の子の問題は何ですか。|p
+33|How does Sally get there?|サリーはそこへどうやって行きますか。|p
+99|May I help you?|何かお探しですか。|p
+99|I'll take it.|それを買います。|p
+99|What size do you want?|どのサイズにしますか。|p
+99|Go straight.|まっすぐ行ってください。|p
+99|Turn left at the second corner.|2番目の角で左に曲がってください。|p
+99|Just around the corner.|角を曲がったところにあります。|p
+99|I'm sorry, but I don't know.|すみませんが、知りません。|p
+99|Who's calling, please?|どちらさまですか。（電話）|p
+99|Just a moment.|少しお待ちください。|p
+99|I'll call back later.|あとでかけ直します。|p
+99|Can I take a message?|伝言をうかがいましょうか。|p
+99|Can I leave a message?|伝言をお願いできますか。|p
+99|What's wrong?|どうしたのですか。|p
+99|That's too bad.|それはいけませんね。|p
+99|How do you feel?|気分はどうですか。|p
+99|What's up?|元気？ どうしたの？|p
+99|Take care.|じゃあね、気をつけてね。|p
+99|My pleasure.|どういたしまして（喜んで）。|p
+99|That's all right.|いいんですよ。|p`;
 const CLRAW=`1|A: My phone is ringing. Can you (   ) it, please?<br>B: OK.|answer|ride|draw|clean|電話が鳴っているよ。出てくれる？|answer the phone＝電話に出る。phoneとセットで覚えよう。
 1|I (   ) my room every Sunday.|clean|ride|hear|answer|毎週日曜日に部屋を掃除する。|clean a room＝部屋を掃除する。roomが手がかり。
 1|Ken likes to (   ) his bike to the park.|ride|put|say|learn|ケンは公園まで自転車に乗るのが好き。|ride a bike＝自転車に乗る。自転車や馬に「乗る」はride。
@@ -1131,9 +1187,61 @@ const CLRAW=`1|A: My phone is ringing. Can you (   ) it, please?<br>B: OK.|answe
 99|I was tired, (   ) I went to bed early.|so|but|or|because|疲れていたので早く寝た。|so ＝それで。前が理由、あとが結果。
 99|You'll get (   ) soon.|well|good|best|better than|すぐによくなるよ。|get well ＝よくなる。お見舞いの決まり文句。
 99|Ken is the tallest (   ) the five boys.|of|in|on|at|健は5人の男の子の中でいちばん背が高い。|複数を表す語句（the five）には of、場所・グループには in。
-99|Can I (   ) you a question?|ask|tell|say|speak|質問してもいいですか。|ask 人 a question ＝（人）に質問する。`;
-const UNITS={1:'01 よく出る動詞＋名詞',2:'02 have, takeの使い方',3:'03 よく出る名詞',4:'04 「時」を表す語',5:'05 人の様子を表す形容詞',6:'06 go, get, comeの熟語',7:'07 have, take, lookの熟語',8:'08 そのほかの動詞の熟語',9:'09 形容詞を使った熟語',10:'10 「時」「場所」の熟語',11:'11 過去の文（不規則動詞）',12:'12 was, wereの文',13:'13 be going to, will',14:'14 have to, must',15:'15 to＋動詞の原形・動名詞',16:'16 文と文をつなぐ語',17:'17 比べる言い方',18:'18 注意すべき比較の文',19:'19 語順に注意する文型',20:'20 There is〜・命令文',21:'21 許可・依頼の表現',22:'22 すすめる・誘う表現',23:'23 提案・感想を聞く表現',24:'24 whatの疑問文',25:'25 人や理由のたずね方',26:'26 時・場所のたずね方',27:'27 そのほかのhowの疑問文',99:'もっと！重要単語・熟語'};
-const UTIP={1:'〈動詞＋名詞〉はセットで覚えよう（answer the phone など）。',2:'haveは「持っている」のほかに「食べる・飼っている・いる」、takeは「取る」のほかに「乗る・受ける・かかる」。',3:'名詞はグループ（季節・言語・果物）や、いっしょに使う語とセットで覚えよう。',4:'過去は yesterday / ～ ago / last ～、未来は next ～ / tomorrow。',5:'形容詞は be動詞のあと（He is busy.）か、名詞の前（a heavy bag）に置く。',6:'go・get・comeは後ろの語（up, on, off, home, back）で意味が変わる。go ～ingは「～しに行く」。',7:'have a ～（時・考え・風邪）、take a ～（写真・散歩・風呂）、look for/at/like は前置詞で意味が変わる。',8:'stay at/in/with、arrive at/in のように、後ろの前置詞まで1セットで覚えよう。',9:'〈be動詞＋形容詞＋前置詞〉の形が多い。good at / late for / kind to。',10:'時は in the morning・at night・for a long time、場所は in front of・next to・all over the world。',11:'yesterday・last ～・～ ago があれば過去形。否定文・疑問文は did を使い、動詞は原形。',12:'主語が I・3人称単数なら was、you・複数なら were。〈was/were＋～ing〉は「～していた」。',13:'be going to も will も、あとの動詞は原形。be は主語に合わせて am/are/is。',14:'主語が3人称単数なら has to。don\'t have to は「～する必要はない」。must のあとは原形。',15:'want・hope・decide は to ～、enjoy・finish・stop は ～ing、like・start・begin は両方OK。',16:'when（とき）・if（もし）・because（なので）・before（前に）・after（あとに）のあとは〈主語＋動詞〉。',17:'2つなら er ＋ than、3つ以上なら the ＋ est ＋ of/in。長い語は more / most。good・well → better・best。',18:'as ～ as は形を変えない。not as ～ as は「…ほど～ではない」。A or B から選ぶなら Which。',19:'give・show・tell・send は〈人＋物〉の順。become ＋名詞、look ＋形容詞。',20:'There is/are はあとの名詞の数で決める。疑問文は Is there ～?。命令文は動詞の原形（be動詞なら Be）で始める。',21:'Can I ～?（してもいい？）と Can you ～?（してくれる？）の区別が大切。May I / Could you はていねい。',22:'Would you like ～? はていねいなすすめ。受けるなら Yes, please.、断るなら No, thank you.',23:'How about ～? は提案、How was ～? は感想。How about you? には Me, too. など。',24:'〈What ＋名詞〉で「何の～」。did で聞かれたら過去形、will で聞かれたら will で答える。',25:'Who（だれ）・Whose（だれの）・Why（なぜ）。Who ＋動詞の質問には ～ did. と答える。',26:'When（いつ）・Where（どこ）・What time（何時）。答えの at ＋時刻・場所をよく見る。',27:'How many（数）・How much（値段）・How old（年齢）・How long（長さ・期間）・How often（回数）。',99:'4級によく出る語。動詞は例文ごと、名詞はグループで覚えると忘れにくい。'};
+99|Can I (   ) you a question?|ask|tell|say|speak|質問してもいいですか。|ask 人 a question ＝（人）に質問する。
+28|Green Park Summer Festival<br>Date: Saturday, July 20<br>Time: 3:00 p.m. to 8:00 p.m.<br>Place: Green Park<br>Tickets: Adults $5 / Children Free<br><br>Q. When does the festival start?|At 3:00 p.m.|At 8:00 p.m.|At 5:00 p.m.|On Sunday.|グリーンパーク夏祭り。7月20日（土）午後3時〜8時。大人5ドル、子ども無料。質問：祭りは何時に始まりますか。|start（始まる）は from ～ to … の最初の時刻。Time の行を見よう。
+28|Green Park Summer Festival<br>Date: Saturday, July 20<br>Time: 3:00 p.m. to 8:00 p.m.<br>Place: Green Park<br>Tickets: Adults $5 / Children Free<br><br>Q. How much is a ticket for children?|It's free.|Five dollars.|Three dollars.|Eight dollars.|質問：子どものチケットはいくらですか。答え：無料です。|Free＝無料。Adults（大人）と Children（子ども）を取り違えないように。
+28|Join the Art Club!<br>We meet every Wednesday after school.<br>Place: Room 3<br>Please bring your own pencils.<br>For more information, ask Ms. Brown.<br><br>Q. What do members need to bring?|Their pencils.|Their lunch.|Some money.|A camera.|美術部に入ろう！毎週水曜の放課後、3号室。自分のえんぴつを持ってきてください。質問：部員は何を持ってくる必要がありますか。|持ち物の質問は bring の文を探す。For more information は「問い合わせ先」。
+29|From: Ken Sato<br>To: Lisa Green<br>Subject: Sunday<br>Hi Lisa,<br>Are you free this Sunday? My family is going to the zoo. Do you want to come with us? We'll meet at the station at 9 a.m.<br>Your friend,<br>Ken<br><br>Q. Where will they meet?|At the station.|At the zoo.|At Ken's house.|At school.|ケンからリサへ。日曜ひま？家族で動物園に行くんだ。いっしょに来ない？午前9時に駅で待ち合わせだよ。質問：どこで待ち合わせますか。|待ち合わせ場所は meet の文を探す。zoo は「行き先」でひっかけ。
+29|From: Ken Sato<br>To: Lisa Green<br>Subject: Sunday<br>Hi Lisa,<br>Are you free this Sunday? My family is going to the zoo. Do you want to come with us? We'll meet at the station at 9 a.m.<br>Your friend,<br>Ken<br><br>Q. What is Ken's family going to do on Sunday?|Go to the zoo.|Go shopping.|Visit Lisa's house.|Play at school.|質問：ケンの家族は日曜に何をする予定ですか。答え：動物園に行く。|be going to ～ の文がそのまま答えになる。From/To でだれが書いたかも確認。
+30|May 10<br>Dear Grandma,<br>Thank you for the sweater. It's very warm. I wore it to school yesterday, and my friends said it was nice. I'll visit you next month.<br>Love,<br>Emi<br><br>Q. What did Emi get from her grandmother?|A sweater.|A letter.|A bag.|A cap.|おばあちゃんへ。セーターをありがとう。とても暖かいよ。昨日学校に着ていったら、友達がすてきって言ってくれた。来月会いに行くね。エミより。質問：エミは祖母から何をもらいましたか。|Thank you for ～＝～をありがとう。お礼の対象が「もらった物」。
+30|May 10<br>Dear Grandma,<br>Thank you for the sweater. It's very warm. I wore it to school yesterday, and my friends said it was nice. I'll visit you next month.<br>Love,<br>Emi<br><br>Q. When will Emi visit her grandmother?|Next month.|Yesterday.|Next week.|Tomorrow.|質問：エミはいつ祖母を訪ねますか。答え：来月。|「時」を表す語（yesterday / next month）に注目。未来は will の文。
+31|Taro's New Hobby<br>Taro is 13 years old. Last year, he got a camera from his father. Now he takes pictures of birds every Sunday. He likes to go to the river near his house because many birds come there. Next month, he will show his pictures at the school festival.<br><br>Q. What does Taro do every Sunday?|He takes pictures of birds.|He goes fishing.|He visits his father.|He studies at school.|タロウの新しい趣味。去年父からカメラをもらった。今は毎週日曜に鳥の写真を撮る。家の近くの川には鳥がたくさん来るので好き。来月、文化祭で写真を見せる。質問：タロウは毎週日曜に何をしますか。|every Sunday と同じ語がある文を探すと答えが見つかる。
+31|Taro's New Hobby<br>Taro is 13 years old. Last year, he got a camera from his father. Now he takes pictures of birds every Sunday. He likes to go to the river near his house because many birds come there. Next month, he will show his pictures at the school festival.<br><br>Q. Why does Taro like to go to the river?|Many birds come there.|It is near his school.|His father works there.|He can swim there.|質問：タロウはなぜ川に行くのが好きですか。答え：たくさんの鳥が来るから。|Why の答えは because のあとにある。
+31|Taro's New Hobby<br>Taro is 13 years old. Last year, he got a camera from his father. Now he takes pictures of birds every Sunday. He likes to go to the river near his house because many birds come there. Next month, he will show his pictures at the school festival.<br><br>Q. What will Taro do next month?|Show his pictures at the school festival.|Buy a new camera.|Go to the river with his father.|Take pictures at school.|質問：タロウは来月何をしますか。答え：文化祭で写真を見せる。|Next month と will がある文を探す。話の順番（去年→今→来月）を整理しよう。
+32|A: How was your trip to Osaka?<br>B: It was great.<br>A: How did you go there?<br><br>Q. 最後の発言への応答は？|By train.|For two days.|At seven.|With my aunt.|A: 大阪旅行はどうだった？ B: すばらしかったよ。 A: どうやって行ったの？ 答え：電車で。|最後の文が How did you go? → 交通手段を答える。by ～ を選ぶ。
+32|A: Dinner is ready, Ken!<br>B: OK, Mom.<br>A: Please come to the kitchen.<br><br>Q. 最後の発言への応答は？|I'm coming.|Me, too.|See you.|You're welcome.|A: 夕ごはんできたよ、ケン！ B: わかった。 A: 台所に来て。 答え：今行くよ。|呼ばれたときの返事は I'm coming.（今行きます）。
+32|A: I forgot my eraser.<br>B: Oh, no.<br>A: Can I borrow yours?<br><br>Q. 最後の発言への応答は？|Sure. Here you are.|Me, too.|I'm coming.|See you later.|A: 消しゴム忘れちゃった。 B: あらら。 A: 借りてもいい？ 答え：いいよ、はいどうぞ。|物を貸してと言われたら Here you are.（はい、どうぞ）。
+32|A: I'm going home now.<br>B: OK.<br>A: Have a nice weekend!<br><br>Q. 最後の発言への応答は？|You, too.|Me, too.|I'm coming.|Here you are.|A: もう帰るね。 B: うん。 A: よい週末を！ 答え：あなたもね。|Have a nice ～! への返事は You, too.（あなたもね）。Me, too.（私も）と区別。
+32|A: Please clean your room, Ken.<br>B: Now?<br>A: Yes, before dinner.<br><br>Q. 最後の発言への応答は？|OK, I will.|Me, too.|Here you are.|You're welcome.|A: 部屋を掃除してね、ケン。 B: 今？ A: うん、夕食の前に。 答え：わかった、そうするよ。|頼まれたこと・指示への返事は I will.（そうします）。
+33|A: Let's play tennis after school.<br>B: Sorry, I have to go to the library today.<br>A: OK. How about tomorrow?<br>B: Sounds good.<br>Question: What will they do tomorrow?|Play tennis.|Go to the library.|Study at home.|Go shopping.|A: 放課後テニスしよう。 B: ごめん、今日は図書館に行かないと。 A: じゃあ明日は？ B: いいね。 質問：2人は明日何をしますか。|Question の疑問詞と「時」（tomorrow）をよく聞く。today の話はひっかけ。
+33|A: Mom, where is my cap?<br>B: It's on the sofa.<br>A: Thanks.<br>Question: Where is the boy's cap?|On the sofa.|In his room.|Under the desk.|At school.|A: お母さん、ぼくの帽子どこ？ B: ソファの上よ。 質問：男の子の帽子はどこにありますか。|Where の質問 → 場所（on / in / under）を答える。
+33|A: Ken, how did you come here?<br>B: By bike. It took 20 minutes.<br>Question: How did Ken come here?|By bike.|By bus.|On foot.|By car.|A: ケン、どうやってここに来たの？ B: 自転車で。20分かかったよ。 質問：ケンはどうやってここに来ましたか。|How ～? の質問 → 交通手段（by ～ / on foot）。
+33|A: What's wrong, Lisa?<br>B: I lost my key.<br>A: Let's look for it together.<br>Question: What is Lisa's problem?|She lost her key.|She is sick.|She is hungry.|She missed the bus.|A: どうしたの、リサ？ B: かぎをなくしちゃった。 A: いっしょに探そう。 質問：リサの困っていることは何ですか。|What's wrong? のあとに困りごとが来る。problem＝困っていること。`;
+const ORDRAW=`6|私は毎朝7時に起きます。|I|get/up/at/seven/every|morning.|get up＝起きる。時刻は at ～、「毎朝」は every morning。
+7|私の妹は母に似ています。|My|sister/looks/like/my/mother|.|look like ～＝～に似ている。主語が3人称単数なので looks。
+8|私はバス停で健を待っていました。|I|was/waiting/for/Ken/at|the bus stop.|wait for ～＝～を待つ。〈was ＋ ～ing〉で「～していた」。
+9|兄はサッカーをするのがとても得意です。|My brother|is/very/good/at/playing|soccer.|be good at ～ing＝～するのが得意だ。very は good の前。
+10|駅の前で会いましょう。|Let's|meet/in/front/of/the|station.|in front of ～＝～の前で。in と of をセットで。
+11|私は昨日その映画を見ませんでした。|I|didn't/see/the/movie/yesterday|.|過去の否定は didn't ＋原形。saw にしない。
+12|あなたはそのとき何をしていましたか。|What|were/you/doing/at/that|time?|What were you doing? のあとに at that time（そのとき）。
+13|私は明日、祖母を訪ねるつもりです。|I|am/going/to/visit/my|grandmother tomorrow.|〈be going to ＋原形〉＝～するつもりだ。
+14|あなたは今日、宿題をする必要はありません。|You|don't/have/to/do/your|homework today.|don't have to ～＝～する必要はない。
+15|私は友達と英語を勉強するために図書館へ行きました。|I went to the library|to/study/English/with/my|friend.|〈to ＋原形〉＝～するために。目的はうしろに置く。
+15|私は友達とテニスをして楽しみました。|I|enjoyed/playing/tennis/with/my|friends.|enjoy のあとは ～ing。
+16|家に着いたら私に電話してください。|Please|call/me/when/you/get|home.|〈when ＋主語＋動詞〉＝～するとき。
+17|この本はあの本より難しい。|This|book/is/more/difficult/than|that one.|difficult は長い語なので more ～ than。
+17|健は私たちのクラスでいちばん背が高い。|Ken|is/the/tallest/in/our|class.|〈the ＋ est ＋ in ～〉＝～の中でいちばん…。
+18|私は姉ほど背が高くありません。|I|am/not/as/tall/as|my sister.|not as ～ as …＝…ほど～ではない。
+18|あなたは夏と冬では、どちらの季節が好きですか。|Which|season/do/you/like/better|, summer or winter?|Which ～ do you like better, A or B? の形。
+19|父は私に新しい自転車を買ってくれました。|My father|bought/me/a/new/bike|.|〈buy ＋人＋物〉。人（me）が先、物があと。
+19|その写真を私に見せてくれますか。|Can|you/show/me/the/picture|?|〈show ＋人＋物〉＝（人）に（物）を見せる。
+20|この近くに公園はありますか。|Is|there/a/park/near/here|?|There is の疑問文は Is there ～?。
+20|図書館では静かにしてください。|Please|be/quiet/in/the/library|.|be動詞の命令文は be で始める。please は最初か最後。
+21|私のために窓を開けていただけますか。|Could|you/open/the/window/for|me?|Could you ～?＝～していただけますか。
+22|紅茶を1杯いかがですか。|Would|you/like/a/cup/of|tea?|Would you like ～?＋ a cup of ～（カップ1杯の）。
+23|映画を見に行くのはどうですか。|How|about/going/to/see/a|movie?|How about ～ing?＝～するのはどうですか。
+24|あなたは何色がいちばん好きですか。|What|color/do/you/like/the|best?|〈What ＋名詞〉＝何の～。like ～ the best＝いちばん好き。
+25|なぜあなたは昨日学校に遅れたのですか。|Why|were/you/late/for/school|yesterday?|Why のあとは疑問文の語順。be late for ～＝～に遅れる。
+26|あなたは何時に寝ますか。|What|time/do/you/go/to|bed?|What time ～?＝何時に～。go to bed＝寝る。
+26|あなたはどこでそのかばんを買いましたか。|Where|did/you/buy/that/bag|?|Where のあとに did you ～? を続ける。動詞は原形 buy。
+27|あなたには何人の兄弟がいますか。|How|many/brothers/do/you/have|?|〈How many ＋複数形〉＋疑問文。
+27|あなたはどのくらい日本に滞在しますか。|How|long/will/you/stay/in|Japan?|How long ～?＝どのくらい長く。will のあとは原形。
+99|駅へはどうやって行けますか。|How|can/I/get/to/the|station?|How can I get to ～?＝～へはどうやって行けますか。道案内の定番。
+99|このジャケットを試着してもいいですか。|May|I/try/this/jacket/on|?|May I try this on?＝試着していいですか。買い物の定番。
+2|私たちは昼食を食べる時間がありませんでした。|We|didn't/have/time/for/lunch|.|have time for ～＝～の時間がある。否定は didn't ＋ have。
+4|姉は3日前に京都から戻ってきました。|My sister|came/back/from/Kyoto/three|days ago.|come back＝戻ってくる。～ ago は過去なので came。`;
+const UNITS={1:'01 よく出る動詞＋名詞',2:'02 have, takeの使い方',3:'03 よく出る名詞',4:'04 「時」を表す語',5:'05 人の様子を表す形容詞',6:'06 go, get, comeの熟語',7:'07 have, take, lookの熟語',8:'08 そのほかの動詞の熟語',9:'09 形容詞を使った熟語',10:'10 「時」「場所」の熟語',11:'11 過去の文（不規則動詞）',12:'12 was, wereの文',13:'13 be going to, will',14:'14 have to, must',15:'15 to＋動詞の原形・動名詞',16:'16 文と文をつなぐ語',17:'17 比べる言い方',18:'18 注意すべき比較の文',19:'19 語順に注意する文型',20:'20 There is〜・命令文',21:'21 許可・依頼の表現',22:'22 すすめる・誘う表現',23:'23 提案・感想を聞く表現',24:'24 whatの疑問文',25:'25 人や理由のたずね方',26:'26 時・場所のたずね方',27:'27 そのほかのhowの疑問文',28:'28 お知らせの読み方',29:'29 Eメールの読み方',30:'30 手紙の読み方',31:'31 説明文の読み方',32:'32 リスニング第1部',33:'33 リスニング第2部',99:'もっと！重要単語・熟語'};
+const UTIP={1:'〈動詞＋名詞〉はセットで覚えよう（answer the phone など）。',2:'haveは「持っている」のほかに「食べる・飼っている・いる」、takeは「取る」のほかに「乗る・受ける・かかる」。',3:'名詞はグループ（季節・言語・果物）や、いっしょに使う語とセットで覚えよう。',4:'過去は yesterday / ～ ago / last ～、未来は next ～ / tomorrow。',5:'形容詞は be動詞のあと（He is busy.）か、名詞の前（a heavy bag）に置く。',6:'go・get・comeは後ろの語（up, on, off, home, back）で意味が変わる。go ～ingは「～しに行く」。',7:'have a ～（時・考え・風邪）、take a ～（写真・散歩・風呂）、look for/at/like は前置詞で意味が変わる。',8:'stay at/in/with、arrive at/in のように、後ろの前置詞まで1セットで覚えよう。',9:'〈be動詞＋形容詞＋前置詞〉の形が多い。good at / late for / kind to。',10:'時は in the morning・at night・for a long time、場所は in front of・next to・all over the world。',11:'yesterday・last ～・～ ago があれば過去形。否定文・疑問文は did を使い、動詞は原形。',12:'主語が I・3人称単数なら was、you・複数なら were。〈was/were＋～ing〉は「～していた」。',13:'be going to も will も、あとの動詞は原形。be は主語に合わせて am/are/is。',14:'主語が3人称単数なら has to。don\'t have to は「～する必要はない」。must のあとは原形。',15:'want・hope・decide は to ～、enjoy・finish・stop は ～ing、like・start・begin は両方OK。',16:'when（とき）・if（もし）・because（なので）・before（前に）・after（あとに）のあとは〈主語＋動詞〉。',17:'2つなら er ＋ than、3つ以上なら the ＋ est ＋ of/in。長い語は more / most。good・well → better・best。',18:'as ～ as は形を変えない。not as ～ as は「…ほど～ではない」。A or B から選ぶなら Which。',19:'give・show・tell・send は〈人＋物〉の順。become ＋名詞、look ＋形容詞。',20:'There is/are はあとの名詞の数で決める。疑問文は Is there ～?。命令文は動詞の原形（be動詞なら Be）で始める。',21:'Can I ～?（してもいい？）と Can you ～?（してくれる？）の区別が大切。May I / Could you はていねい。',22:'Would you like ～? はていねいなすすめ。受けるなら Yes, please.、断るなら No, thank you.',23:'How about ～? は提案、How was ～? は感想。How about you? には Me, too. など。',24:'〈What ＋名詞〉で「何の～」。did で聞かれたら過去形、will で聞かれたら will で答える。',25:'Who（だれ）・Whose（だれの）・Why（なぜ）。Who ＋動詞の質問には ～ did. と答える。',26:'When（いつ）・Where（どこ）・What time（何時）。答えの at ＋時刻・場所をよく見る。',27:'How many（数）・How much（値段）・How old（年齢）・How long（長さ・期間）・How often（回数）。',28:'お知らせは「何の知らせか（1行目）」「日付・時刻・場所・料金」を先に押さえる。',29:'メールは From / To / Subject で「だれが・だれに・何の用件」を確認してから本文へ。',30:'手紙は Dear ～, で始まり、日付は右上。「時」を表す語でいつの話かを整理する。',31:'説明文は 5W1H（いつ・どこ・だれ・何・なぜ・どのように）と話の順番を押さえる。質問文を先に読もう。',32:'第1部は最後の発言に注目。疑問詞や依頼・提案の表現から答えを予想する。',33:'第2部は Question の疑問詞を聞き取る。What は内容、Where は場所、When は時、Why は理由。',99:'4級によく出る語。動詞は例文ごと、名詞はグループで覚えると忘れにくい。'};
 /* 同じ音読みのグループ（書き4択のまちがい選択肢に使う） */
 const GROUPS=['依威為偉違維緯','援煙鉛縁','菓暇箇','介戒皆壊','甘汗乾勧歓監環鑑','奇祈鬼幾輝','儀戯','巨拠距','凶叫狂況狭恐響驚','恵傾継','肩兼剣軒圏堅遣','枯誇鼓互','抗攻更恒荒香項稿','彩歳載剤','旨伺刺脂紫雌','朱狩趣需','舟秀襲','柔獣','旬巡盾','召床沼称紹詳','丈畳','殖飾触','侵振浸寝慎震薪','尽陣尋','是井姓征','占扇鮮','僧燥騒贈','丹淡嘆端','恥致遅','跳徴澄','抵堤','摘滴','吐途渡','到逃倒唐桃透盗塔稲踏闘','拍泊迫薄','般販搬範繁盤','彼疲被避','怖浮普腐敷膚賦','抱峰砲','忙坊肪冒傍帽','溶腰踊謡','隷齢麗暦','劣烈','郎露','握扱','陰隠','鋭影','越悦','汚押奥憶','獲較','含玄','却脚','及丘朽','屈掘繰','撃迎','咲惨','執芝斜','煮釈寂','瞬旬','耐替沢拓','濁脱','蓄沖','沈珍','添殿','怒奴','突鈍曇','悩濃','杯輩','爆髪抜罰','尾微','匹描','浜敏','舞幅払噴','柄壁捕舗','凡盆','慢漫妙','眠矛霧','娘茂猛網','黙紋躍','雄与誉','翼雷頼絡','欄離粒慮','療隣涙','恋惑腕'];
 const SETS=4;
@@ -1147,10 +1255,11 @@ const POS={n:'名詞',v:'動詞',a:'形容詞',o:'副詞など'};
 ENRAW.trim().split('\n').forEach((l,i)=>{const [w,m,p]=l.split('|');ITEMS.push({id:'w'+i,cat:'word',set:p,w,m,p})});
 IDRAW.trim().split('\n').forEach((l,i)=>{const [w,m]=l.split('|');ITEMS.push({id:'p'+i,cat:'idiom',set:'p',w,m})});
 TBRAW.trim().split('\n').forEach((l,i)=>{const [u,w,m,p]=l.split('|');ITEMS.push({id:'t'+i,cat:'tword',u:+u,w,m,p})});
+ORDRAW.trim().split('\n').forEach((l,i)=>{const [u,ja,pre,w,suf,tip]=l.split('|');ITEMS.push({id:'o'+i,cat:'order',u:+u,ja,pre,w:w.split('/'),suf,tip})});
 CLRAW.trim().split('\n').forEach((l,i)=>{const [u,s,a,w1,w2,w3,ja,tip]=l.split('|');ITEMS.push({id:'c'+i,cat:'cloze',u:+u,s,a,wr:[w1,w2,w3],ja,tip})});
 const BYID=Object.fromEntries(ITEMS.map(x=>[x.id,x]));
-const CATNAME={kaki:'漢字の書き',yomi:'漢字の読み',word:'英単語',idiom:'英熟語',tword:'テキスト単語',cloze:'穴うめ'};
-const ENG=['word','idiom','tword','cloze'];const isEng=c=>ENG.includes(c);
+const CATNAME={kaki:'漢字の書き',yomi:'漢字の読み',word:'英単語',idiom:'英熟語',tword:'テキスト単語',cloze:'穴うめ',order:'並べかえ'};
+const ENG=['word','idiom','tword','cloze','order'];const isEng=c=>ENG.includes(c);
 const SUBJ=c=>isEng(c)?'s-eng':'s-kan';
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1177,7 +1286,8 @@ function kakiWrong(it){
 function makeQ(it){
   if(it.cat==='yomi'){const pr=esc(it.s).replace('［'+it.kata+'］'+it.tail,'<u>'+esc(it.a)+'</u>');return{type:'choice',big:true,tag:'漢字の読み',prompt:pr,ask:'黄色い漢字の読みは？',answer:it.read,options:shuf([it.read,...yomiWrong(it)])}}
   if(it.cat==='kaki'){const pr=esc(it.s).replace(/［(.+?)］/,'<u>$1</u>');return{type:'choice',big:true,tag:'漢字の書き',prompt:pr,ask:'黄色いところを漢字にすると？',answer:it.a,options:shuf([it.a,...kakiWrong(it)])}}
-  if(it.cat==='cloze'){const pr=esc(it.s).replace(/&lt;br&gt;/g,'<br>').replace('(   )','<u>（　　　）</u>');return{type:'choice',tag:'英検 大問1形式',prompt:pr,enS:true,ask:'（　）に入るものは？',optEn:true,answer:it.a,options:shuf([it.a,...it.wr])}}
+  if(it.cat==='order'){const nums='①②③④⑤',idx=shuf([0,1,2,3,4]);return{type:'order',tag:'英検 大問3形式 並べかえ',prompt:esc(it.ja),chips:idx.map((k,j)=>({w:it.w[k],n:nums[j]})),answer:it.w.join(' ')}}
+  if(it.cat==='cloze'){const pr=esc(it.s).replace(/&lt;br&gt;/g,'<br>').replace('(   )','<u>（　　　）</u>');const R=it.u>=28&&it.u<=33,tg=it.u===33?'リスニング 第2部対策':it.u===32?'リスニング 第1部対策':R?'英検 大問4 長文':/[.?!]$/.test(it.a)&&it.a.includes(' ')?'英検 大問2形式 会話':'英検 大問1形式';return{type:'choice',tag:tg,lis:it.u===32||it.u===33,prompt:pr,enS:true,ask:R?'答えとして最も適切なものは？':'（　）に入るものは？',optEn:true,answer:it.a,options:shuf([it.a,...it.wr])}}
   if(it.cat==='tword'){const same=ITEMS.filter(x=>x.cat==='tword'&&x.id!==it.id&&(x.p===it.p)),ds=[],sm=new Set([it.m]),sw=new Set([it.w]);for(const x of shuf(same).concat(shuf(ITEMS.filter(x=>x.cat==='tword'&&x.id!==it.id)))){if(sm.has(x.m)||sw.has(x.w))continue;sm.add(x.m);sw.add(x.w);ds.push(x);if(ds.length>=3)break}
     if(Math.random()<.6)return{type:'choice',tag:it.u===99?'もっと！単語':'テキスト'+UNITS[it.u].slice(0,2),prompt:esc(it.w),en:true,ask:'日本語の意味は？',answer:it.m,options:shuf([it.m,...ds.map(x=>x.m)])};
     return{type:'choice',tag:it.u===99?'もっと！単語':'テキスト'+UNITS[it.u].slice(0,2),prompt:esc(it.m),ask:'英語にすると？',optEn:true,answer:it.w,options:shuf([it.w,...ds.map(x=>x.w)])}}
@@ -1218,14 +1328,14 @@ function rewardCard(){const r=RW(),n=r.stamps.length,open=r.tickets.filter(x=>!x
   ${open.map(x=>`<div class="ticket"><div><b>ごほうびチケット</b><span>${esc(x.text)}</span><small>${tkDate(x.day)}にゲット・おうちの人に見せよう</small></div><button class="tkuse" data-tk="${x.id}">使った</button></div>`).join('')}
   <details style="margin-top:6px"><summary style="font-size:13px;color:var(--sub)">ごほうびの内容を変える（おうちの人）</summary><input id="rwtext" value="${esc(r.text)}" style="width:100%;font:inherit;font-size:16px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:var(--ink)"><button class="btn sub" id="rwsave" style="margin-top:6px">保存</button></details></div>`}
 /* ===== 出題 ===== */
-const inScope=it=>(it.cat==='kaki'||it.cat==='yomi')?S.kset.includes(it.set):(it.cat==='tword'||it.cat==='cloze')?!(S.uoff||[]).includes(it.u):S.eset.includes(it.set);
+const inScope=it=>(it.cat==='kaki'||it.cat==='yomi')?S.kset.includes(it.set):(it.cat==='tword'||it.cat==='cloze'||it.cat==='order')?!(S.uoff||[]).includes(it.u):S.eset.includes(it.set);
 const isWeak=id=>{const s=st(id);return s&&s.w>0&&s.b<=2};
 function order(list){const t=DAY(),due=x=>{const s=st(x.id);return s&&s.due<=t};return shuf(list.filter(due)).sort((a,b)=>st(a.id).b-st(b.id).b).concat(shuf(list.filter(x=>!st(x.id))),shuf(list.filter(x=>st(x.id)&&!due(x))))}
 function buildSet(kind){
   const pool=ITEMS.filter(inScope);
   if(kind==='weak')return shuf(ITEMS.filter(x=>isWeak(x.id))).slice(0,20);
   if(kind==='eng')return order(pool.filter(x=>isEng(x.cat))).slice(0,20);
-  if(['yomi','kaki','word','idiom','tword','cloze'].includes(kind))return order(pool.filter(x=>x.cat===kind)).slice(0,20);
+  if(['yomi','kaki','word','idiom','tword','cloze','order'].includes(kind))return order(pool.filter(x=>x.cat===kind)).slice(0,20);
   const kj=order(pool.filter(x=>x.cat==='yomi'||x.cat==='kaki')),en=order(pool.filter(x=>isEng(x.cat)));
   const seen=new Set(),k=[];for(const x of kj){const key=x.id.slice(1);if(seen.has(key))continue;seen.add(key);k.push(x);if(k.length>=10)break}
   const out=[];for(let i=0;i<10;i++){if(k[i])out.push(k[i]);if(en[i])out.push(en[i])}return out;
@@ -1259,7 +1369,8 @@ function home(){
    <button class="mode" data-go="weak"><b>にがて復習</b><span>まちがえた問題 ${weakN}問</span></button>
    <button class="mode subj s-eng" data-s="英検4級" data-go="eng"><b>英語ミックス</b><span>ぜんぶまぜて・20問</span></button>
    <button class="mode subj s-eng" data-s="テキスト" data-go="tword"><b>テキスト単語</b><span>単元ごと・4択</span></button>
-   <button class="mode subj s-eng" data-s="大問1形式" data-go="cloze"><b>英文の穴うめ</b><span>（　）に入る語・ワンポイント解説つき</span></button>
+   <button class="mode subj s-eng" data-s="大問1・2・4" data-go="cloze"><b>英文の穴うめ・読解</b><span>穴うめ・会話・長文・リスニング</span></button>
+   <button class="mode subj s-eng" data-s="大問3形式" data-go="order"><b>並べかえ</b><span>タップで英文を組み立てる</span></button>
   </div>
   <button class="btn sub" id="guide" style="margin-top:12px">英検4級ガイド（出題形式・試験時間）</button>
   <h2>出題の範囲</h2>
@@ -1317,21 +1428,51 @@ function guide(){
   <button class="btn sub" id="back2">ホームへ</button>`;
   document.getElementById('back').onclick=home;document.getElementById('back2').onclick=home;window.scrollTo(0,0);
 }
-function statsCard(){const rows=[['漢字の読み','yomi'],['漢字の書き','kaki'],['英単語','word'],['英熟語','idiom'],['テキスト','tword'],['穴うめ','cloze']].map(([n,c])=>{const all=ITEMS.filter(x=>x.cat===c),m=all.filter(x=>{const s=st(x.id);return s&&s.b>=3}).length,p=Math.round(m/all.length*100);return `<div class="stat"><span>${n}</span><div class="bar"><i style="width:${p}%"></i></div><span>${m}/${all.length}</span></div>`}).join('');
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+function say(t){try{stopSay();const txt=t.replace(/<br>/g,'\n').replace(/^Q\..*$/m,'').replace(/^(A|B):\s*/gm,'').replace(/Question:/,'Question.');const u=new SpeechSynthesisUtterance(txt);u.lang='en-US';u.rate=.85;const v=speechSynthesis.getVoices().find(x=>/^en(-|_)US/.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function showOrder(cur,q,n){
+  const it=cur.it,pick=[];
+  const draw=()=>{
+    app.innerHTML=`<div class="qtop"><button class="x" id="quit">やめる</button><div class="bar"><i style="width:${Q.i/n*100}%"></i></div><span class="pill">${Q.i+1}/${n}</span></div>
+    <div class="card s-eng"><span class="tag">${q.tag}</span><p class="prompt">${q.prompt}</p><p class="ask">下の語句をタップして、正しい順にならべよう</p>
+    <div class="osent ens">${esc(it.pre)} ${[0,1,2,3,4].map(k=>`<button class="oslot${k===1||k===3?' key':''}${pick[k]!==undefined?' on':''}" data-k="${k}">${pick[k]!==undefined?esc(q.chips[pick[k]].w):(k===1?'2番目':k===3?'4番目':'')}</button>`).join(' ')} ${esc(it.suf)}</div>
+    <div class="ochips">${q.chips.map((c,j)=>`<button class="ochip${pick.includes(j)?' used':''}" data-j="${j}"><small>${c.n}</small> ${esc(c.w)}</button>`).join('')}</div>
+    <div id="fb">${pick.length===5?'<button class="btn" id="chk">こたえあわせ</button>':''}</div></div>`;
+    document.getElementById('quit').onclick=()=>{Q=null;home()};
+    app.querySelectorAll('.ochip').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;if(pick.includes(j)||pick.length>=5)return;pick.push(j);draw()});
+    app.querySelectorAll('.oslot').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(pick[k]===undefined)return;pick.splice(k);draw()});
+    const c=document.getElementById('chk');if(c)c.onclick=check;
+  };
+  const check=()=>{
+    const mine=pick.map(j=>q.chips[j].w).join(' '),ok=mine===q.answer;
+    const num=w=>q.chips.find(c=>c.w===w).n;
+    app.querySelectorAll('.oslot,.ochip').forEach(b=>b.disabled=true);
+    document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'ng'} pop"><b>${ok?'せいかい！ ★+1':'おしい！'}</b>
+      <div style="font-family:Helvetica Neue,Arial,sans-serif;margin-top:4px">${esc(it.pre)} ${it.w.map((w,k)=>k===1||k===3?`<b><u>${esc(w)}</u></b>`:esc(w)).join(' ')} ${esc(it.suf)}</div>
+      <div>英検の答え方：2番目 ${num(it.w[1])}・4番目 ${num(it.w[3])}</div><div>${esc(it.ja)}</div>
+      <div class="tip1"><b>ワンポイント</b> ${esc(it.tip)}</div></div><button class="btn" id="nx">つぎへ</button>`;
+    record(it.id,ok);if(ok)Q.ok++;else Q.miss.push(cur);
+    document.getElementById('nx').onclick=()=>{Q.i++;if(Q.i<Q.list.length)show();else result()};
+  };
+  draw();window.scrollTo(0,0);
+}
+function statsCard(){const rows=[['漢字の読み','yomi'],['漢字の書き','kaki'],['英単語','word'],['英熟語','idiom'],['テキスト','tword'],['穴うめ','cloze'],['並べかえ','order']].map(([n,c])=>{const all=ITEMS.filter(x=>x.cat===c),m=all.filter(x=>{const s=st(x.id);return s&&s.b>=3}).length,p=Math.round(m/all.length*100);return `<div class="stat"><span>${n}</span><div class="bar"><i style="width:${p}%"></i></div><span>${m}/${all.length}</span></div>`}).join('');
   return `<details class="card" style="margin-top:12px"><summary>おぼえた数（3回以上正解）</summary>${rows}</details>`}
 function start(kind){const list=buildSet(kind);if(!list.length){alertMsg('問題がありません。範囲を選び直してね。');return}Q={kind,list:list.map(it=>({it,q:makeQ(it)})),i:0,ok:0,miss:[]};show()}
 function alertMsg(m){const p=document.createElement('p');p.className='fb ng';p.textContent=m;app.prepend(p);setTimeout(()=>p.remove(),2500)}
 function show(){
   const cur=Q.list[Q.i],q=cur.q,n=Q.list.length;
+  if(q.type==='order')return showOrder(cur,q,n);
   app.innerHTML=`<div class="qtop"><button class="x" id="quit">やめる</button><div class="bar"><i style="width:${Q.i/n*100}%"></i></div><span class="pill">${Q.i+1}/${n}</span></div>
-  <div class="card ${SUBJ(cur.it.cat)}"><span class="tag">${q.tag}</span><p class="prompt${q.en?' en':''}${q.enS?' ens':''}">${q.prompt}</p><p class="ask">${q.ask}</p>
+  <div class="card ${SUBJ(cur.it.cat)}"><span class="tag">${q.tag}</span>${q.lis?`<div class="lisbar"><button class="btn sub" id="say">🔊 英語を聞く</button><button class="btn sub" id="see">英文を見る</button></div>`:''}<p class="prompt${q.en?' en':''}${q.enS?' ens':''}"${q.lis?' hidden':''}>${q.prompt}</p><p class="ask">${q.ask}</p>
   <div class="choices">${q.options.map((o,j)=>`<button class="ch${q.big?' big':''}${q.optEn?' en':''}" data-j="${j}">${esc(o)}</button>`).join('')}</div><div id="fb"></div></div>`;
   window.scrollTo(0,0);
-  document.getElementById('quit').onclick=()=>{Q=null;home()};
+  document.getElementById('quit').onclick=()=>{Q=null;stopSay();home()};
+  if(q.lis){document.getElementById('say').onclick=()=>say(cur.it.s);document.getElementById('see').onclick=e=>{app.querySelector('.prompt').hidden=false;e.target.remove()};if(!('speechSynthesis' in window)){document.getElementById('say').remove();app.querySelector('.prompt').hidden=false}}
   app.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{
     if(app.querySelector('.ch.ok'))return;const pick=q.options[+b.dataset.j],ok=pick===q.answer;
     app.querySelectorAll('.ch').forEach(x=>{if(q.options[+x.dataset.j]===q.answer)x.classList.add('ok')});if(!ok)b.classList.add('ng');
-    const it=cur.it,extra=it.cat==='cloze'?`<div style="font-family:Helvetica Neue,Arial,sans-serif">${esc(it.s).replace(/&lt;br&gt;/g,' ').replace('(   )','<b>'+esc(it.a)+'</b>')}</div><div>${esc(it.ja)}</div><div class="tip1"><b>ワンポイント</b> ${esc(it.tip)}</div>`:it.cat==='tword'?`<div>${esc(it.w)}＝${esc(it.m)}</div><div class="tip1"><b>ワンポイント</b> ${esc(UTIP[it.u])}</div>`:(it.cat==='word'||it.cat==='idiom')?`<div>${esc(it.w)}＝${esc(it.m)}</div>`:`<div>${esc(it.a)}（${esc(it.read||k2h(it.s.match(/［(.+?)］/)[1])+((it.a.match(/[ぁ-ん]+$/)||[''])[0]))}）</div>`+kanjiTip(it);
+    const it=cur.it;if(q.lis)app.querySelector('.prompt').hidden=false;const extra=it.cat==='cloze'?`${it.s.includes('(   )')?`<div style="font-family:Helvetica Neue,Arial,sans-serif">${esc(it.s).replace(/&lt;br&gt;/g,' ').replace('(   )','<b>'+esc(it.a)+'</b>')}</div>`:''}<div>${esc(it.ja)}</div><div class="tip1"><b>ワンポイント</b> ${esc(it.tip)}</div>`:it.cat==='tword'?`<div>${esc(it.w)}＝${esc(it.m)}</div><div class="tip1"><b>ワンポイント</b> ${esc(UTIP[it.u])}</div>`:(it.cat==='word'||it.cat==='idiom')?`<div>${esc(it.w)}＝${esc(it.m)}</div>`:`<div>${esc(it.a)}（${esc(it.read||k2h(it.s.match(/［(.+?)］/)[1])+((it.a.match(/[ぁ-ん]+$/)||[''])[0]))}）</div>`+kanjiTip(it);
     document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'ng'} pop"><b>${ok?'せいかい！ ★+1':'おしい！'}</b>${ok?'':`<div>答え：<b>${esc(q.answer)}</b></div>`}${extra}</div><button class="btn" id="nx">つぎへ</button>`;
     record(it.id,ok);if(ok)Q.ok++;else Q.miss.push(cur);
     document.getElementById('nx').onclick=()=>{Q.i++;if(Q.i<Q.list.length)show();else result()};
@@ -1356,7 +1497,7 @@ function result(){
 if(/[?&]test/.test(location.search))window.__T={ITEMS,makeQ};
 checkDone();home();
 /* 自動更新：新しい版が公開されていたら読み込み直す（記録は消えない） */
-const BUILD='2026-12-13-g6';
+const BUILD='2026-12-13-g7';
 async function checkUpdate(){try{const t=await (await fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD&&!Q)location.replace(location.pathname+'?v='+Date.now())}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 }
