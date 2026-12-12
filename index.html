@@ -437,9 +437,89 @@ const SHRAW=`11|米の生産量が日本一の県は？|新潟県|北海道|秋�
 14|ぶたの飼育農家の数はどう変わった？|大きく減った|大きく増えた|変わらない|少し増えた
 14|牛肉の輸入が自由化されたのは何年？|1991年|1995年|1970年|2000年`;
 SHRAW.trim().split('\n').forEach((l,i)=>{const [u,q,a,...w]=l.split('|');ITEMS.push({id:'s'+i,cat:'shakai',unit:+u,q,a,w})});
+const RIRAW=`11|月の直径は約何km？|約3500km|約1万3000km|約140万km|約350km
+11|地球の直径は月の直径の約何倍？|約4倍|約109倍|約400倍|約2倍
+11|地球から月までのきょりは？|約38万km|約3万8000km|約380万km|約1億5000万km
+11|月の重力は地球の何分の1？|6分の1|4分の1|10分の1|2分の1
+11|月面の、いん石がしょうとつしたあとを何という？|クレーター|月の海|高地|火口湖
+11|月の「海」とよばれる暗いところの説明で正しいのは？|平らで、水はない|水がたくさんある|クレーターがとても多い|白っぽく光って見える
+11|月の環境として正しいのは？|空気がなく、重力は地球の6分の1|空気があり、重力は地球と同じ|空気がなく、重力は地球と同じ|空気があり、重力は地球の6分の1
+11|月が光って見えるのはなぜ？|太陽の光を反射しているから|自分で光を出しているから|地球が光を出しているから|星の光を集めているから
+11|新月から次の新月まで約何日？|約29.5日|約7日|約15日|約365日
+11|新月から7〜8日目、右半分が光る月は？|上弦の月|下弦の月|三日月|満月
+11|満ち欠けの正しい順番は？|新月→三日月→上弦の月→満月→下弦の月|新月→下弦の月→満月→上弦の月→三日月|満月→上弦の月→新月→下弦の月→三日月|新月→満月→三日月→上弦の月→下弦の月
+11|新月から満月までは、どちら側が光って見える？|右側|左側|上側|下側
+11|月が地球のまわりを回ることを何という？|公転|自転|南中|反射
+11|地球から見て、月が太陽と同じ方向にあるときの月は？|新月|上弦の月|満月|下弦の月
+11|地球から見て、月が太陽と反対側にあるときの月は？|満月|新月|上弦の月|三日月
+11|夕方に東から出て、真夜中に南中し、明け方に西にしずむ月は？|満月|上弦の月|下弦の月|三日月
+11|上弦の月が南中するのはいつごろ？|夕方|真夜中|明け方|正午
+11|下弦の月が南中するのはいつごろ？|明け方|夕方|真夜中|正午
+11|三日月が見えるのは、いつごろのどの空？|夕方の西の空|明け方の東の空|真夜中の南の空|正午の南の空
+11|月の南中時刻は1日におよそ何分ずつおそくなる？|約50分|約5分|約10分|約30分
+11|新月の日に、月が太陽をかくすと起こるのは？|日食|月食|満月|潮の満ち引き
+11|満月の日に、月が地球のかげに入ると起こるのは？|月食|日食|新月|上弦の月
+12|空気中に最も多くふくまれる気体は？|ちっ素|酸素|二酸化炭素|水素
+12|空気中に2番目に多くふくまれる気体は？|酸素|ちっ素|二酸化炭素|ヘリウム
+12|空気中のちっ素と酸素の割合は？|ちっ素約78%・酸素約21%|ちっ素約21%・酸素約78%|ちっ素約50%・酸素約50%|ちっ素約1%・酸素約21%
+12|酸素の性質としてあてはまらないものは？|水によく溶ける|物が燃えるのを助ける|空気より重い|呼吸に使われる
+12|酸素をつくるときに必要な2つは？|二酸化マンガンと過酸化水素水|炭酸カルシウムとうすい塩酸|石灰水とアンモニア水|二酸化マンガンとうすい塩酸
+12|二酸化炭素をつくるときに必要な2つは？|炭酸カルシウムとうすい塩酸|二酸化マンガンと過酸化水素水|石灰水と過酸化水素水|二酸化マンガンとうすい塩酸
+12|酸素を集める方法は？|水上置換法|下方置換法|上方置換法|ろ過
+12|二酸化炭素（水に溶けて空気より重い）をふつう集める方法は？|下方置換法|上方置換法|ろ過|じょう発
+12|酸素を集めたびんに火のついた線香を入れるとどうなる？|炎を出して燃える|すぐに火が消える|音を出して燃える|何も変わらない
+12|二酸化炭素であることを確かめるには？|石灰水に通すと白くにごる|火のついた線香が激しく燃える|火をつけると音を出して燃える|鼻をさすにおいがする
+12|気体の中で最も軽い気体は？|水素|ヘリウム|ちっ素|アンモニア
+12|気体の中で2番目に軽い気体は？|ヘリウム|水素|酸素|二酸化炭素
+12|火をつけると音を出して燃え、水ができる気体は？|水素|酸素|ちっ素|二酸化炭素
+12|鼻をさすにおいがあり、水にとても溶けやすい気体は？|アンモニア|ちっ素|ヘリウム|酸素
+12|空気より重い気体の組み合わせは？|酸素と二酸化炭素|ちっ素と水素|ヘリウムとアンモニア|水素と酸素
+12|酸素をつくるとき、変化せずにくり返し使えるのは？|二酸化マンガン|過酸化水素水|炭酸カルシウム|うすい塩酸
+12|過酸化水素水のかわりに使えるものは？|オキシドール|石灰水|食塩水|酢
+12|二酸化マンガンのかわりに使えるものは？|レバー（肝臓）|食塩|砂糖|鉄くぎ
+12|重そうを熱すると発生する気体は？|二酸化炭素|酸素|水素|ちっ素
+12|植物の光合成に使われ、水に溶けると炭酸水になる気体は？|二酸化炭素|酸素|ちっ素|アンモニア
+13|火をつけたろうそくに大小の集気びんをかぶせた。長く燃えるのは？|大きい集気びん|小さい集気びん|どちらも同じ|どちらもすぐ消える
+13|長いつつの中でろうそくを燃やし続けるには？|しきり板を入れる|ふたをする|つつをもっと長くする|ろうそくを短くする
+13|ろうそくが燃え続けるために必要なのは？|新しい空気が入る流れ|ちっ素|二酸化炭素|水蒸気
+13|物が燃えるのを助ける気体は？|酸素|ちっ素|二酸化炭素|水蒸気
+13|ろうそくが燃えたあと、減る気体は？|酸素|ちっ素|二酸化炭素|水素
+13|ろうそくが燃えたあと、増える気体は？|二酸化炭素|酸素|ちっ素|水素
+13|ろうそくの火が消えたあと、集気びんの中の酸素は？|少し減って残っている|全部なくなる|増えている|ちっ素に変わる
+13|燃えたあと、集気びんの内側がくもるのはなぜ？|水（水蒸気）ができたから|けむりが出たから|二酸化炭素が冷えたから|ちっ素が増えたから
+13|炎の中で最も温度が高い部分は？|外炎|内炎|炎心|しん
+13|炎の中で最も明るい部分は？|内炎|外炎|炎心|しん
+13|温度が最も低く、まだ燃えていないろうの気体がある部分は？|炎心|外炎|内炎|しん
+13|内炎が最も明るいのはなぜ？|炭素のつぶが高温になって光るから|酸素が最も多いから|完全燃焼しているから|ろうの液体があるから
+13|水でぬらしたわりばしを炎に入れると、こげるのは？|外炎の部分|内炎の部分|炎心の部分|全部同じようにこげる
+13|ガラス棒を炎に入れたとき、内炎の部分につくのは？|黒いすす|白いろう|水てき|何もつかない
+13|ガラス管を炎心に入れると出てくる白いけむりは？|火を近づけると燃える|火を近づけても燃えない|黒いすすである|二酸化炭素である
+13|ろうそくの外炎の温度は約何℃？|約1400℃|約900℃|約1200℃|約100℃
+13|ろうは燃えるとき、どの順に変化する？|固体→液体→気体|気体→液体→固体|液体→固体→気体|固体→気体→液体
+13|ろうが燃えると、炭素と水素はそれぞれ何になる？|炭素→二酸化炭素、水素→水|炭素→水、水素→二酸化炭素|どちらも二酸化炭素|どちらも水
+14|音は物のどのような動きによって起こる？|しん動|回転|反射|吸収
+14|たたいて音を出す楽器ではないものは？|バイオリン|たいこ|ピアノ|トライアングル
+14|1秒間に物がしん動する回数を何という？|しん動数|しんぷく|音色|音速
+14|ヒトの耳に聞こえる音のしん動数は？|約20回〜2万回|約2回〜20回|約2万回〜20万回|約20万回〜200万回
+14|音が伝わらないのはどこ？|真空中|空気中|水中|鉄の中
+14|空気中を伝わる音の速さは？|秒速約340m|秒速約34m|秒速約1500m|秒速約3m
+14|水中を伝わる音の速さは？|秒速約1500m|秒速約340m|秒速約150m|秒速約34m
+14|音が伝わる速さについて正しいのは？|気体→液体→固体の順に速くなる|固体→液体→気体の順に速くなる|どれも同じ速さ|液体の中が一番速い
+14|糸電話の声がよく聞こえるのは？|糸をぴんと張ったとき|糸をたるませたとき|糸を水でぬらしたとき|紙コップをやぶったとき
+14|音の性質として正しいのは？|光と同じように反射し、やわらかい物で吸収される|反射せず、やわらかい物で吸収される|反射するが、吸収はされない|反射も吸収もしない
+14|音の三要素は？|高低・強弱・音色|高低・速さ・反射|強弱・反射・吸収|音色・速さ・しん動数
+14|音の高低は何で決まる？|しん動数|しんぷく|音色|音の速さ
+14|音の大きさ（強弱）は何で決まる？|しんぷく|しん動数|音色|音の速さ
+14|楽器ごとの音の特ちょうを何という？|音色|しんぷく|しん動数|反射
+14|水を入れた試験管の口をふく。高い音が出るのは？|水を多く入れたとき|水を少なく入れたとき|水を入れないとき|水の量は関係ない
+14|水を入れたコップをたたく。高い音が出るのは？|水を少なく入れたとき|水を多く入れたとき|水をいっぱいにしたとき|水の量は関係ない
+14|モノコードで高い音が出るのは？|弦を短く・細く・強く張る|弦を長く・太く・弱く張る|弦を長く・細く・弱く張る|弦を短く・太く・弱く張る
+14|音さを強くたたくと音はどうなる？|大きくなるが、高さは変わらない|高くなるが、大きさは変わらない|高くも大きくもなる|音色だけが変わる`;
+RIRAW.trim().split('\n').forEach((l,i)=>{const [u,q,a,...w]=l.split('|');ITEMS.push({id:'ri'+i,cat:'rika',unit:+u,q,a,w})});
+const SUBJ=c=>c==='shakai'?'s-sha':c==='rika'?'s-ri':'s-koku';
 ITEMS.forEach(x=>{if(!x.test)x.test=KOTOBA_TEST});
 const BYID=Object.fromEntries(ITEMS.map(x=>[x.id,x]));
-const CATNAME={kanji:'漢字',yomi:'漢字の読み',shakai:'社会',kotowaza:'ことわざ',wago:'和語',rui:'類義語',tai:'対義語',conj:'接続語',judge:'読解・文法'};
+const CATNAME={kanji:'漢字',yomi:'漢字の読み',shakai:'社会',rika:'理科',kotowaza:'ことわざ',wago:'和語',rui:'類義語',tai:'対義語',conj:'接続語',judge:'読解・文法'};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pick=(arr,n,not)=>shuf([...new Set(arr)].filter(x=>!not.includes(x))).slice(0,n);
@@ -459,7 +539,7 @@ function yomiWrong(it){
   const out=shuf([...pri]);shuf([...rest]).forEach(x=>{if(!out.includes(x))out.push(x)});return out.slice(0,2);
 }
 function makeQ(it,mode){
-  if(it.cat==='shakai')return{type:'choice',tag:'社会 第'+it.unit+'回',prompt:esc(it.q),ask:'正しいものをえらぼう',answer:it.a,options:shuf([it.a,...it.w])};
+  if(it.cat==='shakai'||it.cat==='rika')return{type:'choice',tag:(it.cat==='rika'?'理科':'社会')+' 第'+it.unit+'回',prompt:esc(it.q),ask:'正しいものをえらぼう',answer:it.a,options:shuf([it.a,...it.w])};
   if(it.cat==='yomi'){const pr=esc(it.s).replace('［'+it.kata+'］'+it.tail,'<u>'+esc(it.a)+'</u>');return{type:'choice',big:true,tag:'読み 第'+it.unit+'回',prompt:pr,ask:'黄色い漢字の読みは？',answer:it.read,options:shuf([it.read,...yomiWrong(it)])}}
   if(it.cat==='kanji'){
     if(mode==='card')return{type:'card',tag:'漢字 第'+it.unit+'回',prompt:kanjiSentence(it),answer:it.a,hint:HINT[it.k]||''};
@@ -512,7 +592,7 @@ function rewardCard(){const r=RW(),t=DAY();
    <p class="note" style="margin:4px 0 0">1日20問（どの練習でもOK）＋その日まちがえた問題を直すと、月が1つ光るよ。ぜんぶ光ったら「<b style="color:var(--gold)">${esc(r.text)}</b>」のチケット！</p>
    ${open.map(x=>`<div class="ticket"><div><b>ごほうびチケット</b><span>${esc(x.text)}</span><small>${tkDate(x.day)}にゲット・おうちの人に見せてね</small></div><button class="tkuse" data-tk="${x.id}">使った</button></div>`).join('')}</div>`}
 const tkDate=d=>{const x=new Date(d*864e5);return (x.getUTCMonth()+1)+'/'+x.getUTCDate()};
-const catOk=it=>it.cat==='yomi'||it.cat==='shakai'||S.cats.includes(it.cat);
+const catOk=it=>it.cat==='yomi'||it.cat==='shakai'||it.cat==='rika'||S.cats.includes(it.cat);
 const curUnits=()=>{const t=TESTS.find(x=>x.id===S.test)||TESTS[0];S.unitSel=S.unitSel||{};const u=(S.unitSel[t.id]||t.units).filter(x=>t.units.includes(x));return u.length?u:t.units};
 const inScope=it=>catOk(it)&&it.test===S.test&&(!it.unit||curUnits().includes(it.unit));
 const isWeak=id=>{const s=st(id);return s&&s.w>0&&s.b<=2};
@@ -520,12 +600,12 @@ function buildSet(kind){
   const t=DAY(),pool=ITEMS.filter(inScope),past=ITEMS.filter(x=>catOk(x)&&x.test!==S.test&&isWeak(x.id));
   if(kind==='weak')return shuf(ITEMS.filter(x=>catOk(x)&&isWeak(x.id))).sort((a,b)=>(b.test===S.test)-(a.test===S.test)).slice(0,20);
   const mix=(cur,old,n)=>{const o=shuf(old).slice(0,Math.round(n*0.2)),c=cur.slice(0,n-o.length);return shuf(c.concat(o,cur.slice(n-o.length)).slice(0,n))};
-  if(kind==='shakai'){const t3=DAY(),sp=pool.filter(x=>x.cat==='shakai'),d3=x=>{const s=st(x.id);return s&&s.due<=t3};return mix(shuf(sp.filter(d3)).concat(shuf(sp.filter(x=>!st(x.id))),shuf(sp.filter(x=>st(x.id)&&!d3(x)))),past.filter(x=>x.cat==='shakai'),20)}
+  if(kind==='shakai'||kind==='rika'){const t3=DAY(),sp=pool.filter(x=>x.cat===kind),d3=x=>{const s=st(x.id);return s&&s.due<=t3};return mix(shuf(sp.filter(d3)).concat(shuf(sp.filter(x=>!st(x.id))),shuf(sp.filter(x=>st(x.id)&&!d3(x)))),past.filter(x=>x.cat===kind),20)}
   if(kind==='yomi'){const t2=DAY(),yp=pool.filter(x=>x.cat==='yomi'),dd=x=>{const s=st(x.id);return s&&s.due<=t2};return mix(shuf(yp.filter(dd)).concat(shuf(yp.filter(x=>!st(x.id))),shuf(yp.filter(x=>st(x.id)&&!dd(x)))),past.filter(x=>x.cat==='yomi'),20)}
   if(kind==='card')return shuf(pool.filter(x=>x.cat==='kanji')).sort((a,b)=>(isWeak(b.id)-isWeak(a.id))).slice(0,15);
   const due=x=>{const s=st(x.id);return s&&s.due<=t};
   const order=list=>{const d=shuf(list.filter(due)).sort((a,b)=>st(a.id).b-st(b.id).b),n=shuf(list.filter(x=>!st(x.id))),rest=shuf(list.filter(x=>st(x.id)&&!due(x)));return d.concat(n,rest)};
-  const k=mix(order(pool.filter(x=>x.cat==='kanji')),past.filter(x=>x.cat==='kanji'),10),isG=x=>x.cat!=='kanji'&&x.cat!=='yomi'&&x.cat!=='shakai',gc=pool.filter(isG),g=gc.length?mix(order(gc),past.filter(isG),10):order(ITEMS.filter(x=>isG(x)&&catOk(x))).slice(0,10);
+  const k=mix(order(pool.filter(x=>x.cat==='kanji')),past.filter(x=>x.cat==='kanji'),10),isG=x=>x.cat!=='kanji'&&x.cat!=='yomi'&&x.cat!=='shakai'&&x.cat!=='rika',gc=pool.filter(isG),g=gc.length?mix(order(gc),past.filter(isG),10):order(ITEMS.filter(x=>isG(x)&&catOk(x))).slice(0,10);
   const out=[];for(let i=0;i<10;i++){if(k[i])out.push(k[i]);if(g[i])out.push(g[i])}return out;
 }
 function streak(){let n=0,t=DAY();if(!S.days[t])t--;while(S.days[t]&&S.days[t].n>=10){n++;t--}return n}
@@ -559,6 +639,7 @@ function home(keep){const y=window.scrollY;
   <div class="grid2">
     <button class="mode subj s-koku" data-s="国語" data-go="yomi"><b>読みだけ特訓</b><span>漢字の読みを3択で（20問ずつ）</span></button>
     <button class="mode subj s-sha" data-s="社会" data-go="shakai"><b>社会4択</b><span>農業の産地・用語（20問ずつ）</span></button>
+    <button class="mode subj s-ri" data-s="理科" data-go="rika"><b>理科4択</b><span>月・気体・燃え方・音（20問ずつ）</span></button>
     <button class="mode" data-go="weak"><b>にがて復習</b><span>まちがえた問題 ${weakN}問</span></button>
     <button class="mode subj s-koku" data-s="国語" data-go="card"><b>書き取りカード</b><span>紙に書いてからめくる</span></button>
   </div>
@@ -569,7 +650,7 @@ function home(keep){const y=window.scrollY;
    <div class="chips">${(TESTS.find(t=>t.id===S.test)||TESTS[0]).units.map(u=>`<button class="chip" data-u="${u}" aria-pressed="${curUnits().includes(u)}">第${u}回</button>`).join('')}<button class="chip" data-u="all">ぜんぶ</button></div>
    <p class="note" style="margin:8px 0 0">えらんだ範囲から8割、前のテスト範囲の苦手から2割出ます。語句（ことわざなど）は下の「種類」でえらべます。</p></div>
   <h2>出す問題の種類</h2>
-  <div class="chips" id="cats" style="margin-top:8px">${Object.keys(CATNAME).filter(c=>c!=='yomi'&&c!=='shakai').map(c=>`<button class="chip subj s-koku" data-c="${c}" aria-pressed="${S.cats.includes(c)}">${CATNAME[c]}</button>`).join('')}</div>
+  <div class="chips" id="cats" style="margin-top:8px">${Object.keys(CATNAME).filter(c=>c!=='yomi'&&c!=='shakai'&&c!=='rika').map(c=>`<button class="chip subj s-koku" data-c="${c}" aria-pressed="${S.cats.includes(c)}">${CATNAME[c]}</button>`).join('')}</div>
   <details style="margin-top:14px"><summary>おうちの人へ（記録）</summary>${parent()}</details>`;
   lockH();window.scrollTo(0,keep?y:0);
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>start(b.dataset.go));
@@ -611,7 +692,7 @@ function show(){
   const {list,i}=Q,cur=list[i],q=cur.q;
   let body='';
   if(q.type==='card')body=`<div class="card flash" id="fl"><div><p class="prompt">${q.prompt}</p><p class="ask">紙に漢字を書いたら、タップしてめくろう</p></div></div>`;
-  else body=`<div class="card"><span class="tag subj ${cur.it.cat==='shakai'?'s-sha':'s-koku'}">${q.tag}</span><p class="prompt">${q.prompt}</p><p class="ask">${q.ask}</p><div class="choices">${q.options.map((o,j)=>`<button class="ch${q.big?' big':''}" data-j="${j}">${esc(o)}</button>`).join('')}</div><div id="fb"></div></div>`;
+  else body=`<div class="card"><span class="tag subj ${SUBJ(cur.it.cat)}">${q.tag}</span><p class="prompt">${q.prompt}</p><p class="ask">${q.ask}</p><div class="choices">${q.options.map((o,j)=>`<button class="ch${q.big?' big':''}" data-j="${j}">${esc(o)}</button>`).join('')}</div><div id="fb"></div></div>`;
   app.innerHTML=`<div class="qtop"><button class="x" id="quit">やめる</button><div class="bar"><i style="width:${i/list.length*100}%"></i></div><span class="pill">${i+1}/${list.length}</span></div>${body}`;
   lockH();window.scrollTo(0,0);
   document.getElementById('quit').onclick=()=>{Q=null;home()};
@@ -640,7 +721,7 @@ function result(){
   const party=nt?`<div class="party pop"><svg class="full" viewBox="0 0 110 110"><circle cx="55" cy="55" r="44" fill="#fff4c2" stroke="#ffd84d" stroke-width="5"/><circle cx="40" cy="44" r="7" fill="#f1e2a0"/><circle cx="66" cy="68" r="5" fill="#f1e2a0"/><circle cx="70" cy="38" r="3.5" fill="#f1e2a0"/></svg><p style="font-size:20px;font-weight:900;margin:8px 0 2px">満月になった！</p><p style="margin:0">ごほうびチケット「<b style="color:var(--gold)">${esc(nt.text)}</b>」をゲット！<br>ホームのチケットをおうちの人に見せてね。</p></div>`:'';
   app.innerHTML=party+msg+lit+`<div class="result"><div style="display:flex;justify-content:center">${CAT(p>=70?'ok':'')}</div><p style="margin:8px 0">${p===100?'パーフェクト！月がかがやいた':p>=70?'よくがんばったね！':'まちがえた問題は明日また出るよ'}</p><div class="score">${Q.ok}<span style="font-size:24px">/${n}</span></div></div>
   ${Q.miss.length?`<h2>まちがえた問題</h2><div class="list">${Q.miss.map(m=>`<div class="row"><span>${m.it.q?esc(m.it.q):!m.it.p?m.q.prompt.replace(/<\/?u>/g,''):esc(m.it.p[0])}</span><span class="w">${esc(m.q.answer)}</span></div>`).join('')}</div>`:''}
-  ${['yomi','shakai'].includes(Q.kind)?`<button class="btn subj ${Q.kind==='shakai'?'s-sha':'s-koku'}" id="more">つづけて20問</button>`:''}<button class="btn${['yomi','shakai'].includes(Q.kind)?' sub':''}" id="hm">ホームへ</button>${Q.miss.length?'<button class="btn sub" id="again">まちがえた問題だけもう一度</button>':''}`;
+  ${['yomi','shakai','rika'].includes(Q.kind)?`<button class="btn subj ${SUBJ(Q.kind)}" id="more">つづけて20問</button>`:''}<button class="btn${['yomi','shakai','rika'].includes(Q.kind)?' sub':''}" id="hm">ホームへ</button>${Q.miss.length?'<button class="btn sub" id="again">まちがえた問題だけもう一度</button>':''}`;
   lockH();window.scrollTo(0,0);
   document.getElementById('hm').onclick=()=>{Q=null;home()};
   const mo=document.getElementById('more');if(mo)mo.onclick=()=>start(Q.kind);
