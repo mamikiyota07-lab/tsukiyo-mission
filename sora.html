@@ -936,7 +936,63 @@ const TBRAW=`1|answer the phone|電話に出る|p
 99|would|will の過去形|o
 99|be happy to ~|～してうれしい|p
 99|be surprised to ~|～して驚く|p
-99|be sad to ~|～して悲しい|p`;
+99|be sad to ~|～して悲しい|p
+20|There is ~.|～がある・いる（1つ）|p
+20|There are ~.|～がある・いる（2つ以上）|p
+20|Is there ~?|～はありますか|p
+20|Stand up.|立ちなさい。|p
+20|Be quiet.|静かにしなさい。|p
+21|Can I ~?|～してもいいですか|p
+21|May I ~?|～してもよろしいですか（ていねい）|p
+21|Can you ~?|～してくれますか|p
+21|Could you ~?|～していただけますか（ていねい）|p
+21|No problem.|問題ないですよ。|p
+21|Of course.|もちろんです。|p
+22|Would you like ~?|～はいかがですか（ていねい）|p
+22|Would you like to ~?|～しませんか（ていねい）|p
+22|Do you want to ~?|～したいですか・～しない？|p
+22|Yes, please.|はい、お願いします。|p
+22|No, thank you.|いいえ、結構です。|p
+22|What would you like to have?|何が食べたいですか。|p
+23|How about ~?|～はどうですか|p
+23|How about you?|あなたはどうですか。|p
+23|How was ~?|～はどうでしたか|p
+23|How do you like ~?|～はどうですか（感想）|p
+23|That's a good idea.|いい考えですね。|p
+23|Me, too.|私も。|p
+24|What club ~?|何のクラブ～？|p
+24|What color ~?|何色～？|p
+24|What did he do?|彼は何をしましたか。|p
+25|Who|だれ・だれが|o
+25|Whose|だれの|o
+25|Why|なぜ|o
+25|Why not?|どうして（～でないの）ですか。|p
+25|mine|私のもの|o
+25|hers|彼女のもの|o
+26|When|いつ|o
+26|Where|どこ|o
+26|What time ~?|何時に～？|p
+27|How many ~?|いくつの～・何人の～？|p
+27|How old ~?|何歳・どのくらい古い？|p
+27|How long ~?|どのくらい長く？|p
+27|How much ~?|いくら？|p
+27|How often ~?|どのくらいの頻度で？|p
+27|How tall ~?|（背・建物の）高さは？|p
+27|By bus.|バスで。|p
+27|On foot.|歩いて。|p
+99|and|～そして…|o
+99|but|しかし|o
+99|or|～または…|o
+99|so|それで|o
+99|feel|～のように感じる|v
+99|sound|～のように聞こえる|v
+99|ask|たずねる|v
+99|lend|貸す|v
+99|bigger|big の比較級（g を重ねる）|a
+99|happiest|happy の最上級（y→i）|a
+99|most beautiful|いちばん美しい|a
+99|of all|すべて（みんな）の中で|p
+99|in my family|家族の中で|p`;
 const CLRAW=`1|A: My phone is ringing. Can you (   ) it, please?<br>B: OK.|answer|ride|draw|clean|電話が鳴っているよ。出てくれる？|answer the phone＝電話に出る。phoneとセットで覚えよう。
 1|I (   ) my room every Sunday.|clean|ride|hear|answer|毎週日曜日に部屋を掃除する。|clean a room＝部屋を掃除する。roomが手がかり。
 1|Ken likes to (   ) his bike to the park.|ride|put|say|learn|ケンは公園まで自転車に乗るのが好き。|ride a bike＝自転車に乗る。自転車や馬に「乗る」はride。
@@ -1038,9 +1094,46 @@ const CLRAW=`1|A: My phone is ringing. Can you (   ) it, please?<br>B: OK.|answe
 19|You look (   ) today. What happened?|happy|happily|happiness|to happy|今日はうれしそうだね。何があったの？|look ＋形容詞＝～に見える。look at（見る）と区別。
 99|(   ) I open the window? It's hot.|Shall|Will|Must|Do|窓を開けましょうか。暑いですね。|Shall I ～?＝～しましょうか（申し出）。
 99|You (   ) go to bed early. You look tired.|should|shall|may|would|早く寝たほうがいいよ。疲れているみたい。|should＝～したほうがよい。アドバイスに使う。
-99|I was surprised (   ) hear the news.|to|at|for|with|その知らせを聞いて驚いた。|be surprised to ～＝～して驚く。to のあとは原形。`;
-const UNITS={1:'01 よく出る動詞＋名詞',2:'02 have, takeの使い方',3:'03 よく出る名詞',4:'04 「時」を表す語',5:'05 人の様子を表す形容詞',6:'06 go, get, comeの熟語',7:'07 have, take, lookの熟語',8:'08 そのほかの動詞の熟語',9:'09 形容詞を使った熟語',10:'10 「時」「場所」の熟語',11:'11 過去の文（不規則動詞）',12:'12 was, wereの文',13:'13 be going to, will',14:'14 have to, must',15:'15 to＋動詞の原形・動名詞',16:'16 文と文をつなぐ語',17:'17 比べる言い方',18:'18 注意すべき比較の文',19:'19 語順に注意する文型',99:'もっと！重要単語・熟語'};
-const UTIP={1:'〈動詞＋名詞〉はセットで覚えよう（answer the phone など）。',2:'haveは「持っている」のほかに「食べる・飼っている・いる」、takeは「取る」のほかに「乗る・受ける・かかる」。',3:'名詞はグループ（季節・言語・果物）や、いっしょに使う語とセットで覚えよう。',4:'過去は yesterday / ～ ago / last ～、未来は next ～ / tomorrow。',5:'形容詞は be動詞のあと（He is busy.）か、名詞の前（a heavy bag）に置く。',6:'go・get・comeは後ろの語（up, on, off, home, back）で意味が変わる。go ～ingは「～しに行く」。',7:'have a ～（時・考え・風邪）、take a ～（写真・散歩・風呂）、look for/at/like は前置詞で意味が変わる。',8:'stay at/in/with、arrive at/in のように、後ろの前置詞まで1セットで覚えよう。',9:'〈be動詞＋形容詞＋前置詞〉の形が多い。good at / late for / kind to。',10:'時は in the morning・at night・for a long time、場所は in front of・next to・all over the world。',11:'yesterday・last ～・～ ago があれば過去形。否定文・疑問文は did を使い、動詞は原形。',12:'主語が I・3人称単数なら was、you・複数なら were。〈was/were＋～ing〉は「～していた」。',13:'be going to も will も、あとの動詞は原形。be は主語に合わせて am/are/is。',14:'主語が3人称単数なら has to。don\'t have to は「～する必要はない」。must のあとは原形。',15:'want・hope・decide は to ～、enjoy・finish・stop は ～ing、like・start・begin は両方OK。',16:'when（とき）・if（もし）・because（なので）・before（前に）・after（あとに）のあとは〈主語＋動詞〉。',17:'2つなら er ＋ than、3つ以上なら the ＋ est ＋ of/in。長い語は more / most。good・well → better・best。',18:'as ～ as は形を変えない。not as ～ as は「…ほど～ではない」。A or B から選ぶなら Which。',19:'give・show・tell・send は〈人＋物〉の順。become ＋名詞、look ＋形容詞。',99:'4級によく出る語。動詞は例文ごと、名詞はグループで覚えると忘れにくい。'};
+99|I was surprised (   ) hear the news.|to|at|for|with|その知らせを聞いて驚いた。|be surprised to ～＝～して驚く。to のあとは原形。
+20|There (   ) two cats under the table.|are|is|be|am|テーブルの下にねこが2匹いる。|There is / are はあとの名詞で決める。two cats は複数なので are。
+20|There (   ) a big tree in the park ten years ago.|was|were|is|are|10年前、公園に大きな木があった。|ten years ago で過去。a big tree は1つなので was。
+20|(   ) there a convenience store near here?|Is|Are|Does|Do|この近くにコンビニはありますか。|There is の疑問文は Is there ～?。
+20|(   ) quiet in the library, Ken.|Be|Are|Is|Do|図書館では静かにしなさい、健。|be動詞の命令文は Be で始める。
+20|Please (   ) the window. It's hot.|open|opens|opening|to open|窓を開けてください。暑いです。|命令文は動詞の原形で始める。please をつけるとていねい。
+21|A: (   ) I use your pen?<br>B: Sure.|May|Shall|Will|Do|ペンを使ってもよろしいですか。|May I ～?＝～してもよろしいですか。Can I ～? よりていねい。
+21|A: Could you (   ) me with this box?<br>B: No problem.|help|helps|helping|to help|この箱を運ぶのを手伝っていただけますか。|Could you ～? のあとは原形。No problem.＝問題ないですよ。
+21|A: Can you close the door?<br>B: (   )|All right.|No, thank you.|You're welcome.|Me, too.|A: ドアを閉めてくれる？ B: いいよ。|依頼に「いいよ」と答えるのは All right. / Sure. / OK.
+21|A: Can I borrow your bike?<br>B: (   ) I have to use it today.|Sorry,|Of course.|Here you are.|Yes, please.|A: 自転車を借りてもいい？ B: ごめん、今日使うんだ。|断るときは Sorry, のあとに理由を言う。
+22|A: (   ) you like some cake?<br>B: Yes, please.|Would|Do|Can|Are|ケーキはいかがですか。はい、お願いします。|Would you like ～?＝～はいかがですか（ていねい）。
+22|A: Would you like to (   ) with us?<br>B: Sure.|come|coming|came|comes|いっしょに来ませんか。もちろん。|Would you like to ～? の to のあとは原形。
+22|A: Do you want some tea?<br>B: (   ) I'm full.|No, thank you.|Yes, please.|Here it is.|That's right.|A: お茶いる？ B: いいえ、結構です。おなかいっぱい。|すすめを断るのは No, thank you.、受けるのは Yes, please.
+22|A: What would you like to (   )?<br>B: A hamburger, please.|have|having|had|has|A: 何を召し上がりますか。 B: ハンバーガーをお願いします。|What would you like to have? は注文の決まり文句。
+23|A: How (   ) going to the movies?<br>B: That's a good idea.|about|was|do|many|映画に行くのはどう？ いい考えだね。|How about ～ing?＝～するのはどうですか（提案）。
+23|A: I like cats. How about you?<br>B: (   )|Me, too.|Yes, please.|Here you are.|No problem.|A: ねこが好き。あなたは？ B: 私も。|How about you?＝あなたはどう？ 同じなら Me, too.
+23|A: How (   ) your trip to Kyoto?<br>B: It was great.|was|did|is|does|A: 京都旅行はどうだった？ B: すばらしかったよ。|過去の感想は How was ～? で聞き、It was ～. で答える。
+23|A: How do you (   ) your new school?<br>B: I like it very much.|like|want|go|make|新しい学校はどう？ とても気に入ってるよ。|How do you like ～?＝～はどうですか（感想）。
+24|A: What (   ) is Mike in?<br>B: He's in the soccer club.|club|time|color|day|A: マイクは何部？ B: サッカー部だよ。|〈What ＋名詞〉＝何の～。答えに soccer club があるので club。
+24|A: What did you (   ) last Sunday?<br>B: I played tennis.|do|did|doing|does|A: この前の日曜日、何をしたの？ B: テニスをしたよ。|did を使った疑問文の動詞は原形 do。答えは過去形。
+24|A: What will you do tomorrow?<br>B: I (   ) visit my grandmother.|will|did|was|am|A: 明日は何をするの？ B: 祖母を訪ねるよ。|will で聞かれたら will で答える。
+25|A: (   ) made this cake?<br>B: My sister did.|Who|Whose|What|When|このケーキはだれが作ったの？ 姉だよ。|「だれが～した？」は Who のすぐあとに動詞。答えは ～ did.
+25|A: (   ) bag is this?<br>B: It's mine.|Whose|Who|Which|Where|これはだれのかばん？ 私のだよ。|持ち主をたずねるのは Whose ＋名詞。mine＝私のもの。
+25|A: (   ) were you late?<br>B: Because the bus was late.|Why|What|Who|How|なぜ遅れたの？ バスが遅れたからです。|理由は Why でたずね、Because ～. で答える。
+25|A: I can't go to the party.<br>B: (   )|Why not?|Who is he?|How old?|Me, too.|A: パーティーに行けないんだ。 B: どうして？|否定の文への「どうして？」は Why not?
+26|A: (   ) is your birthday?<br>B: It's May 5.|When|Where|What|Who|誕生日はいつ？ 5月5日だよ。|「いつ？」は When。日付で答えている。
+26|A: What (   ) do you go to bed?<br>B: At ten.|time|day|color|kind|何時に寝るの？ 10時。|What time ～?＝何時に～？ 答えは at ＋時刻。
+26|A: (   ) did you buy that cap?<br>B: At the station.|Where|When|Why|Who|その帽子はどこで買ったの？ 駅でだよ。|場所をたずねるのは Where。答えが At the station.
+27|A: How (   ) brothers do you have?<br>B: Two.|many|much|old|long|兄弟は何人いるの？ 2人だよ。|数をたずねるのは How many ＋複数形。
+27|A: How (   ) is this T-shirt?<br>B: It's 15 dollars.|much|many|old|tall|このTシャツはいくらですか。15ドルです。|値段は How much。
+27|A: How (   ) do you practice soccer?<br>B: Three times a week.|often|long|old|much|サッカーはどのくらい練習するの？ 週3回だよ。|頻度は How often。答えは ～ times a week など。
+27|A: How (   ) will you stay in London?<br>B: For ten days.|long|many|often|tall|ロンドンにはどのくらい滞在するの？ 10日間だよ。|期間・長さは How long。答えは for ～。
+27|A: How do you come to school?<br>B: (   )|By bike.|At eight.|Two times.|Ten years old.|学校にはどうやって来るの？ 自転車で。|How do you ～?＝どうやって。交通手段は by ～ で答える。
+99|I like dogs, (   ) I don't like cats.|but|and|or|so|イヌは好きだけど、ねこは好きじゃない。|反対のことをつなぐのは but（しかし）。
+99|I was tired, (   ) I went to bed early.|so|but|or|because|疲れていたので早く寝た。|so ＝それで。前が理由、あとが結果。
+99|You'll get (   ) soon.|well|good|best|better than|すぐによくなるよ。|get well ＝よくなる。お見舞いの決まり文句。
+99|Ken is the tallest (   ) the five boys.|of|in|on|at|健は5人の男の子の中でいちばん背が高い。|複数を表す語句（the five）には of、場所・グループには in。
+99|Can I (   ) you a question?|ask|tell|say|speak|質問してもいいですか。|ask 人 a question ＝（人）に質問する。`;
+const UNITS={1:'01 よく出る動詞＋名詞',2:'02 have, takeの使い方',3:'03 よく出る名詞',4:'04 「時」を表す語',5:'05 人の様子を表す形容詞',6:'06 go, get, comeの熟語',7:'07 have, take, lookの熟語',8:'08 そのほかの動詞の熟語',9:'09 形容詞を使った熟語',10:'10 「時」「場所」の熟語',11:'11 過去の文（不規則動詞）',12:'12 was, wereの文',13:'13 be going to, will',14:'14 have to, must',15:'15 to＋動詞の原形・動名詞',16:'16 文と文をつなぐ語',17:'17 比べる言い方',18:'18 注意すべき比較の文',19:'19 語順に注意する文型',20:'20 There is〜・命令文',21:'21 許可・依頼の表現',22:'22 すすめる・誘う表現',23:'23 提案・感想を聞く表現',24:'24 whatの疑問文',25:'25 人や理由のたずね方',26:'26 時・場所のたずね方',27:'27 そのほかのhowの疑問文',99:'もっと！重要単語・熟語'};
+const UTIP={1:'〈動詞＋名詞〉はセットで覚えよう（answer the phone など）。',2:'haveは「持っている」のほかに「食べる・飼っている・いる」、takeは「取る」のほかに「乗る・受ける・かかる」。',3:'名詞はグループ（季節・言語・果物）や、いっしょに使う語とセットで覚えよう。',4:'過去は yesterday / ～ ago / last ～、未来は next ～ / tomorrow。',5:'形容詞は be動詞のあと（He is busy.）か、名詞の前（a heavy bag）に置く。',6:'go・get・comeは後ろの語（up, on, off, home, back）で意味が変わる。go ～ingは「～しに行く」。',7:'have a ～（時・考え・風邪）、take a ～（写真・散歩・風呂）、look for/at/like は前置詞で意味が変わる。',8:'stay at/in/with、arrive at/in のように、後ろの前置詞まで1セットで覚えよう。',9:'〈be動詞＋形容詞＋前置詞〉の形が多い。good at / late for / kind to。',10:'時は in the morning・at night・for a long time、場所は in front of・next to・all over the world。',11:'yesterday・last ～・～ ago があれば過去形。否定文・疑問文は did を使い、動詞は原形。',12:'主語が I・3人称単数なら was、you・複数なら were。〈was/were＋～ing〉は「～していた」。',13:'be going to も will も、あとの動詞は原形。be は主語に合わせて am/are/is。',14:'主語が3人称単数なら has to。don\'t have to は「～する必要はない」。must のあとは原形。',15:'want・hope・decide は to ～、enjoy・finish・stop は ～ing、like・start・begin は両方OK。',16:'when（とき）・if（もし）・because（なので）・before（前に）・after（あとに）のあとは〈主語＋動詞〉。',17:'2つなら er ＋ than、3つ以上なら the ＋ est ＋ of/in。長い語は more / most。good・well → better・best。',18:'as ～ as は形を変えない。not as ～ as は「…ほど～ではない」。A or B から選ぶなら Which。',19:'give・show・tell・send は〈人＋物〉の順。become ＋名詞、look ＋形容詞。',20:'There is/are はあとの名詞の数で決める。疑問文は Is there ～?。命令文は動詞の原形（be動詞なら Be）で始める。',21:'Can I ～?（してもいい？）と Can you ～?（してくれる？）の区別が大切。May I / Could you はていねい。',22:'Would you like ～? はていねいなすすめ。受けるなら Yes, please.、断るなら No, thank you.',23:'How about ～? は提案、How was ～? は感想。How about you? には Me, too. など。',24:'〈What ＋名詞〉で「何の～」。did で聞かれたら過去形、will で聞かれたら will で答える。',25:'Who（だれ）・Whose（だれの）・Why（なぜ）。Who ＋動詞の質問には ～ did. と答える。',26:'When（いつ）・Where（どこ）・What time（何時）。答えの at ＋時刻・場所をよく見る。',27:'How many（数）・How much（値段）・How old（年齢）・How long（長さ・期間）・How often（回数）。',99:'4級によく出る語。動詞は例文ごと、名詞はグループで覚えると忘れにくい。'};
 /* 同じ音読みのグループ（書き4択のまちがい選択肢に使う） */
 const GROUPS=['依威為偉違維緯','援煙鉛縁','菓暇箇','介戒皆壊','甘汗乾勧歓監環鑑','奇祈鬼幾輝','儀戯','巨拠距','凶叫狂況狭恐響驚','恵傾継','肩兼剣軒圏堅遣','枯誇鼓互','抗攻更恒荒香項稿','彩歳載剤','旨伺刺脂紫雌','朱狩趣需','舟秀襲','柔獣','旬巡盾','召床沼称紹詳','丈畳','殖飾触','侵振浸寝慎震薪','尽陣尋','是井姓征','占扇鮮','僧燥騒贈','丹淡嘆端','恥致遅','跳徴澄','抵堤','摘滴','吐途渡','到逃倒唐桃透盗塔稲踏闘','拍泊迫薄','般販搬範繁盤','彼疲被避','怖浮普腐敷膚賦','抱峰砲','忙坊肪冒傍帽','溶腰踊謡','隷齢麗暦','劣烈','郎露','握扱','陰隠','鋭影','越悦','汚押奥憶','獲較','含玄','却脚','及丘朽','屈掘繰','撃迎','咲惨','執芝斜','煮釈寂','瞬旬','耐替沢拓','濁脱','蓄沖','沈珍','添殿','怒奴','突鈍曇','悩濃','杯輩','爆髪抜罰','尾微','匹描','浜敏','舞幅払噴','柄壁捕舗','凡盆','慢漫妙','眠矛霧','娘茂猛網','黙紋躍','雄与誉','翼雷頼絡','欄離粒慮','療隣涙','恋惑腕'];
 const SETS=4;
@@ -1263,7 +1356,7 @@ function result(){
 if(/[?&]test/.test(location.search))window.__T={ITEMS,makeQ};
 checkDone();home();
 /* 自動更新：新しい版が公開されていたら読み込み直す（記録は消えない） */
-const BUILD='2026-12-13-g5';
+const BUILD='2026-12-13-g6';
 async function checkUpdate(){try{const t=await (await fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD&&!Q)location.replace(location.pathname+'?v='+Date.now())}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 }
