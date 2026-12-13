@@ -651,6 +651,7 @@ const catOk=it=>it.cat==='yomi'||it.cat==='shakai'||it.cat==='rika'||it.cat==='s
 const curUnits=()=>{const t=TESTS.find(x=>x.id===S.test)||TESTS[0];S.unitSel=S.unitSel||{};const u=(S.unitSel[t.id]||t.units).filter(x=>t.units.includes(x));return u.length?u:t.units};
 const inScope=it=>catOk(it)&&it.test===S.test&&(!it.unit||curUnits().includes(it.unit));
 const isWeak=id=>{const s=st(id);return s&&s.w>0&&s.b<=2};
+const GOKU=['kotowaza','wago','rui','tai','conj','judge'];
 function buildSet(kind){
   const t=DAY(),pool=ITEMS.filter(inScope),past=ITEMS.filter(x=>catOk(x)&&x.test!==S.test&&isWeak(x.id));
   if(kind==='weak')return shuf(ITEMS.filter(x=>catOk(x)&&isWeak(x.id))).sort((a,b)=>(b.test===S.test)-(a.test===S.test)).slice(0,20);
@@ -660,6 +661,8 @@ function buildSet(kind){
   if(kind==='card')return shuf(pool.filter(x=>x.cat==='kanji')).sort((a,b)=>(isWeak(b.id)-isWeak(a.id))).slice(0,15);
   const due=x=>{const s=st(x.id);return s&&s.due<=t};
   const order=list=>{const d=shuf(list.filter(due)).sort((a,b)=>st(a.id).b-st(b.id).b),n=shuf(list.filter(x=>!st(x.id))),rest=shuf(list.filter(x=>st(x.id)&&!due(x)));return d.concat(n,rest)};
+  /* 語句だけ（ことわざ・和語・類義語・対義語・接続語・読解文法）。「出す問題の種類」でしぼれる */
+  if(kind==='goku'){const G=ITEMS.filter(x=>GOKU.includes(x.cat)&&catOk(x)),w=shuf(G.filter(x=>isWeak(x.id))).slice(0,4);return [...new Set(w.concat(order(G)))].slice(0,20)}
   const k=mix(order(pool.filter(x=>x.cat==='kanji')),past.filter(x=>x.cat==='kanji'),10),isG=x=>x.cat!=='kanji'&&x.cat!=='yomi'&&x.cat!=='shakai'&&x.cat!=='rika'&&x.cat!=='sansu',gc=pool.filter(isG),g=gc.length?mix(order(gc),past.filter(isG),10):order(ITEMS.filter(x=>isG(x)&&catOk(x))).slice(0,10);
   const out=[];for(let i=0;i<10;i++){if(k[i])out.push(k[i]);if(g[i])out.push(g[i])}return out;
 }
@@ -693,6 +696,7 @@ function home(keep){const y=window.scrollY;
   <h2>ほかの練習</h2>
   <div class="grid2">
     <button class="mode subj s-koku" data-s="国語" data-go="yomi"><b>読みだけ特訓</b><span>漢字の読みを3択で（20問ずつ）</span></button>
+    <button class="mode subj s-koku" data-s="国語" data-go="goku"><b>語句だけ特訓</b><span>ことわざ・類義語・対義語など（20問ずつ）</span></button>
     <button class="mode subj s-sha" data-s="社会" data-go="shakai"><b>社会4択</b><span>農業の産地・用語（20問ずつ）</span></button>
     <button class="mode subj s-ri" data-s="理科" data-go="rika"><b>理科4択</b><span>月・気体・燃え方・音（20問ずつ）</span></button>
     <button class="mode subj s-san" data-s="算数" data-go="sansu"><b>算数4択</b><span>角柱・消去算・速さ・平均（20問ずつ）</span></button>
@@ -777,7 +781,7 @@ function result(){
   const party=nt?`<div class="party pop"><svg class="full" viewBox="0 0 110 110"><circle cx="55" cy="55" r="44" fill="#fff4c2" stroke="#ffd84d" stroke-width="5"/><circle cx="40" cy="44" r="7" fill="#f1e2a0"/><circle cx="66" cy="68" r="5" fill="#f1e2a0"/><circle cx="70" cy="38" r="3.5" fill="#f1e2a0"/></svg><p style="font-size:20px;font-weight:900;margin:8px 0 2px">満月になった！</p><p style="margin:0">ごほうびチケット「<b style="color:var(--gold)">${esc(nt.text)}</b>」をゲット！<br>ホームのチケットをおうちの人に見せてね。</p></div>`:'';
   app.innerHTML=party+msg+lit+`<div class="result"><div style="display:flex;justify-content:center">${CAT(p>=70?'ok':'')}</div><p style="margin:8px 0">${p===100?'パーフェクト！月がかがやいた':p>=70?'よくがんばったね！':'まちがえた問題は明日また出るよ'}</p><div class="score">${Q.ok}<span style="font-size:24px">/${n}</span></div></div>
   ${Q.miss.length?`<h2>まちがえた問題</h2><div class="list">${Q.miss.map(m=>`<div class="row"><span>${m.it.q?esc(m.it.q):!m.it.p?m.q.prompt.replace(/<\/?u>/g,''):esc(m.it.p[0])}</span><span class="w">${esc(m.q.answer)}</span></div>`).join('')}</div>`:''}
-  ${['yomi','shakai','rika','sansu'].includes(Q.kind)?`<button class="btn subj ${SUBJ(Q.kind)}" id="more">つづけて20問</button>`:''}<button class="btn${['yomi','shakai','rika','sansu'].includes(Q.kind)?' sub':''}" id="hm">ホームへ</button>${Q.miss.length?'<button class="btn sub" id="again">まちがえた問題だけもう一度</button>':''}`;
+  ${['yomi','goku','shakai','rika','sansu'].includes(Q.kind)?`<button class="btn subj ${SUBJ(Q.kind)}" id="more">つづけて20問</button>`:''}<button class="btn${['yomi','goku','shakai','rika','sansu'].includes(Q.kind)?' sub':''}" id="hm">ホームへ</button>${Q.miss.length?'<button class="btn sub" id="again">まちがえた問題だけもう一度</button>':''}`;
   lockH();window.scrollTo(0,0);
   document.getElementById('hm').onclick=()=>{Q=null;home()};
   const mo=document.getElementById('more');if(mo)mo.onclick=()=>start(Q.kind);
@@ -786,7 +790,7 @@ function result(){
 checkDone();
 home();
 /* 自動更新：新しい版が公開されていたら読み込み直す（記録は消えない） */
-const BUILD='2026-12-13-s1';
+const BUILD='2026-12-13-s2';
 async function checkUpdate(){try{const t=await (await fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD&&!Q)location.replace(location.pathname+'?v='+Date.now())}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 }
