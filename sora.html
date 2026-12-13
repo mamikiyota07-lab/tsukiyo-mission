@@ -51,7 +51,10 @@ h2{font-size:18px;font-weight:900;margin:18px 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1.5px solid var(--line);background:transparent;color:var(--sub);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer;min-height:36px}
 .chip[aria-pressed=true]{background:var(--sc,var(--cyan));border-color:var(--sc,var(--cyan));color:var(--sct,#0b0f2a)}
-.reward{margin-top:12px;border-color:var(--gold)}
+.reward{margin-top:10px;border-color:var(--gold);padding:10px 14px}
+.rwrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.rwrow b{font-size:15px;white-space:nowrap}
+.reward .planets{margin-top:0;gap:3px;flex-wrap:nowrap}.reward .planets svg{width:22px;height:22px}
+.rwd{margin-top:4px}.rwd summary{font-size:12px;color:var(--sub);cursor:pointer}
 .planets{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.planets svg{width:38px;height:38px}
 .planets svg.on{filter:drop-shadow(0 0 6px var(--plasma))}
 .ticket{margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:linear-gradient(90deg,#4de3ff,#ff5ce1);color:#0b0f2a;border-radius:14px;padding:10px 12px}
@@ -1628,11 +1631,9 @@ function examRow(name,date,col){const n=dnum(date);if(n===null)return `<span cla
   const left=n-DAY();return `<span class="ex"><b>${name}</b> ${md(date).replace(/（(.)）/,'($1)')} <b style="color:${col}">${left>0?'あと'+left+'日':left===0?'今日！':'終了'}</b></span>`}
 function examCard(){return `<div class="exbar">${examRow('英検',EIKEN_DATE,'#b197fc')}${examRow('漢検',S.kdate||'','#ff6b6b')}<details><summary aria-label="漢検の試験日を入れる">✎</summary><input type="date" id="kdate" value="${esc(S.kdate||'')}" aria-label="漢検の試験日"><button id="kdsave">漢検の日を保存</button></details></div>`}
 function rewardCard(){const r=RW(),n=r.stamps.length,open=r.tickets.filter(x=>!x.used);
-  return `<div class="card reward"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b style="font-size:17px">ごほうびまで あと${r.need-n}日</b><span class="note" style="margin:0">${n}/${r.need}</span></div>
-  <div class="planets">${Array.from({length:r.need},(_,i)=>planet(i,i<n)).join('')}</div>
-  <p class="note" style="margin:4px 0 0">1日${GOAL}問（どの練習でもOK）＋まちがい直しで惑星が1つ光る。7つで「<b style="color:var(--gold)">${esc(r.text)}</b>」チケット！</p>
+  return `<div class="card reward"><div class="rwrow"><b>ごほうびまで あと${r.need-n}日</b><div class="planets">${Array.from({length:r.need},(_,i)=>planet(i,i<n)).join('')}</div></div>
   ${open.map(x=>`<div class="ticket"><div><b>ごほうびチケット</b><span>${esc(x.text)}</span><small>${tkDate(x.day)}にゲット・おうちの人に見せよう</small></div><button class="tkuse" data-tk="${x.id}">使った</button></div>`).join('')}
-  <details style="margin-top:6px"><summary style="font-size:13px;color:var(--sub)">ごほうびの内容を変える（おうちの人）</summary><input id="rwtext" value="${esc(r.text)}" style="width:100%;font:inherit;font-size:16px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:var(--ink)"><button class="btn sub" id="rwsave" style="margin-top:6px">保存</button></details></div>`}
+  <details class="rwd"><summary>ルールとごほうびの設定</summary><p class="note" style="margin:6px 0 4px">1日${GOAL}問（どの練習でもOK）＋まちがい直しで惑星が1つ光る。${r.need}つで「${esc(r.text)}」チケット。<br>ごほうびの内容を変える（おうちの人）</p><input id="rwtext" value="${esc(r.text)}" style="width:100%;font:inherit;font-size:16px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:var(--ink)"><button class="btn sub" id="rwsave" style="margin-top:6px">保存</button></details></div>`}
 /* ===== 出題 ===== */
 const inScope=it=>it.cat==='kk'?!(S.koff||[]).includes(it.f):(it.cat==='kaki'||it.cat==='yomi')?S.kset.includes(it.set):(it.cat==='tword'||it.cat==='cloze'||it.cat==='order')?!(S.uoff||[]).includes(it.u):S.eset.includes(it.set);
 const isWeak=id=>{const s=st(id);return s&&s.w>0&&s.b<=2};
@@ -1858,7 +1859,7 @@ function result(){
 if(/[?&]test/.test(location.search))window.__T={ITEMS,makeQ};
 checkDone();home();
 /* 自動更新：新しい版が公開されていたら読み込み直す（記録は消えない） */
-const BUILD='2026-12-13-g13';
+const BUILD='2026-12-13-g14';
 async function checkUpdate(){try{const t=await (await fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD&&!Q)location.replace(location.pathname+'?v='+Date.now())}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 }
