@@ -33,16 +33,16 @@ h1{margin:0;font-size:26px;font-weight:900;letter-spacing:-.01em;line-height:1.1
 @media(prefers-reduced-motion:reduce){.arc,.core,.pop,.full{animation:none!important}}
 h2{font-size:18px;font-weight:900;margin:18px 0 8px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
-.mission{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:center;margin-top:12px}
+.mission{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;margin-top:10px;padding:10px 14px}
 .mission p{margin:2px 0;color:var(--sub);font-size:14px}
-.mission strong{font-size:19px;display:block;color:var(--ink)}
+.mission strong{font-size:17px;display:block;color:var(--ink)}
 .btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-weight:900;font-size:17px;line-height:1.3;font-family:inherit;color:#0b0f2a;background:var(--cyan);cursor:pointer;margin-top:10px;min-height:50px}
 .btn.sub{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
 .btn.go{background:linear-gradient(90deg,#4de3ff,#ff5ce1);color:#0b0f2a}
 .btn:active{transform:translateY(1px)}
 .s-kan{--sc:#ff6b6b;--sct:#fff}.s-eng{--sc:#b197fc;--sct:#0b0f2a}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.mode{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:left;color:var(--ink);font-family:inherit;cursor:pointer;min-height:92px}
+.mode{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:left;color:var(--ink);font-family:inherit;cursor:pointer;min-height:76px}
 .mode b{display:block;font-size:16px;font-weight:900}
 .mode span{font-size:13px;color:var(--sub)}
 .mode.subj{border:2px solid var(--sc);background:color-mix(in srgb,var(--sc) 14%,var(--card));position:relative;padding-top:30px}
@@ -69,6 +69,13 @@ h2{font-size:18px;font-weight:900;margin:18px 0 8px}
 .tip1{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(255,216,77,.12);border:1px dashed var(--gold);font-size:14.5px}
 .tip1 b{color:var(--gold)}
 .exbar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:10px 0 0;padding:8px 12px;border-radius:12px;background:var(--card2);font-size:13.5px}.exbar .ex{white-space:nowrap}.exbar summary{list-style:none}.exbar summary::-webkit-details-marker{display:none}.exbar details{margin-left:auto;font-size:12px;color:var(--sub)}.exbar summary{cursor:pointer}.exbar input{font:inherit;font-size:16px;margin-top:6px;padding:4px;border-radius:8px;border:1px solid var(--line);background:var(--deep);color:var(--ink)}.exbar details button{margin:6px 0 0 6px;font:inherit;font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill.ex{font-size:13px;padding:2px 9px}
+.btn.redo{background:linear-gradient(90deg,#ffd84d,#ff8f5c);color:#0b0f2a;font-size:16px;min-height:44px;padding:10px}
+h3.grp{font-size:14px;font-weight:900;margin:14px 0 6px;color:var(--sc)}
+.mode.rainbow{display:block;width:100%;min-height:0;border:3px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(90deg,#ff5c5c,#ffd84d,#4ef0a8,#4de3ff,#b197fc,#ff5ce1) border-box}
+.mode.rainbow b{font-size:17px}
+.acc>summary{font-weight:900;font-size:17px;cursor:pointer}
 .spk{display:inline-block;margin:8px 0 0;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
 .lisbar{display:flex;gap:8px;margin:6px 0}.lisbar .btn{margin:0;flex:1;padding:10px}
 .osent{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:18px;line-height:2.4;margin:10px 0}
@@ -1615,6 +1622,8 @@ const planet=(i,on)=>`<svg viewBox="0 0 40 40" class="${on?'on':''}"><circle cx=
 const tkDate=d=>{const x=new Date(d*864e5);return (x.getUTCMonth()+1)+'/'+x.getUTCDate()};
 const dnum=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?Math.floor(Date.UTC(+m[1],+m[2]-1,+m[3])/864e5):null};
 const md=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);const w='日月火水木金土'[new Date(+m[1],+m[2]-1,+m[3]).getDay()];return (+m[2])+'/'+(+m[3])+'（'+w+'）'};
+function examPill(name,date,col){const n=dnum(date);if(n===null)return `<span class="pill ex">${name} <span style="color:var(--sub)">確認中</span></span>`;
+  const left=n-DAY();return `<span class="pill ex">${name} <b style="color:${col}">${left>0?'あと'+left+'日':left===0?'今日！':'終了'}</b></span>`}
 function examRow(name,date,col){const n=dnum(date);if(n===null)return `<span class="ex"><b>${name}</b> 日程確認中</span>`;
   const left=n-DAY();return `<span class="ex"><b>${name}</b> ${md(date).replace(/（(.)）/,'($1)')} <b style="color:${col}">${left>0?'あと'+left+'日':left===0?'今日！':'終了'}</b></span>`}
 function examCard(){return `<div class="exbar">${examRow('英検',EIKEN_DATE,'#b197fc')}${examRow('漢検',S.kdate||'','#ff6b6b')}<details><summary aria-label="漢検の試験日を入れる">✎</summary><input type="date" id="kdate" value="${esc(S.kdate||'')}" aria-label="漢検の試験日"><button id="kdsave">漢検の日を保存</button></details></div>`}
@@ -1660,32 +1669,36 @@ const app=document.getElementById('app');let Q=null;
 function home(){
   const t=DAY(),today=S.days[t]||{n:0,ok:0},frac=Math.min(1,today.n/GOAL),C=2*Math.PI*38,weakN=ITEMS.filter(x=>isWeak(x.id)).length;
   const kN=ITEMS.filter(x=>x.cat==='kaki').length,eN=ITEMS.filter(x=>x.cat==='word').length,pN=ITEMS.filter(x=>x.cat==='idiom').length;
-  app.innerHTML=`<div class="hero">${SKY}<div class="in"><h1>銀河ミッション</h1><span class="pill">★ <b>${S.stars}</b></span><span class="pill">連続 <b>${streak()}</b> 日</span></div>${ORB}</div>
-  <div class="card mission"><svg viewBox="0 0 92 92" width="92" height="92"><circle cx="46" cy="46" r="38" stroke="#1f2860" stroke-width="10" fill="none"/><circle cx="46" cy="46" r="38" stroke="url(#rg)" stroke-width="10" fill="none" stroke-linecap="round" stroke-opacity="${frac?1:0}" stroke-dasharray="${C*frac} ${C}" transform="rotate(-90 46 46)"/><defs><linearGradient id="rg"><stop offset="0" stop-color="#4de3ff"/><stop offset="1" stop-color="#ff5ce1"/></linearGradient></defs><text x="46" y="52" text-anchor="middle" font-size="19" font-weight="900" fill="#eef2ff">${Math.min(today.n,GOAL)}/${GOAL}</text></svg>
+  app.innerHTML=`<div class="hero">${SKY}<div class="in"><h1>銀河ミッション</h1><div class="pills"><span class="pill">★ <b>${S.stars}</b></span><span class="pill">連続 <b>${streak()}</b> 日</span></div><div class="pills">${examPill('英検',EIKEN_DATE,'#c9a8ff')}${examPill('漢検',S.kdate||'','#ff8f8f')}</div></div>${ORB}</div>
+  <div class="card mission"><svg viewBox="0 0 92 92" width="64" height="64"><circle cx="46" cy="46" r="38" stroke="#1f2860" stroke-width="10" fill="none"/><circle cx="46" cy="46" r="38" stroke="url(#rg)" stroke-width="10" fill="none" stroke-linecap="round" stroke-opacity="${frac?1:0}" stroke-dasharray="${C*frac} ${C}" transform="rotate(-90 46 46)"/><defs><linearGradient id="rg"><stop offset="0" stop-color="#4de3ff"/><stop offset="1" stop-color="#ff5ce1"/></linearGradient></defs><text x="46" y="52" text-anchor="middle" font-size="19" font-weight="900" fill="#eef2ff">${Math.min(today.n,GOAL)}/${GOAL}</text></svg>
    <div><strong>${today.done?'今日の惑星が光った！':today.n>=GOAL?'あとは まちがい直し！':'今日のミッション'}</strong><p><span style="color:#ff6b6b;font-weight:900">漢字</span>${GK}問＋<span style="color:#b197fc;font-weight:900">英語</span>${GE}問（約30分）</p></div></div>
   <button class="btn go" data-go="mission">${today.n>=GOAL?'もう1セットやる':'ミッション発進'}</button>
-  ${today.pend&&today.pend.length&&!today.done?`<button class="btn sub" data-redo="1">まちがい直し（${today.pend.length}問）で惑星を光らせる</button>`:''}
-  ${examCard()}
+  ${today.pend&&today.pend.length&&!today.done?`<button class="btn redo" data-redo="1">まちがい直し あと${today.pend.length}問 → 惑星を光らせる</button>`:''}
   ${rewardCard()}
   <h2>ほかの練習</h2>
+  <button class="mode rainbow" data-go="weak"><b>にがて復習</b><span>まちがえた問題を優先して出題・いま ${weakN}問</span></button>
+  <h3 class="grp s-kan">漢字（漢検4級）</h3>
   <div class="grid2">
-   <button class="mode subj s-kan" data-s="漢検4級" data-go="yomi"><b>漢字の読み</b><span>3択・20問</span></button>
-   <button class="mode subj s-kan" data-s="漢検4級" data-go="kaki"><b>漢字の書き</b><span>4択・20問</span></button>
-   <button class="mode subj s-eng" data-s="英検4級" data-go="word"><b>英単語</b><span>4択・20問</span></button>
-   <button class="mode subj s-eng" data-s="英検4級" data-go="idiom"><b>英熟語</b><span>4択・20問</span></button>
-   <button class="mode subj s-kan" data-s="漢検4級" data-go="kk"><b>漢検 分野別</b><span>部首・熟語・対義語など</span></button>
-   <button class="mode" data-go="weak"><b>にがて復習</b><span>まちがえた問題 ${weakN}問</span></button>
-   <button class="mode subj s-eng" data-s="英検4級" data-go="eng"><b>英語ミックス</b><span>ぜんぶまぜて・20問</span></button>
-   <button class="mode subj s-eng" data-s="テキスト" data-go="tword"><b>テキスト単語</b><span>単元ごと・4択</span></button>
-   <button class="mode subj s-eng" data-s="大問1・2・4" data-go="cloze"><b>英文の穴うめ・読解</b><span>穴うめ・会話・長文・リスニング</span></button>
-   <button class="mode subj s-eng" data-s="本番形式" data-go="mock"><b>模擬テスト（筆記）</b><span>大問1〜4・35問・目安35分</span></button>
-   <button class="mode subj s-eng" data-s="大問3形式" data-go="order"><b>並べかえ</b><span>タップで英文を組み立てる</span></button>
+   <button class="mode subj s-kan" data-s="読み" data-go="yomi"><b>漢字の読み</b><span>3択・20問</span></button>
+   <button class="mode subj s-kan" data-s="書き" data-go="kaki"><b>漢字の書き</b><span>4択・20問</span></button>
+   <button class="mode subj s-kan" data-s="分野別" data-go="kk"><b>漢検 分野別</b><span>部首・熟語・対義語など</span></button>
+   <button class="mode subj s-kan" data-s="ガイド" id="kguide"><b>漢検4級ガイド</b><span>出題分野</span></button>
   </div>
-  <button class="btn sub" id="guide" style="margin-top:12px">英検4級ガイド（出題形式・試験時間）</button>
-  <button class="btn sub" id="kguide" style="margin-top:8px">漢検4級ガイド（出題分野）</button>
+  <h3 class="grp s-eng">英語（英検4級）</h3>
+  <div class="grid2">
+   <button class="mode subj s-eng" data-s="単語" data-go="word"><b>英単語</b><span>4択・20問</span></button>
+   <button class="mode subj s-eng" data-s="熟語" data-go="idiom"><b>英熟語</b><span>4択・20問</span></button>
+   <button class="mode subj s-eng" data-s="ミックス" data-go="eng"><b>英語ミックス</b><span>ぜんぶまぜて・20問</span></button>
+   <button class="mode subj s-eng" data-s="テキスト" data-go="tword"><b>テキスト単語</b><span>単元ごと・4択</span></button>
+   <button class="mode subj s-eng" data-s="大問1・2・4" data-go="cloze"><b>穴うめ・読解</b><span>会話・長文・リスニング</span></button>
+   <button class="mode subj s-eng" data-s="大問3" data-go="order"><b>並べかえ</b><span>タップで組み立て</span></button>
+   <button class="mode subj s-eng" data-s="本番形式" data-go="mock"><b>模擬テスト</b><span>筆記35問・目安35分</span></button>
+   <button class="mode subj s-eng" data-s="ガイド" id="guide"><b>英検4級ガイド</b><span>出題形式・試験時間</span></button>
+  </div>
   ${weakCard()}
-  <h2>出題の範囲</h2>
-  <div class="card">
+  <details class="card acc" style="margin-top:14px"><summary>出題の範囲・設定</summary>
+   <p style="margin:10px 0 6px;font-weight:900">漢検の試験日（おうちの人）</p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input type="date" id="kdate" value="${esc(S.kdate||'')}" aria-label="漢検の試験日" style="font:inherit;font-size:16px;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--deep);color:var(--ink)"><button class="chip" id="kdsave" aria-pressed="false">保存</button></div>
    <p style="margin:0 0 6px;font-weight:900">漢検4級（${kN}語）</p>
    <div class="chips s-kan">${[1,2,3,4].map(n=>`<button class="chip" data-ks="${n}" aria-pressed="${S.kset.includes(n)}">セット${n}</button>`).join('')}</div>
    <p style="margin:12px 0 6px;font-weight:900">漢検 分野別（${ITEMS.filter(x=>x.cat==='kk').length}問）</p>
@@ -1694,20 +1707,21 @@ function home(){
    <div class="chips s-eng">${['n','v','a','o'].map(p=>`<button class="chip" data-es="${p}" aria-pressed="${S.eset.includes(p)}">${POS[p]}</button>`).join('')}<button class="chip" data-es="p" aria-pressed="${S.eset.includes('p')}">熟語</button></div>
    <p style="margin:12px 0 6px;font-weight:900">英検4級テキスト（単元）</p>
    <div class="chips s-eng">${Object.entries(UNITS).map(([u,n])=>`<button class="chip" data-us="${u}" aria-pressed="${!(S.uoff||[]).includes(+u)}">${esc(n)}</button>`).join('')}</div>
-  </div>
+  </details>
   ${statsCard()}
   <p class="note">記録はこのスマホの中だけに保存されます。Safariの「履歴とWebサイトデータを消去」をすると消えます。</p>`;
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>start(b.dataset.go));
-  app.querySelectorAll('[data-ks]').forEach(b=>b.onclick=()=>{const n=+b.dataset.ks;let a=S.kset.includes(n)?S.kset.filter(x=>x!==n):S.kset.concat(n);if(!a.length)a=[n];S.kset=a.sort();save();home()});
-  app.querySelectorAll('[data-us]').forEach(b=>b.onclick=()=>{const u=+b.dataset.us,off=S.uoff||[];const on=Object.keys(UNITS).map(Number).filter(x=>!off.includes(x));if(!off.includes(u)&&on.length<=1)return;S.uoff=off.includes(u)?off.filter(x=>x!==u):off.concat(u);save();home()});
+  app.querySelectorAll('[data-ks]').forEach(b=>b.onclick=()=>{const n=+b.dataset.ks;let a=S.kset.includes(n)?S.kset.filter(x=>x!==n):S.kset.concat(n);if(!a.length)a=[n];S.kset=a.sort();save();window.__keepY=scrollY;home()});
+  app.querySelectorAll('[data-us]').forEach(b=>b.onclick=()=>{const u=+b.dataset.us,off=S.uoff||[];const on=Object.keys(UNITS).map(Number).filter(x=>!off.includes(x));if(!off.includes(u)&&on.length<=1)return;S.uoff=off.includes(u)?off.filter(x=>x!==u):off.concat(u);save();window.__keepY=scrollY;home()});
   document.getElementById('guide').onclick=guide;document.getElementById('kguide').onclick=kguide;
-  app.querySelectorAll('[data-kf]').forEach(b=>b.onclick=()=>{const f=b.dataset.kf,off=S.koff||[];if(!off.includes(f)&&Object.keys(FN).length-off.length<=1)return;S.koff=off.includes(f)?off.filter(x=>x!==f):off.concat(f);save();home()});
-  app.querySelectorAll('[data-es]').forEach(b=>b.onclick=()=>{const n=b.dataset.es;let a=S.eset.includes(n)?S.eset.filter(x=>x!==n):S.eset.concat(n);if(!a.length)a=[n];S.eset=a;save();home()});
+  app.querySelectorAll('[data-kf]').forEach(b=>b.onclick=()=>{const f=b.dataset.kf,off=S.koff||[];if(!off.includes(f)&&Object.keys(FN).length-off.length<=1)return;S.koff=off.includes(f)?off.filter(x=>x!==f):off.concat(f);save();window.__keepY=scrollY;home()});
+  app.querySelectorAll('[data-es]').forEach(b=>b.onclick=()=>{const n=b.dataset.es;let a=S.eset.includes(n)?S.eset.filter(x=>x!==n):S.eset.concat(n);if(!a.length)a=[n];S.eset=a;save();window.__keepY=scrollY;home()});
   const rd=app.querySelector('[data-redo]');if(rd)rd.onclick=()=>{const list=((S.days[DAY()]||{}).pend||[]).map(id=>BYID[id]).filter(Boolean);if(!list.length){checkDone();home();return}Q={kind:'again',list:list.map(it=>({it,q:makeQ(it)})),i:0,ok:0,miss:[]};show()};
-  app.querySelectorAll('[data-tk]').forEach(b=>b.onclick=()=>{if(!b.dataset.k){b.dataset.k=1;b.textContent='本当に使う？';return}const tk=RW().tickets.find(x=>String(x.id)===b.dataset.tk);if(tk)tk.used=true;save();home()});
-  const kd=document.getElementById('kdsave');if(kd)kd.onclick=()=>{const v=document.getElementById('kdate').value;S.kdate=dnum(v)!==null?v:'';save();home()};
-  const rs=document.getElementById('rwsave');if(rs)rs.onclick=()=>{const v=document.getElementById('rwtext').value.trim();if(v){RW().text=v;save();home()}};
-  window.scrollTo(0,0);
+  app.querySelectorAll('[data-tk]').forEach(b=>b.onclick=()=>{if(!b.dataset.k){b.dataset.k=1;b.textContent='本当に使う？';return}const tk=RW().tickets.find(x=>String(x.id)===b.dataset.tk);if(tk)tk.used=true;save();window.__keepY=scrollY;home()});
+  const kd=document.getElementById('kdsave');if(kd)kd.onclick=()=>{const v=document.getElementById('kdate').value;S.kdate=dnum(v)!==null?v:'';save();window.__keepY=scrollY;home()};
+  const rs=document.getElementById('rwsave');if(rs)rs.onclick=()=>{const v=document.getElementById('rwtext').value.trim();if(v){RW().text=v;save();window.__keepY=scrollY;home()}};
+  const acc=app.querySelector('.acc');if(acc){acc.open=!!window.__accOpen;acc.ontoggle=()=>{window.__accOpen=acc.open}}
+  if(window.__keepY!=null){window.scrollTo(0,window.__keepY);window.__keepY=null}else window.scrollTo(0,0);
 }
 function weakCard(){const m=fieldStats(),L=Object.entries(m).filter(([k,o])=>o.r+o.w>=5).map(([k,o])=>({k,o,p:Math.round(o.r/(o.r+o.w)*100)})).sort((a,b)=>a.p-b.p||b.o.weak-a.o.weak).slice(0,3);
   if(!L.length)return `<div class="card" style="margin-top:12px"><b>にがて分野チェック</b><p class="note" style="margin:4px 0 0">どの分野も5問以上とくと、正答率が低い分野をここに表示します。</p></div>`;
@@ -1844,7 +1858,7 @@ function result(){
 if(/[?&]test/.test(location.search))window.__T={ITEMS,makeQ};
 checkDone();home();
 /* 自動更新：新しい版が公開されていたら読み込み直す（記録は消えない） */
-const BUILD='2026-12-13-g12';
+const BUILD='2026-12-13-g13';
 async function checkUpdate(){try{const t=await (await fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD&&!Q)location.replace(location.pathname+'?v='+Date.now())}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 }
