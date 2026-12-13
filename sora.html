@@ -1644,7 +1644,7 @@ function buildSet(kind){
   const wk=weakSort(ITEMS.filter(x=>isWeak(x.id)&&inScope(x))),isK=x=>!isEng(x.cat);
   const kj=uniq(wk.filter(isK).slice(0,8).concat(order(pool.filter(isK)))),en=uniq(wk.filter(x=>isEng(x.cat)).slice(0,8).concat(order(pool.filter(x=>isEng(x.cat)))));
   const seen=new Set(),k=[];for(const x of kj){const key=x.id.slice(1);if(seen.has(key))continue;seen.add(key);k.push(x);if(k.length>=GK)break}
-  const E=en.slice(0,GE),out=[];let a=0,b=0;while(a<k.length||b<E.length){if(b>=E.length||(a<k.length&&a*E.length<=b*k.length))out.push(k[a++]);else out.push(E[b++])}return out;
+  /* 漢字をまとめて先に→そのあと英語 */return k.concat(en.slice(0,GE));
 }
 function streak(){let n=0,t=DAY();if(!(S.days[t]&&S.days[t].done))t--;while(S.days[t]&&S.days[t].done){n++;t--}return n}
 /* ===== 絵 ===== */
@@ -1844,7 +1844,7 @@ function result(){
 if(/[?&]test/.test(location.search))window.__T={ITEMS,makeQ};
 checkDone();home();
 /* 自動更新：新しい版が公開されていたら読み込み直す（記録は消えない） */
-const BUILD='2026-12-13-g11';
+const BUILD='2026-12-13-g12';
 async function checkUpdate(){try{const t=await (await fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const BUILD='([^']+)'/);if(m&&m[1]!==BUILD&&!Q)location.replace(location.pathname+'?v='+Date.now())}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 }
